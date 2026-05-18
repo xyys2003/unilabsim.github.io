@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniLab — A Heterogeneous Training Framework for Embodied Reinforcement Learning</title>
+  <meta name="description" content="UniLab decouples CPU simulation, GPU learning, and runtime buffering to deliver 3–10× end-to-end speedups for embodied RL across NVIDIA, AMD, Intel, and Apple Silicon.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="UniLab — Heterogeneous Training Framework for Embodied RL">
+  <meta property="og:description" content="CPU simulation · GPU learning · runtime buffering. Cross-platform, multi-algorithm, end-to-end efficient.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top" aria-label="UniLab home">
+      <span class="nav__logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="6" width="10" height="10" rx="1.5"/>
+          <rect x="18" y="6" width="10" height="10" rx="1.5"/>
+          <rect x="11" y="18" width="10" height="8" rx="1.5"/>
+        </svg>
+      </span>
+      <span class="nav__name">UniLab</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#highlights">Highlights</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#support">Support</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#demos">Demos</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="#" data-link="paper">Paper</a>
+      <a class="btn btn--solid" href="#" data-link="github">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+    <div id="heroHud" class="hero__hud" aria-hidden="true">idle</div>
+    <div class="container">
+      <p class="eyebrow">Embodied Reinforcement Learning</p>
+      <h1 class="hero__title">
+        UniLab
+        <span class="hero__title-sub">A Heterogeneous Training Framework</span>
+      </h1>
+      <p class="hero__lede">
+        UniLab decouples <strong>CPU simulation</strong>, <strong>GPU learning</strong>, and a <strong>shared-memory runtime</strong>
+        so that simulators and learners stop waiting on each other. The result is an end-to-end pipeline that runs unchanged on
+        <strong>Apple Silicon (MPS / MLX)</strong> — a first-class target where prior training stacks force a Linux/CUDA detour —
+        plus NVIDIA, AMD, and Intel, and reaches policy targets <strong>3–10× faster</strong> than tightly-coupled GPU-centric baselines.
+      </p>
+      <div class="hero__ctas">
+        <a class="btn btn--solid btn--lg" href="#" data-link="paper">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          </svg>
+          Paper
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#" data-link="github">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.7.5.5 5.7.5 12.1c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.5-1.5 7.8-5.8 7.8-10.9C23.5 5.7 18.3.5 12 .5z"/>
+          </svg>
+          GitHub
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#" data-link="docs">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          Docs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TEASER ============================== -->
+  <section class="teaser">
+    <div class="container">
+      <figure class="figure">
+        <div class="placeholder ratio-21x9" data-asset-id="teaser-1.1" data-label="Teaser — CPU simulation / GPU learning / runtime vs. GPU-centric pipeline"></div>
+        <figcaption>
+          <strong>Figure 1.</strong> UniLab's heterogeneous pipeline: CPU workers stream transitions through a shared-memory
+          runtime to a GPU learner that pushes weights back, overlapping simulation with optimization on commodity hardware.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================== AT A GLANCE ============================== -->
+  <section class="glance" aria-label="At a glance">
+    <div class="container">
+      <div class="metric-grid">
+        <div class="metric">
+          <div class="metric__value">3–10×</div>
+          <div class="metric__label">End-to-end speedup</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">2</div>
+          <div class="metric__label">Physics backends<br><span><strong>MotrixSim</strong> · MuJoCo</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">4</div>
+          <div class="metric__label">Platforms<br><span><strong>macOS</strong> · CUDA · ROCm · Intel Arc</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">5</div>
+          <div class="metric__label">Robot categories<br><span>arms · quadrupeds · humanoids · hands · wheeled-leg</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">7</div>
+          <div class="metric__label">Algorithms<br><span>PPO · APPO · SAC · TD3 · FastSAC · HORA · HIM-PPO</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">8</div>
+          <div class="metric__label">Task families<br><span>walk · parkour · dance · flip · skate · stairs · transport · dex-manip<br><em>14 tasks shipped</em></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== HIGHLIGHTS ============================== -->
+  <section class="section" id="highlights">
+    <div class="container">
+      <p class="section-eyebrow">Contributions</p>
+      <h2 class="section-title">What UniLab brings to embodied RL</h2>
+
+      <div class="cards">
+        <article class="card">
+          <p class="card__num">01</p>
+          <h3 class="card__title">CPU sim, GPU learn — no waiting</h3>
+          <p class="card__body">
+            Independent CPU rollout workers stream transitions through a lock-free shared-memory buffer to a GPU learner.
+            Asynchronous weight sync removes the simulator–learner stall that dominates tightly-coupled pipelines.
+          </p>
+          <div class="placeholder ratio-4x3 card__media" data-asset-id="highlight-overlap" data-label="Overlap visualization — TBD"></div>
+        </article>
+
+        <article class="card">
+          <p class="card__num">02</p>
+          <h3 class="card__title">macOS as a first-class target</h3>
+          <p class="card__body">
+            Train end-to-end on <strong>Apple Silicon (MPS / MLX)</strong> — no Linux box required —
+            with the same stack also running on NVIDIA (CUDA), AMD (ROCm), and Intel (Arc / XPU).
+            Match your hardware, not the framework's assumptions.
+          </p>
+          <div class="placeholder ratio-4x3 card__media" data-asset-id="highlight-platforms" data-label="Platform logos / portability figure — TBD"></div>
+        </article>
+
+        <article class="card">
+          <p class="card__num">03</p>
+          <h3 class="card__title">Broad algorithm coverage</h3>
+          <p class="card__body">
+            On-policy (PPO, APPO, HIM-PPO), off-policy (SAC, TD3, FastSAC, FlashSAC), and distillation (HORA) all
+            ride the same heterogeneous runtime — including async PPO adapted for decoupled execution.
+          </p>
+          <div class="placeholder ratio-4x3 card__media" data-asset-id="highlight-algos" data-label="Algorithm coverage chart — TBD"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ARCHITECTURE ============================== -->
+  <section class="section section--alt" id="architecture">
+    <div class="container">
+      <p class="section-eyebrow">Architecture</p>
+      <h2 class="section-title">How the pipeline stays busy</h2>
+      <p class="section-lede">
+        UniLab is built around two ideas: <strong>spatial decoupling</strong> of simulation and learning across heterogeneous
+        devices, and <strong>temporal overlap</strong> of trajectory collection, gradient steps, and weight sync.
+      </p>
+
+      <div class="arch">
+        <figure class="figure">
+          <div class="placeholder ratio-16x9" data-asset-id="arch-3.1" data-label="System layout — CPU workers · shared buffer / runtime · GPU learner · weight sync"></div>
+          <figcaption>
+            <strong>Figure 2a.</strong> System layout. CPU workers run the simulator and feed a shared replay/rollout
+            buffer; the GPU learner consumes batches and publishes weights back through an asynchronous sync channel.
+          </figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="placeholder ratio-16x9" data-asset-id="arch-3.2" data-label="Execution timeline — tightly coupled baseline vs UniLab"></div>
+          <figcaption>
+            <strong>Figure 2b.</strong> Execution timeline compared with a tightly-coupled GPU-centric baseline.
+            UniLab overlaps simulator and learner work, eliminating the long idle bands on both sides.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="arch__notes">
+        <div class="note">
+          <h4>Algorithm runtimes</h4>
+          <p>
+            PPO and APPO use trajectory-oriented runners; FastSAC and FastTD3 use double-buffered replay with multi-GPU
+            learners. Each algorithm declares its sync requirement and buffer usage; the runtime schedules accordingly.
+          </p>
+        </div>
+        <div class="note">
+          <h4>Shared-memory IPC</h4>
+          <p>
+            A single shared buffer holds rollouts and replay slices; weight sync is a lock-free publication channel.
+            No serialization, no per-step round-trip — workers and learner only meet through memory.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SUPPORT MATRIX ============================== -->
+  <section class="section" id="support">
+    <div class="container">
+      <p class="section-eyebrow">Coverage</p>
+      <h2 class="section-title">Backends, platforms, robots, algorithms, tasks</h2>
+
+      <div class="matrix">
+        <div class="matrix__row">
+          <div class="matrix__label">Physics backends</div>
+          <div class="matrix__chips">
+            <a class="chip chip--featured" href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener">MotrixSim</a>
+            <span class="chip">MuJoCo (mj_step)</span>
+          </div>
+        </div>
+        <div class="matrix__row">
+          <div class="matrix__label">Platforms</div>
+          <div class="matrix__chips">
+            <span class="chip chip--featured">Apple Silicon (MPS / MLX)</span>
+            <span class="chip">NVIDIA CUDA</span>
+            <span class="chip">AMD ROCm</span>
+            <span class="chip">Intel Arc / XPU</span>
+          </div>
+        </div>
+        <div class="matrix__row">
+          <div class="matrix__label">Robots</div>
+          <div class="matrix__chips">
+            <span class="chip">Manipulator arms</span>
+            <span class="chip">Quadrupeds (Go1 / Go2)</span>
+            <span class="chip">Humanoids (G1)</span>
+            <span class="chip">Dexterous hands (Allegro / Sharpa)</span>
+            <span class="chip">Wheeled-leg (Go2w)</span>
+          </div>
+        </div>
+        <div class="matrix__row">
+          <div class="matrix__label">Algorithms</div>
+          <div class="matrix__chips">
+            <span class="chip">PPO</span>
+            <span class="chip">APPO</span>
+            <span class="chip">SAC</span>
+            <span class="chip">TD3</span>
+            <span class="chip">FastSAC / FlashSAC</span>
+            <span class="chip">HORA</span>
+            <span class="chip">HIM-PPO</span>
+          </div>
+        </div>
+        <div class="matrix__row">
+          <div class="matrix__label">Task families</div>
+          <div class="matrix__chips">
+            <span class="chip">Walking</span>
+            <span class="chip">Parkour</span>
+            <span class="chip">Dancing</span>
+            <span class="chip">Flipping</span>
+            <span class="chip">Skating</span>
+            <span class="chip">Stair traversal</span>
+            <span class="chip">Transport / loco-manip</span>
+            <span class="chip">Dexterous manipulation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== COMPARISON ============================== -->
+  <section class="section section--alt" id="comparison">
+    <div class="container">
+      <p class="section-eyebrow">Comparison</p>
+      <h2 class="section-title">UniLab vs. GPU-centric stacks</h2>
+      <p class="section-lede">
+        UniLab is not another GPU-resident simulator. It is a heterogeneous runtime that lets the simulator and the
+        learner each run on the hardware they are best at.
+      </p>
+
+      <div class="table-wrap">
+        <table class="ctable">
+          <thead>
+            <tr>
+              <th scope="col">Framework</th>
+              <th scope="col">GPU-resident sim</th>
+              <th scope="col">Heterogeneous runtime</th>
+              <th scope="col">PPO / SAC / TD3</th>
+              <th scope="col">Cross-platform</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">IsaacLab</th>
+              <td><span class="mark yes" title="Yes">●</span></td>
+              <td><span class="mark no" title="No">○</span></td>
+              <td><span class="mark partial" title="Partial">◐</span></td>
+              <td><span class="mark no">○</span></td>
+            </tr>
+            <tr>
+              <th scope="row">IsaacGym</th>
+              <td><span class="mark yes">●</span></td>
+              <td><span class="mark no">○</span></td>
+              <td><span class="mark partial">◐</span></td>
+              <td><span class="mark no">○</span></td>
+            </tr>
+            <tr>
+              <th scope="row">mjlab (MuJoCo-Warp)</th>
+              <td><span class="mark yes">●</span></td>
+              <td><span class="mark no">○</span></td>
+              <td><span class="mark partial">◐</span></td>
+              <td><span class="mark no">○</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Genesis</th>
+              <td><span class="mark yes">●</span></td>
+              <td><span class="mark no">○</span></td>
+              <td><span class="mark partial">◐</span></td>
+              <td><span class="mark no">○</span></td>
+            </tr>
+            <tr>
+              <th scope="row">IsaacSim</th>
+              <td><span class="mark yes">●</span></td>
+              <td><span class="mark no">○</span></td>
+              <td><span class="mark partial">◐</span></td>
+              <td><span class="mark no">○</span></td>
+            </tr>
+            <tr class="ctable__highlight">
+              <th scope="row">UniLab</th>
+              <td><span class="mark no">○</span></td>
+              <td><span class="mark yes">●</span></td>
+              <td><span class="mark yes">●</span></td>
+              <td><span class="mark yes">●</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-caption">
+          ● supported &nbsp; ◐ partial &nbsp; ○ not supported. UniLab trades GPU-resident simulation for a heterogeneous
+          runtime that scales across vendors and a broader algorithm set.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RESULTS ============================== -->
+  <section class="section" id="results">
+    <div class="container">
+      <p class="section-eyebrow">Results</p>
+      <h2 class="section-title">End-to-end efficiency, on matched hardware</h2>
+
+      <div class="results-grid">
+        <figure class="figure">
+          <div class="placeholder ratio-4x3" data-asset-id="result-locomotion" data-label="Locomotion — wall-clock learning curve (Go1 / Go2 joystick)"></div>
+          <figcaption><strong>Locomotion.</strong> Wall-clock learning curves on Go2 joystick (PPO / APPO / FlashSAC).</figcaption>
+        </figure>
+        <figure class="figure">
+          <div class="placeholder ratio-4x3" data-asset-id="result-humanoid" data-label="Humanoid — wall-clock learning curve (G1 walk-flat)"></div>
+          <figcaption><strong>Humanoid.</strong> G1 walk-flat (FastSAC / FlashSAC) and motion / flip tracking.</figcaption>
+        </figure>
+        <figure class="figure">
+          <div class="placeholder ratio-4x3" data-asset-id="result-manipulation" data-label="Manipulation — wall-clock learning curve (Allegro / Sharpa in-hand)"></div>
+          <figcaption><strong>Manipulation.</strong> Allegro / Sharpa in-hand re-orientation with HORA distillation.</figcaption>
+        </figure>
+      </div>
+
+      <p class="section-note">
+        Reported speedups (3–10×) are wall-clock time-to-threshold on matched hardware against a strong GPU-centric
+        PPO baseline. Each entry in the paper's main table maps back to a clickable wandb run or benchmark output.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================== DEMOS / TASK GALLERY ============================== -->
+  <section class="section section--alt" id="demos">
+    <div class="container">
+      <p class="section-eyebrow">Task Gallery</p>
+      <h2 class="section-title">Try the policies, side by side</h2>
+      <p class="section-lede">
+        Every card below runs the same training code on two physics backends. The left iframe is the
+        <a class="inline-link" href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener"><strong>MotrixSim</strong></a>
+        web simulator, the right is <strong>MuJoCo</strong> — open one, steer the robot, and watch
+        how a single UniLab pipeline produces comparable behavior under both engines.
+      </p>
+
+      <!-- ---------- Quadruped ---------- -->
+      <h3 class="subhead">Locomotion — Quadruped</h3>
+      <div class="task-grid">
+
+        <article class="task" data-task-id="go1-joystick-flat">
+          <header class="task__head">
+            <h4 class="task__title">Go1 — Joystick (flat)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Quadruped · Go1</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">Motrix ~7 min</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go1-joystick-flat" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go1-joystick-flat" data-label="MuJoCo web iframe — TBD"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Comparable convergence on both backends. MuJoCo edges out on final reward (46.0 vs 43.9) and stability;
+            Motrix matches angular-velocity tracking with similar wall-clock time.
+          </p>
+        </article>
+
+        <article class="task" data-task-id="go2-joystick-flat">
+          <header class="task__head">
+            <h4 class="task__title">Go2 — Joystick (flat)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Quadruped · Go2</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">Motrix 60 s · MuJoCo 87 s</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2-joystick-flat" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go2-joystick-flat" data-label="MuJoCo web iframe — TBD"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Motrix learns a clearly better walking policy (final reward 44.8 vs MuJoCo 27.8) and reaches
+            it ~30 % faster (60 s vs 87 s, 67.8 k vs 51.2 k sampling FPS).
+          </p>
+        </article>
+
+        <article class="task" data-task-id="go2-handstand">
+          <header class="task__head">
+            <h4 class="task__title">Go2 — Handstand</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Quadruped · Go2</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">~40 min · 1024 envs</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2-handstand" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go2-handstand" data-label="MuJoCo web iframe — TBD"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Motrix is faster early; MuJoCo learns a cleaner final pose. Same epoch budget, Motrix ~34 % less wall-clock.
+          </p>
+        </article>
+
+        <article class="task" data-task-id="go2-joystick-rough">
+          <header class="task__head">
+            <h4 class="task__title">Go2 — Joystick (rough)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Quadruped · Go2</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">Motrix +8 % wall-clock</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2-joystick-rough" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go2-joystick-rough" data-label="MuJoCo web iframe — TBD"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Motrix learns the rougher terrain better and ~8 % faster, with +13 % sampling FPS; MuJoCo curve is flatter.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- ---------- Wheeled-leg ---------- -->
+      <h3 class="subhead">Locomotion — Wheeled-Leg</h3>
+      <div class="task-grid">
+
+        <article class="task" data-task-id="go2w-joystick-rough-tiles">
+          <header class="task__head">
+            <h4 class="task__title">Go2w — Joystick rough tiles</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Wheeled-leg · Go2w</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">Motrix 6 h · MuJoCo 5 h</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2w-rough-tiles" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go2w-rough-tiles" data-label="MuJoCo web iframe — TBD"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Motrix slightly outperforms MuJoCo on rough tiles; both still stall at the final stair lip — a shared edge case.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- ---------- Humanoid walking ---------- -->
+      <h3 class="subhead">Humanoid — Walking</h3>
+      <div class="task-grid">
+
+        <article class="task" data-task-id="g1-walk-flat-ppo">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Walk (flat) · PPO</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">Motrix 1 h · MuJoCo 50 min</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-walk-flat-ppo" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-walk-flat-ppo" data-label="MuJoCo web iframe — TBD"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Comparable policy quality on both backends; Motrix marginally slower in wall-clock (1 h vs 50 min).
+          </p>
+        </article>
+
+        <article class="task" data-task-id="g1-walk-flat-sac">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Walk (flat) · SAC</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">SAC (torch)</span>
+            <span class="meta-chip">Motrix 2 h</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-walk-flat-sac" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-walk-flat-sac" data-label="MuJoCo web iframe — TBD"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            After tuning, SAC matches PPO on the same task. The off-policy stack benefits from the decoupled runtime.
+          </p>
+        </article>
+
+        <article class="task" data-task-id="g1-walk-rough">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Walk (rough)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">SAC (torch)</span>
+            <span class="meta-chip">Motrix 1 h 40 min</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-walk-rough" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-walk-rough" data-label="MuJoCo web iframe — TBD"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Retuned SAC produces a robust rough-terrain walker in under two hours of MotrixSim training.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- ---------- Humanoid skills ---------- -->
+      <h3 class="subhead">Humanoid — Whole-Body Skills</h3>
+      <div class="task-grid">
+
+        <article class="task" data-task-id="g1-sac-wbt-dance">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Dance (SAC WBT)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">SAC (torch)</span>
+            <span class="meta-chip">Motrix ~40 min</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-sac-wbt-dance" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-sac-wbt-dance" data-label="MuJoCo web iframe — TBD (planned)"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Whole-body tracking SAC produces an expressive dance routine in ~40 min on MotrixSim.
+          </p>
+        </article>
+
+        <article class="task" data-task-id="g1-motion-tracking-dance">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Dance (motion tracking)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">Motrix ~4 h</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-motion-tracking-dance" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-motion-tracking-dance" data-label="MuJoCo web iframe — TBD (planned)"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Goal-conditioned motion-tracking PPO recovers a long dance trajectory in ~4 h.
+          </p>
+        </article>
+
+        <article class="task" data-task-id="g1-motion-tracking-shuttle">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Shuttle run (motion tracking)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">Motrix ~4 h</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-motion-tracking-shuttle" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-motion-tracking-shuttle" data-label="MuJoCo web iframe — TBD (planned)"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Direction-reversal shuttle running learnt via motion tracking; ~4 h on MotrixSim.
+          </p>
+        </article>
+
+        <article class="task" data-task-id="g1-sac-wbt-transport">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Box transport (SAC WBT)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">SAC (torch)</span>
+            <span class="meta-chip">~40 min · matches MuJoCo</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-sac-wbt-transport" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-sac-wbt-transport" data-label="MuJoCo web iframe — TBD"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            No perceptible gap to MuJoCo at the 40-minute mark; the Motrix scene currently omits the box for evaluation.
+          </p>
+        </article>
+
+        <article class="task" data-task-id="g1-flip-tracking-backflip">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Backflip (flip tracking)</h4>
+            <span class="task__badge task__badge--inprogress">In progress</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">re-tuning on Motrix</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-flip-tracking" data-label="MotrixSim web iframe — coming soon"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-flip-tracking" data-label="MuJoCo web iframe — coming soon"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            MuJoCo backflip lands stably; Motrix variant is being re-tuned for the same reference motion.
+          </p>
+        </article>
+
+        <article class="task" data-task-id="g1-wall-flip-tracking">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Wall back-flip (flip tracking)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">PPO (torch)</span>
+            <span class="meta-chip">Motrix ~7 h</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-wall-flip-tracking" data-label="MotrixSim web iframe — TBD"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-wall-flip-tracking" data-label="MuJoCo web iframe — TBD (planned)"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Wall-launched back-flip, learnt via flip-tracking PPO in ~7 h on MotrixSim.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- ---------- Manipulation (planned) ---------- -->
+      <h3 class="subhead">Manipulation <span class="subhead__tag">planned</span></h3>
+      <div class="task-grid">
+
+        <article class="task task--planned" data-task-id="allegro-inhand">
+          <header class="task__head">
+            <h4 class="task__title">Allegro — In-hand reorient</h4>
+            <span class="task__badge task__badge--planned">Planned</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Dexterous hand · Allegro</span>
+            <span class="meta-chip">PPO / APPO</span>
+            <span class="meta-chip">paper §4.4</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-allegro-inhand" data-label="MotrixSim web iframe — planned"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-allegro-inhand" data-label="MuJoCo web iframe — planned"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            In-hand cube reorientation with the Allegro hand — to be added alongside the manipulation appendix.
+          </p>
+        </article>
+
+        <article class="task task--planned" data-task-id="sharpa-inhand">
+          <header class="task__head">
+            <h4 class="task__title">Sharpa — In-hand reorient</h4>
+            <span class="task__badge task__badge--planned">Planned</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Dexterous hand · Sharpa</span>
+            <span class="meta-chip">PPO / APPO</span>
+            <span class="meta-chip">paper §4.4</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-sharpa-inhand" data-label="MotrixSim web iframe — planned"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-sharpa-inhand" data-label="MuJoCo web iframe — planned"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Same task on the Sharpa hand; targets the cross-embodiment dexterous-manip slot in the paper.
+          </p>
+        </article>
+
+        <article class="task task--planned" data-task-id="hora-distill">
+          <header class="task__head">
+            <h4 class="task__title">HORA distillation — Sharpa</h4>
+            <span class="task__badge task__badge--planned">Planned</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Dexterous hand · Sharpa</span>
+            <span class="meta-chip">HORA (distill)</span>
+            <span class="meta-chip">appendix A.6</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-hora-distill" data-label="MotrixSim web iframe — planned"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-hora-distill" data-label="MuJoCo web iframe — planned"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            HORA-style teacher–student distillation onto a vision-conditioned student — the appendix end-to-end example.
+          </p>
+        </article>
+
+        <article class="task task--planned" data-task-id="loco-manip">
+          <header class="task__head">
+            <h4 class="task__title">Loco-manipulation</h4>
+            <span class="task__badge task__badge--planned">Planned</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Composite</span>
+            <span class="meta-chip">TBD</span>
+            <span class="meta-chip">future</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-loco-manip" data-label="MotrixSim web iframe — planned"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-loco-manip" data-label="MuJoCo web iframe — planned"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Combined locomotion + manipulation demo slot, kept open as the framework extends to composite tasks.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- ---------- macOS evidence (planned) ---------- -->
+      <h3 class="subhead">macOS Evidence <span class="subhead__tag">planned</span></h3>
+      <div class="task-grid">
+
+        <article class="task task--planned" data-task-id="macos-go2">
+          <header class="task__head">
+            <h4 class="task__title">macOS — Go2 joystick (flat)</h4>
+            <span class="task__badge task__badge--planned">Planned</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">M3 / M5 Max · MacBookNeo</span>
+            <span class="meta-chip">PPO on MotrixSim</span>
+            <span class="meta-chip">paper §4.6.3</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-go2" data-label="MotrixSim web iframe — planned"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-macos-go2" data-label="MuJoCo web iframe — planned"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            Full Go2 training on Apple Silicon (73 s / 1 min 43 s / 2.5 min reported in the README) — the cross-platform anchor.
+          </p>
+        </article>
+
+        <article class="task task--planned" data-task-id="macos-g1">
+          <header class="task__head">
+            <h4 class="task__title">macOS — G1 walk (flat)</h4>
+            <span class="task__badge task__badge--planned">Planned</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Apple Silicon · MPS</span>
+            <span class="meta-chip">FastSAC</span>
+            <span class="meta-chip">paper §4.6</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-g1" data-label="MotrixSim web iframe — planned"></div>
+            </figure>
+            <figure class="sim">
+              <figcaption class="sim__caption">MuJoCo</figcaption>
+              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-macos-g1" data-label="MuJoCo web iframe — planned"></div>
+            </figure>
+          </div>
+          <p class="task__note">
+            G1 walk-flat trained end-to-end on a Mac with FastSAC — demonstrates the framework's portability claim.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== CROSS-PLATFORM ============================== -->
+  <section class="section" id="platforms">
+    <div class="container">
+      <p class="section-eyebrow">Cross-Platform</p>
+      <h2 class="section-title">One pipeline, four vendors — including macOS</h2>
+      <p class="section-lede">
+        Almost every robot-RL stack today ships Linux/CUDA-first; Apple Silicon is
+        an after-thought, if it works at all. UniLab is the opposite: <strong>macOS is
+        a first-class target</strong>, running the same code on MPS and MLX as it
+        does on CUDA, ROCm, and Intel XPU.
+      </p>
+
+      <div class="table-wrap">
+        <table class="ptable">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Hardware</th>
+              <th>Backend</th>
+              <th>Representative task</th>
+              <th>Trained</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ptable__highlight">
+              <td><strong>macOS · MPS / MLX</strong> <span class="row-flag">first-class</span></td>
+              <td>M3 / M5 Max, MacBookNeo</td>
+              <td><strong>MotrixSim</strong> / MuJoCo</td>
+              <td>Go2 joystick (PPO), G1 walk-flat (FastSAC)</td>
+              <td><span class="mark yes">●</span></td>
+            </tr>
+            <tr>
+              <td>Linux · CUDA</td>
+              <td>RTX 4090 + R9-9950X3D</td>
+              <td><strong>MotrixSim</strong> / MuJoCo</td>
+              <td>G1 walk-flat, Go2 joystick, Allegro in-hand</td>
+              <td><span class="mark yes">●</span></td>
+            </tr>
+            <tr>
+              <td>Linux · ROCm</td>
+              <td>AMD GPU</td>
+              <td><strong>MotrixSim</strong> / MuJoCo</td>
+              <td>G1 walk-flat (ROCm AMP)</td>
+              <td><span class="mark yes">●</span></td>
+            </tr>
+            <tr>
+              <td>Linux · XPU</td>
+              <td>Intel Arc</td>
+              <td><strong>MotrixSim</strong> / MuJoCo</td>
+              <td>TBD</td>
+              <td><span class="mark partial">◐</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-caption">
+          See the paper appendix for full per-platform setup, seeds, and wall-clock numbers.
+        </p>
+      </div>
+
+      <div class="logo-row" aria-label="Platform logos">
+        <div class="placeholder logo-slot logo-slot--featured" data-asset-id="logo-apple" data-label="Apple"></div>
+        <div class="placeholder logo-slot" data-asset-id="logo-nvidia" data-label="NVIDIA"></div>
+        <div class="placeholder logo-slot" data-asset-id="logo-amd" data-label="AMD"></div>
+        <div class="placeholder logo-slot" data-asset-id="logo-intel" data-label="Intel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== BIBTEX ============================== -->
+  <section class="section section--alt" id="bibtex">
+    <div class="container container--narrow">
+      <p class="section-eyebrow">Cite</p>
+      <h2 class="section-title">BibTeX</h2>
+      <div class="bibtex">
+        <button class="bibtex__copy" type="button" data-copy-target="#bibtex-block" aria-label="Copy BibTeX">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span class="bibtex__copy-text">Copy</span>
+        </button>
+<pre id="bibtex-block"><code>@misc{unilab2026,
+  title  = {UniLab: A Heterogeneous Training Framework for Embodied Reinforcement Learning},
+  author = {UniLab Contributors},
+  year   = {2026},
+  note   = {Project page: https://unilab.example/}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <p class="footer__brand">UniLab</p>
+      <p class="footer__tag">Heterogeneous training for embodied RL.</p>
+    </div>
+    <div class="footer__col">
+      <p class="footer__heading">Project</p>
+      <ul>
+        <li><a href="#" data-link="paper">Paper</a></li>
+        <li><a href="#" data-link="github">GitHub</a></li>
+        <li><a href="#" data-link="docs">Documentation</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <p class="footer__heading">Related projects</p>
+      <ul>
+        <li><a href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener">MotrixSim</a> — physics engine</li>
+        <li><a href="https://github.com/Motphys/MotrixLab" target="_blank" rel="noopener">MotrixLab</a> — RL framework on MotrixSim (SKRL / RSLRL)</li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <p class="footer__heading">Acknowledgments</p>
+      <div class="logo-row footer__logos">
+        <div class="placeholder logo-slot" data-asset-id="logo-org-1" data-label="Org 1"></div>
+        <div class="placeholder logo-slot" data-asset-id="logo-org-2" data-label="Org 2"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom container">
+    <span>© 2026 UniLab Contributors.</span>
+    <span>Built as a static page, hosted on a CDN.</span>
+  </div>
+</footer>
+
+<script src="/scripts/hero.js" defer></script>
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>

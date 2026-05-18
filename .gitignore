@@ -1,0 +1,13 @@
+# Local docs / drafts (not part of the website)
+*.pdf
+*.docx
+~$*
+
+# Local screenshots
+ScreenShot_*.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
