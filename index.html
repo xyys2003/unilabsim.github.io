@@ -385,12 +385,13 @@
   <section class="section section--alt" id="demos">
     <div class="container">
       <p class="section-eyebrow">Task Gallery</p>
-      <h2 class="section-title">Try the policies, side by side</h2>
+      <h2 class="section-title">Try the policies in your browser</h2>
       <p class="section-lede">
-        Every card below runs the same training code on two physics backends. The left iframe is the
+        Every card below embeds a
         <a class="inline-link" href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener"><strong>MotrixSim</strong></a>
-        web simulator, the right is <strong>MuJoCo</strong> — open one, steer the robot, and watch
-        how a single UniLab pipeline produces comparable behavior under both engines.
+        web simulator running the policy UniLab trained — open one, steer the robot, and watch the
+        learned behavior live. Each card's notes report wall-clock and reward against the same
+        pipeline running on MuJoCo, for reference.
       </p>
 
       <!-- ---------- Quadruped ---------- -->
@@ -412,10 +413,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go1-joystick-flat" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go1-joystick-flat" data-label="MuJoCo web iframe — TBD"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Comparable convergence on both backends. MuJoCo edges out on final reward (46.0 vs 43.9) and stability;
@@ -438,10 +440,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2-joystick-flat" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go2-joystick-flat" data-label="MuJoCo web iframe — TBD"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Motrix learns a clearly better walking policy (final reward 44.8 vs MuJoCo 27.8) and reaches
@@ -464,10 +467,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2-handstand" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go2-handstand" data-label="MuJoCo web iframe — TBD"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Motrix is faster early; MuJoCo learns a cleaner final pose. Same epoch budget, Motrix ~34 % less wall-clock.
@@ -489,10 +493,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2-joystick-rough" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go2-joystick-rough" data-label="MuJoCo web iframe — TBD"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Motrix learns the rougher terrain better and ~8 % faster, with +13 % sampling FPS; MuJoCo curve is flatter.
@@ -520,10 +525,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2w-rough-tiles" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-go2w-rough-tiles" data-label="MuJoCo web iframe — TBD"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Motrix slightly outperforms MuJoCo on rough tiles; both still stall at the final stair lip — a shared edge case.
@@ -551,10 +557,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-walk-flat-ppo" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-walk-flat-ppo" data-label="MuJoCo web iframe — TBD"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Comparable policy quality on both backends; Motrix marginally slower in wall-clock (1 h vs 50 min).
@@ -576,10 +583,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-walk-flat-sac" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-walk-flat-sac" data-label="MuJoCo web iframe — TBD"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             After tuning, SAC matches PPO on the same task. The off-policy stack benefits from the decoupled runtime.
@@ -601,10 +609,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-walk-rough" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-walk-rough" data-label="MuJoCo web iframe — TBD"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Retuned SAC produces a robust rough-terrain walker in under two hours of MotrixSim training.
@@ -632,10 +641,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-sac-wbt-dance" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-sac-wbt-dance" data-label="MuJoCo web iframe — TBD (planned)"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Whole-body tracking SAC produces an expressive dance routine in ~40 min on MotrixSim.
@@ -657,10 +667,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-motion-tracking-dance" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-motion-tracking-dance" data-label="MuJoCo web iframe — TBD (planned)"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Goal-conditioned motion-tracking PPO recovers a long dance trajectory in ~4 h.
@@ -682,10 +693,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-motion-tracking-shuttle" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-motion-tracking-shuttle" data-label="MuJoCo web iframe — TBD (planned)"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Direction-reversal shuttle running learnt via motion tracking; ~4 h on MotrixSim.
@@ -707,10 +719,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-sac-wbt-transport" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-sac-wbt-transport" data-label="MuJoCo web iframe — TBD"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             No perceptible gap to MuJoCo at the 40-minute mark; the Motrix scene currently omits the box for evaluation.
@@ -732,10 +745,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-flip-tracking" data-label="MotrixSim web iframe — coming soon"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-flip-tracking" data-label="MuJoCo web iframe — coming soon"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             MuJoCo backflip lands stably; Motrix variant is being re-tuned for the same reference motion.
@@ -757,10 +771,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-wall-flip-tracking" data-label="MotrixSim web iframe — TBD"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-g1-wall-flip-tracking" data-label="MuJoCo web iframe — TBD (planned)"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Wall-launched back-flip, learnt via flip-tracking PPO in ~7 h on MotrixSim.
@@ -788,10 +803,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-allegro-inhand" data-label="MotrixSim web iframe — planned"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-allegro-inhand" data-label="MuJoCo web iframe — planned"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             In-hand cube reorientation with the Allegro hand — to be added alongside the manipulation appendix.
@@ -813,10 +829,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-sharpa-inhand" data-label="MotrixSim web iframe — planned"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-sharpa-inhand" data-label="MuJoCo web iframe — planned"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Same task on the Sharpa hand; targets the cross-embodiment dexterous-manip slot in the paper.
@@ -838,10 +855,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-hora-distill" data-label="MotrixSim web iframe — planned"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-hora-distill" data-label="MuJoCo web iframe — planned"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             HORA-style teacher–student distillation onto a vision-conditioned student — the appendix end-to-end example.
@@ -863,10 +881,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-loco-manip" data-label="MotrixSim web iframe — planned"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-loco-manip" data-label="MuJoCo web iframe — planned"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Combined locomotion + manipulation demo slot, kept open as the framework extends to composite tasks.
@@ -894,10 +913,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-go2" data-label="MotrixSim web iframe — planned"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-macos-go2" data-label="MuJoCo web iframe — planned"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             Full Go2 training on Apple Silicon (73 s / 1 min 43 s / 2.5 min reported in the README) — the cross-platform anchor.
@@ -919,10 +939,11 @@
               <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-g1" data-label="MotrixSim web iframe — planned"></div>
             </figure>
-            <figure class="sim">
-              <figcaption class="sim__caption">MuJoCo</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-mujoco-macos-g1" data-label="MuJoCo web iframe — planned"></div>
-            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
           </div>
           <p class="task__note">
             G1 walk-flat trained end-to-end on a Mac with FastSAC — demonstrates the framework's portability claim.

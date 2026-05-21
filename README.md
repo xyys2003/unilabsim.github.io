@@ -9,8 +9,8 @@ framework. Built to be hosted on any CDN.
 index.html              # the page
 styles/main.css         # styles
 scripts/main.js         # smooth scroll + copy BibTeX + nav highlight
+scripts/hero.js         # hero animation
 assets/                 # images, videos, logos, favicon (see assets/README.md)
-UniLab Paper Assets TODO.pdf
 ```
 
 The page is one HTML file with section anchors (`#highlights`, `#architecture`,
@@ -22,13 +22,14 @@ Any static server works. Two zero-install options:
 
 ```powershell
 # Python 3
-python -m http.server 8000
+python -m http.server 8001
 
 # Node (npx)
-npx --yes serve .
+npx --yes serve . -l 8001
 ```
 
-Open <http://localhost:8000>. The page references assets with absolute paths
+Open <http://localhost:8001>. (Port 8001 — 8000 is typically taken by
+another local project.) The page references assets with absolute paths
 (`/styles/main.css`, `/scripts/main.js`, `/assets/...`), which assume the site
 is served from the root of its host. For a project-style URL like
 `https://user.github.io/unilab/`, see the **Deploy** section below.

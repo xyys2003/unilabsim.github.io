@@ -738,8 +738,9 @@ a.chip--featured:hover { box-shadow: 0 0 22px rgba(34, 211, 238, 0.32); }
 
 .task__sims {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4);
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-5);
+  align-items: start;
 }
 .sim { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .sim__caption {
@@ -748,22 +749,38 @@ a.chip--featured:hover { box-shadow: 0 0 22px rgba(34, 211, 238, 0.32); }
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-soft);
-}
-/* MotrixSim sits in the first .sim slot of every task card by convention;
-   give that caption the same cyan featured treatment we use on the
-   Apple Silicon chip, so the two emphases read as one visual language. */
-.task__sims > .sim:first-child .sim__caption {
   color: var(--accent-cyan);
 }
-.task__sims > .sim:first-child .sim__caption::before {
+.sim__caption::before {
   content: '✦ ';
   color: var(--accent-cyan);
   opacity: 0.85;
 }
-.task__sims > .sim:first-child .placeholder.iframe-slot {
+.task__sims .placeholder.iframe-slot {
   border-color: rgba(34, 211, 238, 0.28);
   box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.06);
+}
+
+/* right-side panel for per-task introduction text */
+.task__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* nudge down so the heading aligns with the iframe top, not the caption */
+  padding-top: calc(12px + var(--space-2));
+}
+.task__panel-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+}
+.task__panel-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0;
 }
 
 /* iframe slot — placeholder styled for iframe-shaped content;
