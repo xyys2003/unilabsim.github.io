@@ -11,3 +11,5 @@ ScreenShot_*.png
 Thumbs.db
 .vscode/
 .idea/
+.probe/
+scripts/node_modules

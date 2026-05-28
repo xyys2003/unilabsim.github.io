@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="MotrixSim Web — Physics simulation examples" />
+        <title>MotrixSim Web — Examples</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            :root {
+                --bg-deep: #08080a;
+                --bg-surface: #0f0f13;
+                --bg-elevated: #1a1a1f;
+                --text-primary: #e8e8ec;
+                --text-secondary: #8b8b93;
+                --text-muted: #5a5a60;
+                /* Motphys blue — matches the HTML dock viewer theme accent (!1245). */
+                --accent: #58a6ff;
+                --accent-blue: #0891b2;
+                --accent-purple: #6366f1;
+                --border-subtle: rgba(255, 255, 255, 0.06);
+                --border-medium: rgba(255, 255, 255, 0.12);
+                --accent-dim: rgba(88, 166, 255, 0.16);
+                --shadow-elevation: 0 8px 32px rgba(0, 0, 0, 0.4);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                position: fixed;
+            }
+
+            body {
+                font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+                background: var(--bg-deep);
+                color: var(--text-primary);
+                overflow: hidden;
+                width: 100vw;
+                height: 100vh;
+                position: fixed;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-image: linear-gradient(rgba(88, 166, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(88, 166, 255, 0.03) 1px, transparent 1px);
+                background-size: 40px 40px;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            body::after {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: radial-gradient(ellipse at center, transparent 0%, rgba(8, 8, 10, 0.6) 100%);
+                pointer-events: none;
+                z-index: 1;
+            }
+
+            #canvas-container {
+                width: 100vw;
+                height: 100vh;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 1000;
+            }
+
+            canvas {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                cursor: grab;
+                z-index: 1000;
+            }
+
+            canvas:active {
+                cursor: grabbing;
+            }
+
+            /* Compact loading indicator: a light translucent scrim covers the
+               viewport to block input (and faintly dim the scene) while a scene
+               loads or swaps, with a small centered spinner + progress pill —
+               not a full-screen blackout. Used for first load and in-place
+               example switches alike. */
+            #loading {
+                position: fixed;
+                inset: 0;
+                display: flex;
+                flex-direction: row;
+                gap: 28px;
+                justify-content: center;
+                align-items: center;
+                background: rgba(180, 188, 196, 0.12);
+                backdrop-filter: blur(1px);
+                z-index: 9999;
+                transition: opacity 0.3s ease;
+            }
+
+            #loading.hidden {
+                opacity: 0;
+                pointer-events: none;
+                visibility: hidden;
+            }
+
+            /* Compact-indicator overrides: drop the full-screen decorations and
+               the oversized title; keep one small spinning ring + the progress
+               pill. */
+            #loading .measurement-marks,
+            #loading .circular-scale,
+            #loading .tech-info,
+            #loading-text {
+                display: none;
+            }
+
+            #loading .spinner-container {
+                width: 104px;
+                height: 104px;
+                margin: 0;
+            }
+
+            #loading .spinner-ring.middle,
+            #loading .spinner-ring.inner,
+            #loading .spinner-center {
+                display: none;
+            }
+
+            #loading .spinner-ring.outer {
+                border-width: 12px;
+            }
+
+            #loading #loading-progress {
+                margin: 0;
+                opacity: 1;
+                animation: none;
+                font-size: 26px;
+                padding: 12px 24px;
+            }
+
+            .measurement-marks {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 600px;
+                height: 600px;
+                opacity: 0.15;
+                pointer-events: none;
+            }
+
+            .measurement-marks::before,
+            .measurement-marks::after {
+                content: "";
+                position: absolute;
+            }
+
+            .measurement-marks::before {
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 1px;
+                height: 100%;
+                background: linear-gradient(to bottom, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+            }
+
+            .measurement-marks::after {
+                top: 50%;
+                left: 0;
+                transform: translateY(-50%);
+                width: 100%;
+                height: 1px;
+                background: linear-gradient(to right, transparent, var(--accent) 20%, var(--accent) 80%, transparent);
+            }
+
+            .circular-scale {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 300px;
+                height: 300px;
+                border: 1px solid rgba(0, 212, 170, 0.1);
+                border-radius: 50%;
+                opacity: 0.3;
+            }
+
+            .circular-scale::before {
+                content: "";
+                position: absolute;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 6px;
+                height: 6px;
+                background: var(--accent);
+                border-radius: 50%;
+            }
+
+            .spinner-container {
+                position: relative;
+                width: 120px;
+                height: 120px;
+                margin-bottom: 40px;
+            }
+
+            .spinner-ring {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: 2px solid transparent;
+                border-radius: 50%;
+            }
+
+            .spinner-ring.outer {
+                border-top-color: var(--accent);
+                animation: spin 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            }
+
+            .spinner-ring.middle {
+                top: 10px;
+                left: 10px;
+                width: calc(100% - 20px);
+                height: calc(100% - 20px);
+                border-right-color: var(--accent-blue);
+                animation: spin 2s cubic-bezier(0.4, 0, 0.2, 1) infinite reverse;
+            }
+
+            .spinner-ring.inner {
+                top: 20px;
+                left: 20px;
+                width: calc(100% - 40px);
+                height: calc(100% - 40px);
+                border-bottom-color: var(--accent-purple);
+                animation: spin 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .spinner-center {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 12px;
+                height: 12px;
+                background: var(--accent);
+                border-radius: 50%;
+                box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent-dim);
+                animation: pulse 2s ease-in-out infinite;
+            }
+
+            @keyframes pulse {
+                0%,
+                100% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+                50% {
+                    opacity: 0.7;
+                    transform: translate(-50%, -50%) scale(1.1);
+                }
+            }
+
+            #loading-text {
+                font-family: "Space Grotesk", sans-serif;
+                font-size: 24px;
+                font-weight: 300;
+                letter-spacing: 3px;
+                margin-bottom: 16px;
+                text-transform: uppercase;
+                color: var(--text-primary);
+                opacity: 0.9;
+            }
+
+            #loading-progress {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 13px;
+                color: var(--accent);
+                font-weight: 500;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                padding: 8px 16px;
+                background: var(--accent-dim);
+                border: 1px solid var(--accent);
+                border-radius: 4px;
+                opacity: 0;
+                animation: fadeIn 0.5s ease-out 0.3s forwards;
+            }
+
+            @keyframes fadeIn {
+                to {
+                    opacity: 1;
+                }
+            }
+
+            .tech-info {
+                position: absolute;
+                bottom: 60px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                color: var(--text-muted);
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            #error-message {
+                display: none;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: var(--bg-surface);
+                color: var(--text-primary);
+                padding: 32px 40px;
+                border-radius: 12px;
+                box-shadow: var(--shadow-elevation);
+                max-width: 540px;
+                text-align: center;
+                z-index: 10000;
+                border: 1px solid rgba(255, 68, 68, 0.3);
+                backdrop-filter: blur(20px);
+            }
+
+            #error-message.show {
+                display: block;
+                animation: errorSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            @keyframes errorSlideIn {
+                from {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0.95);
+                }
+                to {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1);
+                }
+            }
+
+            #error-message::before {
+                content: "⚠";
+                display: block;
+                font-size: 48px;
+                margin-bottom: 16px;
+            }
+
+            #error-message h3 {
+                font-family: "Space Grotesk", sans-serif;
+                font-size: 20px;
+                font-weight: 600;
+                margin-bottom: 12px;
+                color: #ff6b6b;
+            }
+
+            #error-message p {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 13px;
+                line-height: 1.6;
+                color: var(--text-secondary);
+                white-space: pre-line;
+            }
+
+            .info-banner {
+                position: fixed;
+                bottom: 32px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--bg-surface);
+                color: var(--text-primary);
+                padding: 16px 28px;
+                border-radius: 12px;
+                font-size: 14px;
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--border-medium);
+                box-shadow: var(--shadow-elevation);
+                z-index: 5;
+                display: none;
+                font-family: "Space Grotesk", sans-serif;
+                font-weight: 400;
+                letter-spacing: 0.3px;
+                pointer-events: none;
+            }
+
+            .info-banner::before {
+                content: "ⓘ";
+                display: inline-block;
+                margin-right: 10px;
+                font-size: 16px;
+                color: var(--accent);
+            }
+
+            .info-banner.show {
+                display: block;
+                animation: bannerSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            @keyframes bannerSlideUp {
+                from {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+            }
+
+            .corner-indicator {
+                position: fixed;
+                width: 20px;
+                height: 20px;
+                border-color: var(--border-medium);
+                border-style: solid;
+                pointer-events: none;
+                z-index: 5;
+                opacity: 0.4;
+            }
+
+            .corner-indicator.top-left {
+                top: 24px;
+                left: 24px;
+                border-width: 2px 0 0 2px;
+            }
+
+            .corner-indicator.top-right {
+                top: 24px;
+                right: 24px;
+                border-width: 2px 2px 0 0;
+            }
+
+            .corner-indicator.bottom-left {
+                bottom: 24px;
+                left: 24px;
+                border-width: 0 0 2px 2px;
+            }
+
+            .corner-indicator.bottom-right {
+                bottom: 24px;
+                right: 24px;
+                border-width: 0 2px 2px 0;
+            }
+
+            .status-bar {
+                position: fixed;
+                top: auto;
+                bottom: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                z-index: 5;
+                padding: 8px 16px;
+                background: var(--bg-surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: 20px;
+                opacity: 0;
+                transition: opacity 0.5s ease-out;
+                pointer-events: none;
+            }
+
+            .status-bar.visible {
+                opacity: 1;
+            }
+
+            .status-dot {
+                width: 6px;
+                height: 6px;
+                background: var(--accent);
+                border-radius: 50%;
+                animation: statusPulse 2s ease-in-out infinite;
+            }
+
+            @keyframes statusPulse {
+                0%,
+                100% {
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0.4;
+                }
+            }
+
+            .example-picker {
+                position: fixed;
+                top: 24px;
+                left: 24px;
+                z-index: 1100;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 8px 14px;
+                background: var(--bg-surface);
+                border: 1px solid var(--border-medium);
+                border-radius: 8px;
+                backdrop-filter: blur(20px);
+                box-shadow: var(--shadow-elevation);
+                opacity: 0;
+                transition: opacity 0.4s ease-out;
+                cursor: move;
+                user-select: none;
+            }
+
+            .example-picker.dragging {
+                transition: none;
+                opacity: 0.85;
+            }
+
+            .example-picker.visible {
+                opacity: 1;
+            }
+
+            .example-picker .picker-logo {
+                height: 66px;
+                width: auto;
+                display: block;
+                pointer-events: none;
+                /* Render at 66px but only occupy ~28px of layout height (the
+                   control row height) so the picker bar keeps its compact
+                   height — the logo overflows above/below instead of growing it. */
+                margin-block: -19px;
+            }
+
+            .example-picker label {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                color: var(--accent);
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+            }
+
+            .example-picker select {
+                appearance: none;
+                -webkit-appearance: none;
+                background: var(--bg-elevated);
+                border: 1px solid var(--border-subtle);
+                border-radius: 4px;
+                color: var(--text-primary);
+                font-family: "Space Grotesk", sans-serif;
+                font-size: 13px;
+                letter-spacing: 0.5px;
+                padding: 6px 28px 6px 10px;
+                cursor: pointer;
+                background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+                    linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+                background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+                background-size: 5px 5px, 5px 5px;
+                background-repeat: no-repeat;
+                transition: border-color 0.2s ease-out;
+            }
+
+            .example-picker select:hover,
+            .example-picker select:focus {
+                outline: none;
+                border-color: var(--accent);
+            }
+
+            .scanlines {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.03) 2px,
+                    rgba(0, 0, 0, 0.03) 4px
+                );
+                pointer-events: none;
+                z-index: 2;
+                opacity: 0.6;
+            }
+
+            #perf-stats {
+                position: fixed;
+                left: 16px;
+                bottom: 16px;
+                z-index: 1100;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                color: var(--text-muted);
+                background: var(--bg-surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: 6px;
+                padding: 6px 10px;
+                letter-spacing: 0.5px;
+                backdrop-filter: blur(10px);
+                opacity: 0;
+                transition: opacity 0.4s ease-out;
+                pointer-events: none;
+                white-space: nowrap;
+            }
+
+            /* Stat titles (FPS / Sim / Sync) in motphys blue; the numbers keep
+               the muted readout color set on #perf-stats. */
+            #perf-stats .stat-label {
+                color: var(--accent);
+                font-weight: 600;
+            }
+
+            #perf-stats.visible {
+                opacity: 1;
+            }
+
+            /* Embed mode: when the page runs inside an iframe (or `?embed=1`
+               is set), drop the picker / info banner / status bar / corner
+               trim / scanline overlay. The bottom-left `#perf-stats` and the
+               canvas are kept so the host page sees a clean scene + FPS
+               readout. `main.ts` adds `body.embedded` on init. */
+            body.embedded #example-picker,
+            body.embedded #info-banner,
+            body.embedded #status-bar,
+            body.embedded .corner-indicator,
+            body.embedded .scanlines {
+                display: none !important;
+            }
+        </style>
+      <script type="module" crossorigin src="./static/index-BUEThyqD.js"></script>
+    </head>
+    <body>
+        <div class="scanlines"></div>
+
+        <div id="loading">
+            <div class="measurement-marks"></div>
+            <div class="circular-scale"></div>
+
+            <div class="spinner-container">
+                <div class="spinner-ring outer"></div>
+                <div class="spinner-ring middle"></div>
+                <div class="spinner-ring inner"></div>
+                <div class="spinner-center"></div>
+            </div>
+
+            <div id="loading-text">MotrixSim Web</div>
+            <div id="loading-progress">Initializing</div>
+
+            <div class="tech-info">Physics Simulation Environment</div>
+        </div>
+
+        <div id="canvas-container">
+            <canvas id="bevy"></canvas>
+        </div>
+
+        <div class="example-picker" id="example-picker">
+            <img class="picker-logo" src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='UTF-8'?%3e%3csvg%20id='Layer_1'%20data-name='Layer%201'%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20450'%3e%3cdefs%3e%3cstyle%3e%20.cls-1%20{%20fill:%20%23fff;%20}%20%3c/style%3e%3c/defs%3e%3cg%3e%3cpath%20class='cls-1'%20d='m363.5,253.29h-13.56s0-45.66,0-45.66l-17.49,31.46h-9.11l-17.8-31.77v45.99h-13.56v-71.86h13.56l22.36,40.88,22.05-40.88h13.56v71.85Z'/%3e%3cpath%20class='cls-1'%20d='m372.51,229.05v-6.42c0-8,2.17-14.09,6.52-18.27,4.35-4.17,10.35-6.26,18.01-6.26s13.54,2.1,17.85,6.31,6.47,10.28,6.47,18.22v6.42c0,8.07-2.16,14.21-6.47,18.42-4.31,4.21-10.26,6.31-17.85,6.31s-13.66-2.1-18.01-6.31c-4.35-4.21-6.52-10.35-6.52-18.42Zm36.12-6.21c0-4.55-1-7.92-3-10.09-2-2.17-4.86-3.26-8.59-3.26-7.87,0-11.8,4.45-11.8,13.35v6.11c0,8.9,3.93,13.35,11.8,13.35s11.59-4.45,11.59-13.35v-6.11Z'/%3e%3cpath%20class='cls-1'%20d='m445.89,235.47c0,2.35.5,4.02,1.5,5.02,1,1,2.67,1.5,5.02,1.5h4.55v10.87h-6.93c-5.45,0-9.63-1.43-12.52-4.29-2.9-2.86-4.35-6.95-4.35-12.27v-28.25h-9.42v-9h9.42v-10.56l12.73-4.45v15.01h12.21v9h-12.21v27.43Z'/%3e%3cpath%20class='cls-1'%20d='m479.63,199.04v6.11c4-4.69,9.11-7.04,15.32-7.04s11.52,2.07,15.32,6.21,5.69,10.11,5.69,17.91v6.73c0,5.18-.91,9.64-2.74,13.4-1.83,3.76-4.33,6.61-7.5,8.54-3.17,1.93-6.8,2.9-10.87,2.9-6.42,0-11.38-2.14-14.9-6.42v21.63h-12.83v-69.97h12.52Zm23.49,29.39v-5.59c0-8.9-3.83-13.35-11.49-13.35-3.66,0-6.52,1.16-8.59,3.47-2.07,2.31-3.1,5.54-3.1,9.68v6.83c0,3.93,1.07,7.06,3.21,9.37,2.14,2.31,5.04,3.47,8.69,3.47s6.45-1.16,8.38-3.47c1.93-2.31,2.9-5.78,2.9-10.4Z'/%3e%3cpath%20class='cls-1'%20d='m537.48,181.44v23.29c1.86-2.07,4.14-3.64,6.83-4.71,2.69-1.07,5.59-1.6,8.69-1.6,6.21,0,11.04,1.83,14.49,5.49s5.17,8.8,5.17,15.42v33.53h-12.83v-30.95c0-8.07-3.55-12.11-10.66-12.11-3.66,0-6.52,1.05-8.59,3.16-2.07,2.1-3.11,5.26-3.11,9.47v30.43h-12.83v-71.42h12.83Z'/%3e%3cpath%20class='cls-1'%20d='m606.52,257.52c-1.52,3.93-3.76,6.8-6.73,8.59-2.97,1.79-6.83,2.69-11.59,2.69h-4.97v-11.49h5.59c2.48,0,4.29-.33,5.43-.98,1.14-.66,2.05-1.88,2.74-3.67l.31-.93-21.94-52.68h13.87l13.97,36.02,12.83-36.02h13.35l-22.87,58.48Z'/%3e%3cpath%20class='cls-1'%20d='m631.56,236.3v-.31h12.01v.21c0,2.14,1,3.83,3,5.07s4.97,1.86,8.9,1.86c3.66,0,6.43-.52,8.33-1.55s2.85-2.55,2.85-4.55c0-1.66-.67-2.93-2.02-3.83-1.34-.9-3.54-1.52-6.57-1.86l-7.97-.93c-6.07-.76-10.54-2.36-13.4-4.81-2.86-2.45-4.3-5.95-4.3-10.51,0-5.31,2-9.42,6-12.32,4-2.9,9.49-4.35,16.46-4.35s12.8,1.45,16.87,4.35c4.07,2.9,6.11,6.9,6.11,12.01v.41h-11.9v-.31c0-2.07-.93-3.66-2.79-4.76-1.86-1.1-4.66-1.66-8.38-1.66-3.52,0-6.12.5-7.81,1.5-1.69,1-2.54,2.43-2.54,4.3,0,1.52.59,2.73,1.76,3.62,1.17.9,3.14,1.48,5.9,1.76l8.59,1.04c6.21.69,10.8,2.33,13.77,4.92,2.97,2.59,4.45,6.12,4.45,10.61,0,5.59-2.16,9.87-6.47,12.83-4.31,2.97-10.19,4.45-17.65,4.45s-13.01-1.5-17.08-4.5c-4.07-3-6.11-7.23-6.11-12.68Z'/%3e%3c/g%3e%3cg%3e%3cpolygon%20class='cls-1'%20points='189.56%20197.29%20160.73%20197.29%20154.44%20205.29%20195.82%20205.29%20189.56%20197.29'/%3e%3cpath%20class='cls-1'%20d='m178.19,182.76c-1.53-1.96-4.5-1.96-6.04,0l-5.14,6.54h16.28l-5.11-6.53Z'/%3e%3cpath%20class='cls-1'%20d='m273.97,247.09l-50.33-64.33c-1.53-1.96-4.5-1.96-6.04,0l-19.8,25.06-4.34,5.47h-45.31l-6.29,8h45.44l-6.29,8h-45.43l-6.29,8h45.44l-6.29,8h-45.44l-1.41,1.79c-1.98,2.52-.19,6.21,3.01,6.21h146.35c3.2,0,4.99-3.68,3.02-6.2Z'/%3e%3c/g%3e%3c/svg%3e" alt="Motphys" />
+            <label for="example-select">Example</label>
+            <!--
+                The options are populated from `import.meta.glob` discovery in
+                `main.ts`; the placeholder below is the JS-disabled / pre-init
+                fallback only. Do not list examples here — keeping a hardcoded
+                copy in sync with the glob is a known maintenance hazard.
+            -->
+            <select id="example-select" disabled>
+                <option>Loading examples...</option>
+            </select>
+        </div>
+
+        <div class="corner-indicator top-left"></div>
+        <div class="corner-indicator top-right"></div>
+        <div class="corner-indicator bottom-left"></div>
+        <div class="corner-indicator bottom-right"></div>
+
+        <div class="status-bar" id="status-bar">
+            <div class="status-dot"></div>
+            <span>System Active</span>
+        </div>
+
+        <div id="error-message"></div>
+
+        <div id="perf-stats"></div>
+
+        <div class="info-banner" id="info-banner">
+            Pick an example from the top-right dropdown or use <code>#&lt;category/name&gt;</code> in the URL
+        </div>
+
+    </body>
+</html>
