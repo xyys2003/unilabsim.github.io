@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./shake_test-D8uwZXPT.js","./run-BqqJ8aMu.js","./render-app-X5WxVhps.js","./gyroscope-OxtPW-T-.js","./gyroscope_zero_gravity-5hQ0VXdv.js","./newton_cradle-DChq6xmc.js","./car-d8tcvbJu.js","./go1-DcHrSRji.js","./rotation-CQu2Oaeq.js","./assert-BVgGaJzk.js","./go1_multi_task-DiG3iEW0.js","./ik-D-tzYiyu.js","./keyboard_car-DXV2uiws.js","./local_arm-Dvgiz8WM.js","./mouse_click-BaksSgas.js","./osc-CrXQgSXR.js","./rm65_open_cabinet-BXQw_p6g.js","./robot_locomotion-BudlGJvj.js","./robot_locomotion_g1-CiM1SV5l.js","./robot_locomotion_g1_parlour-BA-qlqE-.js","./robot_locomotion_go1-DyXYNG4V.js","./robotic_arm-BPhXTa0_.js","./shadow_hand_repose-C0mmKF1Z.js","./empty-DO704pVe.js","./falling_ball-uzcytuXR.js","./load_from_str-4g1ReukI.js","./slope-FnZWDPP2.js","./actuator-Df9wmp2x.js","./adhesion-BnfQQiIH.js","./body-C3kMSKhP.js","./external_force-2t5ekgN9.js","./friction-Tg9wbusD.js","./geom-BKmE4_39.js","./hfield-CutO7B3C.js","./joint-CFLREfhV.js","./link-BQRnbwtf.js","./model-YACYlpNe.js","./options-Da_3Hoak.js","./site_and_sensor-CYyr2A7u.js","./actuator_kp_kd-DtNj-cNN.js","./touch_sensor_demo-CG4IdMSU.js","./allegro_inhand-KdNWAJDn.js","./unilab_runner-BG7dQw9i.js","./g1_climb_tracking-C_BAcVEK.js","./g1_flip_tracking-Ba9QOBPQ.js","./g1_motion_tracking_dance-CN3f7hWB.js","./g1_motion_tracking_shuttle-CSKxOjPb.js","./g1_sac_wbt_dance-BgoPiq9Z.js","./g1_walk_flat_ppo-Cj0wPcMr.js","./g1_walk_flat_sac-qZjfTISW.js","./g1_walk_rough-MjbWBMYy.js","./g1_wall_flip_tracking-BJnuOE7P.js","./go1_joystick_flat_ppo-C-rX59S9.js","./go2_arm_manip_loco-CEXWmLpr.js","./go2_handstand-CJqcGXL4.js","./go2_joystick_flat-CEuZR7Iy.js","./go2_joystick_rough-C3VCUlx4.js","./go2w_rough_tiles-Bu5kjVQF.js","./sharpa_inhand-CewKQChn.js"])))=>i.map(i=>d[i]);
-let i4, Bg, DA, Kx, t4, oI, aA, A4, q4, s4, Op, g4, G4, D4, M, o4, ri, Q4, iI, I4, e4, z3, u4, C4, B4, E4, l4, VB, f4, N4, d4, X, kg, ai, h4, F4, c4, w4, _4, W, a4, r4, Ot, j3, $3, R, R4, k4, y4, wE, n4;
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./shake_test-b2fKBsuT.js","./run-CaHCTi1t.js","./render-app-D1HwAi2F.js","./gyroscope-BDg9NA8G.js","./gyroscope_zero_gravity-zn9iLIlg.js","./newton_cradle-Dk-3c9QX.js","./car-BTqWUOaM.js","./go1-DbO6-PK0.js","./rotation-BHD6tz7U.js","./assert-BVgGaJzk.js","./go1_multi_task-DakFXMDo.js","./ik-FEQf55WI.js","./keyboard_car-CYz44s9z.js","./local_arm-D7g_YfDM.js","./mouse_click-CXi6L8ZU.js","./osc-BW3A1tbC.js","./rm65_open_cabinet-CW7Tychq.js","./robot_locomotion-BuVFIFkP.js","./robot_locomotion_g1-D7BQI4PM.js","./robot_locomotion_g1_parlour-CFmbSobU.js","./robot_locomotion_go1-Cwdu1YkU.js","./robotic_arm-C7h_todF.js","./shadow_hand_repose-szAeSyDV.js","./empty-arCpBuVB.js","./falling_ball-C954TSRu.js","./load_from_str-BPLOnHzu.js","./slope-gnJRw-G7.js","./actuator-i_c4d4_r.js","./adhesion-D_X0ZeYB.js","./body-YkDzVSt9.js","./external_force-CLXuR8QA.js","./friction-B7vM-uI3.js","./geom-3i9iv_mD.js","./hfield-DYCaexQj.js","./joint-Bq89vg03.js","./link-CktiqkqP.js","./model-D5tzg-os.js","./options-B0Cl0MPg.js","./site_and_sensor-CHICO0dJ.js","./actuator_kp_kd-CAN3xLef.js","./touch_sensor_demo-DGooLMUt.js","./allegro_inhand-DZWq3rk2.js","./unilab_runner-DqTOObTQ.js","./g1_climb_tracking-4o3GRwyL.js","./g1_flip_tracking-nb-M_XHV.js","./g1_motion_tracking_dance-DZ_JeeGl.js","./g1_motion_tracking_shuttle-BCSVUQEt.js","./g1_sac_wbt_dance-CpnuMNLR.js","./g1_walk_flat_ppo-DRMZdSDR.js","./g1_walk_flat_sac-BC4HQSdf.js","./g1_walk_rough-D-5Ab1C4.js","./g1_wall_flip_tracking-EThyRfER.js","./go1_joystick_flat_ppo-BPV22hz3.js","./go2_arm_manip_loco-CxC6BS9L.js","./go2_handstand-AHtJJZOi.js","./go2_joystick_flat-B2bor-cw.js","./go2_joystick_rough-D-fYryU_.js","./go2w_rough_tiles-BMPVwF7i.js","./sharpa_inhand-fQ0tk7bB.js"])))=>i.map(i=>d[i]);
+let i4, Bg, DA, Kx, t4, oI, aA, A4, q4, s4, Op, g4, G4, D4, M, o4, ri, Q4, iI, I4, e4, z3, u4, C4, B4, E4, l4, VB, f4, N4, d4, X, qg, ai, h4, F4, c4, w4, _4, W, a4, r4, Ot, j3, $3, R, R4, k4, y4, wE, n4;
 let __tla = (async ()=>{
     var Cc = Object.defineProperty;
     var B = (I, A)=>Cc(I, "name", {
@@ -198,7 +198,7 @@ let __tla = (async ()=>{
         }
     };
     B(Bg, "A$e");
-    function yg(I) {
+    function _g(I) {
         switch(I){
             case "complex128":
                 return 16;
@@ -223,7 +223,7 @@ let __tla = (async ()=>{
                 throw new Error(`Unknown dtype: ${I}`);
         }
     }
-    B(yg, "b$S");
+    B(_g, "b$S");
     function tI(I) {
         return I === "int64" || I === "int32" || I === "int16" || I === "int8" || I === "uint64" || I === "uint32" || I === "uint16" || I === "uint8";
     }
@@ -439,13 +439,13 @@ let __tla = (async ()=>{
         return I < 0 || Object.is(I, -0) ? "-" + Math.abs(I).toString() + "." : A === "+" ? "+" + I.toString() + "." : A === " " ? " " + I.toString() + "." : I.toString() + ".";
     }
     B(Tt, "T$m");
-    function Wg(I, A, g) {
+    function Og(I, A, g) {
         const Q = I.indexOf(".");
         if (Q === -1) return I.padStart(A + (g > 0 ? 1 + g : 0));
         const C = I.slice(0, Q), i = I.slice(Q + 1), E = C.padStart(A), o = g > 0 ? i.padEnd(g) : i;
         return E + "." + o;
     }
-    B(Wg, "M$A");
+    B(Og, "M$A");
     function $t(I) {
         let A = 0, g = 0;
         for (const Q of I){
@@ -481,12 +481,12 @@ let __tla = (async ()=>{
             const t = Q.map((a)=>Tt(a, A.sign));
             for (const a of I)Number.isFinite(a) || t.push(Number.isNaN(a) ? A.nanstr : (a > 0 ? "" : "-") + A.infstr);
             const { maxLeft: r, maxRight: s } = $t(t);
-            return (a)=>(A.suppress && Math.abs(a) < 1e-10 && a !== 0 && Number.isFinite(a) && (a = 0), Number.isNaN(a) ? Wg(A.nanstr, r, s) : Number.isFinite(a) ? Wg(Tt(a, A.sign), r, s) : Wg((a > 0 ? "" : "-") + A.infstr, r, s));
+            return (a)=>(A.suppress && Math.abs(a) < 1e-10 && a !== 0 && Number.isFinite(a) && (a = 0), Number.isNaN(a) ? Og(A.nanstr, r, s) : Number.isFinite(a) ? Og(Tt(a, A.sign), r, s) : Og((a > 0 ? "" : "-") + A.infstr, r, s));
         }
         const o = Q.map((t)=>KE(t, A.precision, !1, !0, ".", A.sign));
         for (const t of I)Number.isFinite(t) || o.push(Number.isNaN(t) ? A.nanstr : (t > 0 ? "" : "-") + A.infstr);
         const { maxLeft: e, maxRight: n } = $t(o);
-        return (t)=>(A.suppress && Math.abs(t) < 1e-10 && t !== 0 && Number.isFinite(t) && (t = 0), Number.isNaN(t) ? Wg(A.nanstr, e, n) : Number.isFinite(t) ? Wg(KE(t, A.precision, !1, !0, ".", A.sign), e, n) : Wg((t > 0 ? "" : "-") + A.infstr, e, n));
+        return (t)=>(A.suppress && Math.abs(t) < 1e-10 && t !== 0 && Number.isFinite(t) && (t = 0), Number.isNaN(t) ? Og(A.nanstr, e, n) : Number.isFinite(t) ? Og(KE(t, A.precision, !1, !0, ".", A.sign), e, n) : Og((t > 0 ? "" : "-") + A.infstr, e, n));
     }
     B(uE, "A$d");
     function fc(I, A) {
@@ -670,7 +670,7 @@ let __tla = (async ()=>{
         };
     }
     B(uc, "a$17");
-    const qg = {
+    const mg = {
         maxMemoryBytes: 268435456,
         scratchBytes: 8388608
     }, p = {
@@ -712,7 +712,7 @@ let __tla = (async ()=>{
     let lE = null, _I = 0, mi = !1, SI = 0, UB = 0, di = [];
     W = function() {
         if (!lE) {
-            const I = Math.ceil(qg.maxMemoryBytes / dc);
+            const I = Math.ceil(mg.maxMemoryBytes / dc);
             lE = new WebAssembly.Memory({
                 initial: I,
                 maximum: I
@@ -727,7 +727,7 @@ let __tla = (async ()=>{
     B(js, "w$15");
     function AA(I) {
         if (I > _I && (_I = I, mi)) {
-            SI = qg.maxMemoryBytes - qg.scratchBytes, js(_I, SI);
+            SI = mg.maxMemoryBytes - mg.scratchBytes, js(_I, SI);
             const A = SI - _I;
             A > 0 && Ts(_I, A), UB = SI;
         }
@@ -737,7 +737,7 @@ let __tla = (async ()=>{
         if (mi) return;
         mi = !0, W();
         const I = 8 * 1024 * 1024;
-        _I < I && (_I = I), SI = qg.maxMemoryBytes - qg.scratchBytes, js(_I, SI);
+        _I < I && (_I = I), SI = mg.maxMemoryBytes - mg.scratchBytes, js(_I, SI);
         const A = SI - _I;
         A > 0 && Ts(_I, A), UB = SI;
     }
@@ -794,9 +794,9 @@ let __tla = (async ()=>{
     function lA(I) {
         yt();
         const A = UB + 7 & -8, g = A + I;
-        if (g > qg.maxMemoryBytes) {
+        if (g > mg.maxMemoryBytes) {
             const Q = $s(I);
-            if (Q === 0) throw new Error(`WASM OOM: scratch full (${qg.scratchBytes} bytes) and heap malloc failed for ${I} bytes`);
+            if (Q === 0) throw new Error(`WASM OOM: scratch full (${mg.scratchBytes} bytes) and heap malloc failed for ${I} bytes`);
             return di.push(Q), Q;
         }
         return UB = g, A;
@@ -1706,7 +1706,7 @@ let __tla = (async ()=>{
             return this._base ?? null;
         }
         get itemsize() {
-            return yg(this._storage.dtype);
+            return _g(this._storage.dtype);
         }
         get nbytes() {
             return this.size * this.itemsize;
@@ -2177,11 +2177,11 @@ let __tla = (async ()=>{
         return DA.fromStorage(I, A);
     }
     B(L, "a$14");
-    function Lg(I, A) {
+    function Hg(I, A) {
         const g = A.base ?? A;
         return DA.fromStorage(I, g);
     }
-    B(Lg, "A$b");
+    B(Hg, "A$b");
     function Gt(I) {
         return I.map((A)=>L(A));
     }
@@ -2377,15 +2377,15 @@ let __tla = (async ()=>{
         return o;
     }
     B(RA, "U$I");
-    function Hg(I, A) {
+    function xg(I, A) {
         return [
             I[A * 2],
             I[A * 2 + 1]
         ];
     }
-    B(Hg, "d$s");
+    B(xg, "d$s");
     function oo(I, A) {
-        if (M(I.dtype)) return Hg(I.data, A);
+        if (M(I.dtype)) return xg(I.data, A);
         const g = I.iget(A);
         return g instanceof Y ? [
             g.re,
@@ -2396,7 +2396,7 @@ let __tla = (async ()=>{
         ];
     }
     B(oo, "z$r");
-    function xg(I, A, g) {
+    function Yg(I, A, g) {
         const Q = QD([
             Array.from(I.shape),
             Array.from(A.shape)
@@ -2409,33 +2409,33 @@ let __tla = (async ()=>{
         }
         return o;
     }
-    B(xg, "S$G");
+    B(Yg, "S$G");
     function dw(I, A) {
-        return typeof A == "number" ? mw(I, A) : M(I.dtype) || M(A.dtype) ? xg(I, A, (g, Q, C, i)=>g !== C ? g > C : Q > i) : LI(I, A, (g, Q)=>g > Q);
+        return typeof A == "number" ? mw(I, A) : M(I.dtype) || M(A.dtype) ? Yg(I, A, (g, Q, C, i)=>g !== C ? g > C : Q > i) : LI(I, A, (g, Q)=>g > Q);
     }
     B(dw, "H$g");
     function yw(I, A) {
-        return typeof A == "number" ? pw(I, A) : M(I.dtype) || M(A.dtype) ? xg(I, A, (g, Q, C, i)=>g !== C ? g >= C : Q >= i) : LI(I, A, (g, Q)=>g >= Q);
+        return typeof A == "number" ? pw(I, A) : M(I.dtype) || M(A.dtype) ? Yg(I, A, (g, Q, C, i)=>g !== C ? g >= C : Q >= i) : LI(I, A, (g, Q)=>g >= Q);
     }
     B(yw, "J$u");
     function _w(I, A) {
-        return typeof A == "number" ? Sw(I, A) : M(I.dtype) || M(A.dtype) ? xg(I, A, (g, Q, C, i)=>g !== C ? g < C : Q < i) : LI(I, A, (g, Q)=>g < Q);
+        return typeof A == "number" ? Sw(I, A) : M(I.dtype) || M(A.dtype) ? Yg(I, A, (g, Q, C, i)=>g !== C ? g < C : Q < i) : LI(I, A, (g, Q)=>g < Q);
     }
     B(_w, "K$h");
     function Gw(I, A) {
-        return typeof A == "number" ? Mw(I, A) : M(I.dtype) || M(A.dtype) ? xg(I, A, (g, Q, C, i)=>g !== C ? g <= C : Q <= i) : LI(I, A, (g, Q)=>g <= Q);
+        return typeof A == "number" ? Mw(I, A) : M(I.dtype) || M(A.dtype) ? Yg(I, A, (g, Q, C, i)=>g !== C ? g <= C : Q <= i) : LI(I, A, (g, Q)=>g <= Q);
     }
     B(Gw, "L$r");
     function Rw(I, A) {
-        return typeof A == "number" ? bw(I, A) : M(I.dtype) || M(A.dtype) ? xg(I, A, (g, Q, C, i)=>g === C && Q === i) : LI(I, A, (g, Q)=>g === Q);
+        return typeof A == "number" ? bw(I, A) : M(I.dtype) || M(A.dtype) ? Yg(I, A, (g, Q, C, i)=>g === C && Q === i) : LI(I, A, (g, Q)=>g === Q);
     }
     B(Rw, "P$i");
     function kw(I, A) {
-        return typeof A == "number" ? Jw(I, A) : M(I.dtype) || M(A.dtype) ? xg(I, A, (g, Q, C, i)=>g !== C || Q !== i) : LI(I, A, (g, Q)=>g !== Q);
+        return typeof A == "number" ? Jw(I, A) : M(I.dtype) || M(A.dtype) ? Yg(I, A, (g, Q, C, i)=>g !== C || Q !== i) : LI(I, A, (g, Q)=>g !== Q);
     }
     B(kw, "Q$t");
     function tD(I, A, g = 1e-5, Q = 1e-8) {
-        return typeof A == "number" ? Uw(I, A, g, Q) : M(I.dtype) || typeof A != "number" && M(A.dtype) ? xg(I, A, (C, i, E, o)=>{
+        return typeof A == "number" ? Uw(I, A, g, Q) : M(I.dtype) || typeof A != "number" && M(A.dtype) ? Yg(I, A, (C, i, E, o)=>{
             const e = C - E, n = i - o, t = Math.hypot(e, n), r = Math.hypot(E, o);
             return t <= Q + g * r;
         }) : LI(I, A, (C, i)=>{
@@ -2455,7 +2455,7 @@ let __tla = (async ()=>{
         if (M(I.dtype)) if (i) {
             const E = I.data, o = I.offset;
             for(let e = 0; e < C; e++){
-                const [n, t] = Hg(E, o + e);
+                const [n, t] = xg(E, o + e);
                 Q[e] = (n !== A ? n > A : t > 0) ? 1 : 0;
             }
         } else for(let E = 0; E < C; E++){
@@ -2474,7 +2474,7 @@ let __tla = (async ()=>{
         if (M(I.dtype)) if (i) {
             const E = I.data, o = I.offset;
             for(let e = 0; e < C; e++){
-                const [n, t] = Hg(E, o + e);
+                const [n, t] = xg(E, o + e);
                 Q[e] = (n !== A ? n >= A : t >= 0) ? 1 : 0;
             }
         } else for(let E = 0; E < C; E++){
@@ -2493,7 +2493,7 @@ let __tla = (async ()=>{
         if (M(I.dtype)) if (i) {
             const E = I.data, o = I.offset;
             for(let e = 0; e < C; e++){
-                const [n, t] = Hg(E, o + e);
+                const [n, t] = xg(E, o + e);
                 Q[e] = (n !== A ? n < A : t < 0) ? 1 : 0;
             }
         } else for(let E = 0; E < C; E++){
@@ -2512,7 +2512,7 @@ let __tla = (async ()=>{
         if (M(I.dtype)) if (i) {
             const E = I.data, o = I.offset;
             for(let e = 0; e < C; e++){
-                const [n, t] = Hg(E, o + e);
+                const [n, t] = xg(E, o + e);
                 Q[e] = (n !== A ? n <= A : t <= 0) ? 1 : 0;
             }
         } else for(let E = 0; E < C; E++){
@@ -2531,7 +2531,7 @@ let __tla = (async ()=>{
         if (M(i)) if (E) {
             const o = I.data, e = I.offset;
             for(let n = 0; n < C; n++){
-                const [t, r] = Hg(o, e + n);
+                const [t, r] = xg(o, e + n);
                 Q[n] = t === A && r === 0 ? 1 : 0;
             }
         } else for(let o = 0; o < C; o++){
@@ -2556,7 +2556,7 @@ let __tla = (async ()=>{
         if (M(i)) if (E) {
             const o = I.data, e = I.offset;
             for(let n = 0; n < C; n++){
-                const [t, r] = Hg(o, e + n);
+                const [t, r] = xg(o, e + n);
                 Q[n] = t !== A || r !== 0 ? 1 : 0;
             }
         } else for(let o = 0; o < C; o++){
@@ -2629,7 +2629,7 @@ let __tla = (async ()=>{
     B(eo, "S$F");
     const Yw = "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AkACQCACQX5xIgMNAEEAIQQMAQsgA0F/akEBdkEBaiIFQQNxIQYCQAJAIANBB08NAEEAIQQMAQsgBUF8cSIHQQF0IQRBACEDA0AgASADaiIFIAAgA2oiCP0AAwD9DP////////9//////////38iCf1O/QsDACAFQRBqIAhBEGr9AAMAIAn9Tv0LAwAgBUEgaiAIQSBq/QADACAJ/U79CwMAIAVBMGogCEEwav0AAwAgCf1O/QsDACADQcAAaiEDIAdBfGoiBw0ACwsgBkUNACAEIAZBAXRqIQggACAEQQN0IgVqIQMgASAFaiEFA0AgBSAD/QADAP0M/////////3//////////f/1O/QsDACADQRBqIQMgBUEQaiEFIAZBf2oiBg0ACyAIIQQLAkAgBCACTw0AIAQhBgJAIAIgBGtBA3EiCEUNACAEIAhqIQYgASAEQQN0IgVqIQMgACAFaiEFA0AgAyAFKwMAmTkDACADQQhqIQMgBUEIaiEFIAhBf2oiCA0ACwsgBCACa0F8Sw0AIAZBA3QhCCACIAZrIQYDQCABIAhqIgMgACAIaiIFKwMAmTkDACADQQhqIAVBCGorAwCZOQMAIANBEGogBUEQaisDAJk5AwAgA0EYaiAFQRhqKwMAmTkDACABQSBqIQEgAEEgaiEAIAZBfGoiBg0ACwsL";
     let pQ = null;
-    function Yg() {
+    function Kg() {
         if (pQ) return pQ;
         const I = atob(Yw), A = new Uint8Array(I.length);
         for(let Q = 0; Q < I.length; Q++)A[Q] = I.charCodeAt(Q);
@@ -2641,33 +2641,33 @@ let __tla = (async ()=>{
         const g = pQ.exports.__heap_base;
         return g && typeof g.value == "number" && AA(g.value), pQ;
     }
-    B(Yg, "g$N");
+    B(Kg, "g$N");
     function Kw(I, A, g) {
-        Yg().exports.abs_f64(I, A, g);
+        Kg().exports.abs_f64(I, A, g);
     }
     B(Kw, "o$y");
     function Xw(I, A, g) {
-        Yg().exports.abs_f32(I, A, g);
+        Kg().exports.abs_f32(I, A, g);
     }
     B(Xw, "D$16");
     function Pw(I, A, g) {
-        Yg().exports.abs_f16(I, A, g);
+        Kg().exports.abs_f16(I, A, g);
     }
     B(Pw, "e$O");
     function Vw(I, A, g) {
-        Yg().exports.abs_i64(I, A, g);
+        Kg().exports.abs_i64(I, A, g);
     }
     B(Vw, "n$11");
     function Ww(I, A, g) {
-        Yg().exports.abs_i32(I, A, g);
+        Kg().exports.abs_i32(I, A, g);
     }
     B(Ww, "r$S");
     function Ow(I, A, g) {
-        Yg().exports.abs_i16(I, A, g);
+        Kg().exports.abs_i16(I, A, g);
     }
     B(Ow, "F$P");
     function vw(I, A, g) {
-        Yg().exports.abs_i8(I, A, g);
+        Kg().exports.abs_i8(I, A, g);
     }
     B(vw, "w$11");
     const Zw = 32, Tw = {
@@ -4042,7 +4042,7 @@ let __tla = (async ()=>{
     B(Zl, "W$a");
     const Tl = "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";
     let XQ = null;
-    function Kg() {
+    function Xg() {
         if (XQ) return XQ;
         const I = atob(Tl), A = new Uint8Array(I.length);
         for(let Q = 0; Q < I.length; Q++)A[Q] = I.charCodeAt(Q);
@@ -4054,33 +4054,33 @@ let __tla = (async ()=>{
         const g = XQ.exports.__heap_base;
         return g && typeof g.value == "number" && AA(g.value), XQ;
     }
-    B(Kg, "g$H");
+    B(Xg, "g$H");
     function $l(I, A, g) {
-        Kg().exports.sign_f64(I, A, g);
+        Xg().exports.sign_f64(I, A, g);
     }
     B($l, "n$U");
     function zl(I, A, g) {
-        Kg().exports.sign_f32(I, A, g);
+        Xg().exports.sign_f32(I, A, g);
     }
     B(zl, "o$t");
     function jl(I, A, g) {
-        Kg().exports.sign_f16(I, A, g);
+        Xg().exports.sign_f16(I, A, g);
     }
     B(jl, "e$E");
     function AF(I, A, g) {
-        Kg().exports.sign_i64(I, A, g);
+        Xg().exports.sign_i64(I, A, g);
     }
     B(AF, "w$R");
     function IF(I, A, g) {
-        Kg().exports.sign_i32(I, A, g);
+        Xg().exports.sign_i32(I, A, g);
     }
     B(IF, "a$X");
     function gF(I, A, g) {
-        Kg().exports.sign_i16(I, A, g);
+        Xg().exports.sign_i16(I, A, g);
     }
     B(gF, "r$L");
     function QF(I, A, g) {
-        Kg().exports.sign_i8(I, A, g);
+        Xg().exports.sign_i8(I, A, g);
     }
     B(QF, "b$H");
     const CF = 32, BF = {
@@ -4119,7 +4119,7 @@ let __tla = (async ()=>{
     B(EF, "R$E");
     const tF = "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";
     let PQ = null;
-    function wg() {
+    function hg() {
         if (PQ) return PQ;
         const I = atob(tF), A = new Uint8Array(I.length);
         for(let Q = 0; Q < I.length; Q++)A[Q] = I.charCodeAt(Q);
@@ -4131,37 +4131,37 @@ let __tla = (async ()=>{
         const g = PQ.exports.__heap_base;
         return g && typeof g.value == "number" && AA(g.value), PQ;
     }
-    B(wg, "B$C");
+    B(hg, "B$C");
     function oF(I, A, g) {
-        wg().exports.square_f64(I, A, g);
+        hg().exports.square_f64(I, A, g);
     }
     B(oF, "s$13");
     function eF(I, A, g) {
-        wg().exports.square_f32(I, A, g);
+        hg().exports.square_f32(I, A, g);
     }
     B(eF, "e$D");
     function nF(I, A, g) {
-        wg().exports.square_c128(I, A, g);
+        hg().exports.square_c128(I, A, g);
     }
     B(nF, "D$T");
     function rF(I, A, g) {
-        wg().exports.square_c64(I, A, g);
+        hg().exports.square_c64(I, A, g);
     }
     B(rF, "w$P");
     function Po(I, A, g) {
-        wg().exports.square_i64(I, A, g);
+        hg().exports.square_i64(I, A, g);
     }
     B(Po, "n$T");
     function Vo(I, A, g) {
-        wg().exports.square_i32(I, A, g);
+        hg().exports.square_i32(I, A, g);
     }
     B(Vo, "r$K");
     function Wo(I, A, g) {
-        wg().exports.square_i16(I, A, g);
+        hg().exports.square_i16(I, A, g);
     }
     B(Wo, "q$t");
     function Oo(I, A, g) {
-        wg().exports.square_i8(I, A, g);
+        hg().exports.square_i8(I, A, g);
     }
     B(Oo, "F$H");
     const aF = 32, sF = {
@@ -4420,17 +4420,17 @@ let __tla = (async ()=>{
         I[A * 2] = g, I[A * 2 + 1] = Q;
     }
     B($A, "R$B");
-    function Og(I, A, g, Q) {
+    function vg(I, A, g, Q) {
         return I !== g ? I > g : A > Q;
     }
-    B(Og, "I$g");
+    B(vg, "I$g");
     function UF(I, A, g) {
         const Q = I.dtype, C = I.size, i = Array.from(I.shape), E = R.empty(i, Q), o = E.data, e = I.data, n = I.offset, t = A === null || typeof A == "number", r = g === null || typeof g == "number", s = !t && M(A.dtype), a = !r && M(g.dtype);
         for(let D = 0; D < C; D++){
             let [f, h] = XA(e, n + D), F, u;
             A === null ? (F = -1 / 0, u = -1 / 0) : typeof A == "number" ? (F = A, u = 0) : s ? [F, u] = XA(A.data, A.offset + D % A.size) : (F = Number(A.data[A.offset + D % A.size]), u = 0);
             let c, w;
-            g === null ? (c = 1 / 0, w = 1 / 0) : typeof g == "number" ? (c = g, w = 0) : a ? [c, w] = XA(g.data, g.offset + D % g.size) : (c = Number(g.data[g.offset + D % g.size]), w = 0), Og(F, u, f, h) && (f = F, h = u), Og(f, h, c, w) && (f = c, h = w), $A(o, D, f, h);
+            g === null ? (c = 1 / 0, w = 1 / 0) : typeof g == "number" ? (c = g, w = 0) : a ? [c, w] = XA(g.data, g.offset + D % g.size) : (c = Number(g.data[g.offset + D % g.size]), w = 0), vg(F, u, f, h) && (f = F, h = u), vg(f, h, c, w) && (f = c, h = w), $A(o, D, f, h);
         }
         return E;
     }
@@ -4439,12 +4439,12 @@ let __tla = (async ()=>{
         return I.isCContiguous && A.isCContiguous && I.shape.length === A.shape.length && I.shape.every((g, Q)=>g === A.shape[Q]);
     }
     B(ag, "q$q");
-    function _g(I) {
+    function Gg(I) {
         const A = R.empty(Array.from(I.shape), "int8"), g = I.data, Q = A.data, C = I.offset;
         for(let i = 0; i < I.size; i++)Q[i] = g[C + i];
         return A;
     }
-    B(_g, "P$e");
+    B(Gg, "P$e");
     function yE(I) {
         const A = FA("bool"), g = R.empty(Array.from(I.shape), A), Q = I.data, C = g.data, i = I.offset;
         for(let E = 0; E < I.size; E++)C[E] = Q[i + E];
@@ -4464,12 +4464,12 @@ let __tla = (async ()=>{
                 else if (y) _ = F, G = u;
                 else if (c) _ = l, G = N;
                 else {
-                    const k = Og(l, N, F, u);
+                    const k = vg(l, N, F, u);
                     (C ? k : !k) ? (_ = l, G = N) : (_ = F, G = u);
                 }
                 else if (y || c) _ = NaN, G = NaN;
                 else {
-                    const k = Og(l, N, F, u);
+                    const k = vg(l, N, F, u);
                     (C ? k : !k) ? (_ = l, G = N) : (_ = F, G = u);
                 }
                 $A(t, w, _, G);
@@ -4488,12 +4488,12 @@ let __tla = (async ()=>{
             else if (N) _ = w, G = l;
             else if (y) _ = u, G = c;
             else {
-                const k = Og(u, c, w, l);
+                const k = vg(u, c, w, l);
                 (C ? k : !k) ? (_ = u, G = c) : (_ = w, G = l);
             }
             else if (N || y) _ = NaN, G = NaN;
             else {
-                const k = Og(u, c, w, l);
+                const k = vg(u, c, w, l);
                 (C ? k : !k) ? (_ = u, G = c) : (_ = w, G = l);
             }
             $A(t, F, _, G);
@@ -4905,7 +4905,7 @@ let __tla = (async ()=>{
     }
     B(PF, "Me$1");
     function Vi(I, A) {
-        return cA(I.dtype, "mod", "Modulo is not defined for complex numbers."), typeof A != "number" && cA(A.dtype, "mod", "Modulo is not defined for complex numbers."), I.dtype === "bool" && (typeof A == "number" || A.dtype === "bool") ? Vi(_g(I), typeof A == "number" ? A : _g(A)) : typeof A == "number" ? VF(I, A) : AI(I, A, (g, Q)=>(g % Q + Q) % Q, "mod");
+        return cA(I.dtype, "mod", "Modulo is not defined for complex numbers."), typeof A != "number" && cA(A.dtype, "mod", "Modulo is not defined for complex numbers."), I.dtype === "bool" && (typeof A == "number" || A.dtype === "bool") ? Vi(Gg(I), typeof A == "number" ? A : Gg(A)) : typeof A == "number" ? VF(I, A) : AI(I, A, (g, Q)=>(g % Q + Q) % Q, "mod");
     }
     B(Vi, "x$q");
     function VF(I, A) {
@@ -4934,7 +4934,7 @@ let __tla = (async ()=>{
     }
     B(VF, "Ht$1");
     function kt(I, A) {
-        return cA(I.dtype, "floor_divide", "Floor division is not defined for complex numbers."), typeof A != "number" && cA(A.dtype, "floor_divide", "Floor division is not defined for complex numbers."), I.dtype === "bool" && (typeof A == "number" || A.dtype === "bool") ? kt(_g(I), typeof A == "number" ? A : _g(A)) : typeof A == "number" ? WF(I, A) : AI(I, A, (g, Q)=>Math.floor(g / Q), "floor_divide");
+        return cA(I.dtype, "floor_divide", "Floor division is not defined for complex numbers."), typeof A != "number" && cA(A.dtype, "floor_divide", "Floor division is not defined for complex numbers."), I.dtype === "bool" && (typeof A == "number" || A.dtype === "bool") ? kt(Gg(I), typeof A == "number" ? A : Gg(A)) : typeof A == "number" ? WF(I, A) : AI(I, A, (g, Q)=>Math.floor(g / Q), "floor_divide");
     }
     B(kt, "ut$6");
     function WF(I, A) {
@@ -5139,8 +5139,8 @@ let __tla = (async ()=>{
     }
     B(_i, "tt$3");
     function WE(I, A) {
-        if (cA(I.dtype, "fmod", "fmod is not defined for complex numbers."), typeof A != "number" && cA(A.dtype, "fmod", "fmod is not defined for complex numbers."), I.dtype === "bool") return WE(_g(I), typeof A == "number" ? A : A.dtype === "bool" ? _g(A) : A);
-        if (typeof A != "number" && A.dtype === "bool") return WE(I, _g(A));
+        if (cA(I.dtype, "fmod", "fmod is not defined for complex numbers."), typeof A != "number" && cA(A.dtype, "fmod", "fmod is not defined for complex numbers."), I.dtype === "bool") return WE(Gg(I), typeof A == "number" ? A : A.dtype === "bool" ? Gg(A) : A);
+        if (typeof A != "number" && A.dtype === "bool") return WE(I, Gg(A));
         if (typeof A == "number") {
             const g = I.copy(), Q = g.data, C = I.size;
             for(let i = 0; i < C; i++){
@@ -5712,7 +5712,7 @@ let __tla = (async ()=>{
         uint16: Cd,
         int8: Bd,
         uint8: id
-    }, vg = {
+    }, Zg = {
         float64: Float64Array,
         float32: Float32Array,
         float16: Float32Array,
@@ -5731,7 +5731,7 @@ let __tla = (async ()=>{
         if (g < bD * p.thresholdMultiplier) return null;
         const Q = BA(tA(I.dtype, A.dtype)), C = Ed[Q];
         if (C) {
-            const o = vg[Q], e = o.BYTES_PER_ELEMENT, n = g * e, t = X(n);
+            const o = Zg[Q], e = o.BYTES_PER_ELEMENT, n = g * e, t = X(n);
             if (!t) return null;
             p.wasmCallCount++, K();
             let r, s;
@@ -5743,7 +5743,7 @@ let __tla = (async ()=>{
         }
         const i = ed[Q];
         if (i) {
-            const o = vg[Q].BYTES_PER_ELEMENT, e = g * 4, n = X(e);
+            const o = Zg[Q].BYTES_PER_ELEMENT, e = g * 4, n = X(e);
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o), r = x(A.data, A.isWasmBacked, A.wasmPtr, A.offset, g, o);
@@ -5755,7 +5755,7 @@ let __tla = (async ()=>{
         }
         const E = od[Q];
         if (E) {
-            const o = vg[Q].BYTES_PER_ELEMENT, e = g * 8, n = X(e);
+            const o = Zg[Q].BYTES_PER_ELEMENT, e = g * 8, n = X(e);
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o), r = x(A.data, A.isWasmBacked, A.wasmPtr, A.offset, g, o);
@@ -5770,7 +5770,7 @@ let __tla = (async ()=>{
         if (g < bD * p.thresholdMultiplier) return null;
         const Q = BA(I.dtype), C = td[Q];
         if (C) {
-            const o = vg[Q], e = o.BYTES_PER_ELEMENT, n = g * e, t = X(n);
+            const o = Zg[Q], e = o.BYTES_PER_ELEMENT, n = g * e, t = X(n);
             if (!t) return null;
             p.wasmCallCount++, K();
             let r;
@@ -5782,7 +5782,7 @@ let __tla = (async ()=>{
         }
         const i = rd[Q];
         if (i) {
-            const o = vg[Q].BYTES_PER_ELEMENT, e = g * 4, n = X(e);
+            const o = Zg[Q].BYTES_PER_ELEMENT, e = g * 4, n = X(e);
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o);
@@ -5794,7 +5794,7 @@ let __tla = (async ()=>{
         }
         const E = nd[Q];
         if (E) {
-            const o = vg[Q].BYTES_PER_ELEMENT, e = g * 8, n = X(e);
+            const o = Zg[Q].BYTES_PER_ELEMENT, e = g * 8, n = X(e);
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o);
@@ -5969,12 +5969,12 @@ let __tla = (async ()=>{
         return g;
     }
     B(OE, "I$c");
-    function Zg(I) {
+    function Tg(I) {
         const A = FA("bool"), g = R.empty(Array.from(I.shape), A), Q = I.data, C = g.data, i = I.offset;
         for(let E = 0; E < I.size; E++)C[E] = Q[i + E];
         return g;
     }
-    B(Zg, "T$h");
+    B(Tg, "T$h");
     function ld(I) {
         const A = I.dtype;
         if (M(A)) {
@@ -6206,7 +6206,7 @@ let __tla = (async ()=>{
     }
     B(kd, "mt$3");
     function vE(I, A) {
-        return I.dtype === "bool" ? vE(Zg(I), typeof A == "number" ? A : A.dtype === "bool" ? Zg(A) : A) : typeof A != "number" && A.dtype === "bool" ? vE(I, Zg(A)) : (cA(I.dtype, "logaddexp", "logaddexp is not supported for complex numbers."), typeof A != "number" && cA(A.dtype, "logaddexp", "logaddexp is not supported for complex numbers."), typeof A == "number" ? md(I, A) : qd(I, A));
+        return I.dtype === "bool" ? vE(Tg(I), typeof A == "number" ? A : A.dtype === "bool" ? Tg(A) : A) : typeof A != "number" && A.dtype === "bool" ? vE(I, Tg(A)) : (cA(I.dtype, "logaddexp", "logaddexp is not supported for complex numbers."), typeof A != "number" && cA(A.dtype, "logaddexp", "logaddexp is not supported for complex numbers."), typeof A == "number" ? md(I, A) : qd(I, A));
     }
     B(vE, "O$a");
     function qd(I, A) {
@@ -6238,7 +6238,7 @@ let __tla = (async ()=>{
     }
     B(md, "X$b");
     function ZE(I, A) {
-        return I.dtype === "bool" ? ZE(Zg(I), typeof A == "number" ? A : A.dtype === "bool" ? Zg(A) : A) : typeof A != "number" && A.dtype === "bool" ? ZE(I, Zg(A)) : (cA(I.dtype, "logaddexp2", "logaddexp2 is not supported for complex numbers."), typeof A != "number" && cA(A.dtype, "logaddexp2", "logaddexp2 is not supported for complex numbers."), typeof A == "number" ? Sd(I, A) : pd(I, A));
+        return I.dtype === "bool" ? ZE(Tg(I), typeof A == "number" ? A : A.dtype === "bool" ? Tg(A) : A) : typeof A != "number" && A.dtype === "bool" ? ZE(I, Tg(A)) : (cA(I.dtype, "logaddexp2", "logaddexp2 is not supported for complex numbers."), typeof A != "number" && cA(A.dtype, "logaddexp2", "logaddexp2 is not supported for complex numbers."), typeof A == "number" ? Sd(I, A) : pd(I, A));
     }
     B(ZE, "E$T");
     function pd(I, A) {
@@ -6653,7 +6653,7 @@ let __tla = (async ()=>{
     B(ly, "k$v");
     const Fy = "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";
     let gC = null;
-    function hg() {
+    function ug() {
         if (gC) return gC;
         const I = atob(Fy), A = new Uint8Array(I.length);
         for(let Q = 0; Q < I.length; Q++)A[Q] = I.charCodeAt(Q);
@@ -6665,37 +6665,37 @@ let __tla = (async ()=>{
         const g = gC.exports.__heap_base;
         return g && typeof g.value == "number" && AA(g.value), gC;
     }
-    B(hg, "g$A");
+    B(ug, "g$A");
     function xe(I, A, g, Q) {
-        hg().exports.left_shift_i64(I, A, g, Q);
+        ug().exports.left_shift_i64(I, A, g, Q);
     }
     B(xe, "n$J");
     function Ye(I, A, g, Q) {
-        hg().exports.left_shift_scalar_i64(I, A, g, BigInt(Math.round(Q)));
+        ug().exports.left_shift_scalar_i64(I, A, g, BigInt(Math.round(Q)));
     }
     B(Ye, "a$P");
     function Ke(I, A, g, Q) {
-        hg().exports.left_shift_i32(I, A, g, Q);
+        ug().exports.left_shift_i32(I, A, g, Q);
     }
     B(Ke, "t$t");
     function Xe(I, A, g, Q) {
-        hg().exports.left_shift_scalar_i32(I, A, g, Q);
+        ug().exports.left_shift_scalar_i32(I, A, g, Q);
     }
     B(Xe, "r$B");
     function Pe(I, A, g, Q) {
-        hg().exports.left_shift_i16(I, A, g, Q);
+        ug().exports.left_shift_i16(I, A, g, Q);
     }
     B(Pe, "F$C");
     function Ve(I, A, g, Q) {
-        hg().exports.left_shift_scalar_i16(I, A, g, Q);
+        ug().exports.left_shift_scalar_i16(I, A, g, Q);
     }
     B(Ve, "b$B");
     function We(I, A, g, Q) {
-        hg().exports.left_shift_i8(I, A, g, Q);
+        ug().exports.left_shift_i8(I, A, g, Q);
     }
     B(We, "D$N");
     function Oe(I, A, g, Q) {
-        hg().exports.left_shift_scalar_i8(I, A, g, Q);
+        ug().exports.left_shift_scalar_i8(I, A, g, Q);
     }
     B(Oe, "c$q");
     const OD = 32, Ny = {
@@ -6885,12 +6885,12 @@ let __tla = (async ()=>{
         return C(n, e.ptr, g, A), R.fromWasmRegion(Array.from(I.shape), Q, e, g, i);
     }
     B(Oy, "H$b");
-    function Tg(I) {
+    function $g(I) {
         const A = R.empty(Array.from(I.shape), "int8"), g = I.data, Q = A.data, C = I.offset;
         for(let i = 0; i < I.size; i++)Q[i] = g[C + i];
         return A;
     }
-    B(Tg, "k$u");
+    B($g, "k$u");
     function GI(I, A) {
         if (!tI(I) && I !== "bool") throw new TypeError(`ufunc '${A}' not supported for the input types, and the inputs could not be safely coerced to any supported types`);
     }
@@ -7032,8 +7032,8 @@ let __tla = (async ()=>{
     }
     B(Q_, "Mt$1");
     function TE(I, A) {
-        if (I.dtype === "bool") return TE(Tg(I), typeof A == "number" ? A : A.dtype === "bool" ? Tg(A) : A);
-        if (typeof A != "number" && A.dtype === "bool") return TE(I, Tg(A));
+        if (I.dtype === "bool") return TE($g(I), typeof A == "number" ? A : A.dtype === "bool" ? $g(A) : A);
+        if (typeof A != "number" && A.dtype === "bool") return TE(I, $g(A));
         if (GI(I.dtype, "left_shift"), typeof A == "number") return ve(I, A);
         if (GI(A.dtype, "left_shift"), A.size === 1 || A.ndim === 1 && A.shape[0] === 1) {
             const g = Number(A.iget(0));
@@ -7070,8 +7070,8 @@ let __tla = (async ()=>{
     }
     B(ve, "J$l");
     function $E(I, A) {
-        if (I.dtype === "bool") return $E(Tg(I), typeof A == "number" ? A : A.dtype === "bool" ? Tg(A) : A);
-        if (typeof A != "number" && A.dtype === "bool") return $E(I, Tg(A));
+        if (I.dtype === "bool") return $E($g(I), typeof A == "number" ? A : A.dtype === "bool" ? $g(A) : A);
+        if (typeof A != "number" && A.dtype === "bool") return $E(I, $g(A));
         if (GI(I.dtype, "right_shift"), typeof A == "number") return Ze(I, A);
         if (GI(A.dtype, "right_shift"), A.size === 1 || A.ndim === 1 && A.shape[0] === 1) {
             const g = Number(A.iget(0));
@@ -7706,7 +7706,7 @@ let __tla = (async ()=>{
     B(O_, "x$l");
     const v_ = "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";
     let EC = null;
-    function ug() {
+    function lg() {
         if (EC) return EC;
         const I = atob(v_), A = new Uint8Array(I.length);
         for(let Q = 0; Q < I.length; Q++)A[Q] = I.charCodeAt(Q);
@@ -7718,37 +7718,37 @@ let __tla = (async ()=>{
         const g = EC.exports.__heap_base;
         return g && typeof g.value == "number" && AA(g.value), EC;
     }
-    B(ug, "o$h");
+    B(lg, "o$h");
     function Z_(I, A, g, Q) {
-        ug().exports.cross_f64(I, A, g, Q);
+        lg().exports.cross_f64(I, A, g, Q);
     }
     B(Z_, "e$s");
     function en(I, A, g, Q) {
-        ug().exports.cross_f32(I, A, g, Q);
+        lg().exports.cross_f32(I, A, g, Q);
     }
     B(en, "n$F");
     function T_(I, A, g, Q) {
-        ug().exports.cross_c128(I, A, g, Q);
+        lg().exports.cross_c128(I, A, g, Q);
     }
     B(T_, "a$M");
     function $_(I, A, g, Q) {
-        ug().exports.cross_c64(I, A, g, Q);
+        lg().exports.cross_c64(I, A, g, Q);
     }
     B($_, "b$x");
     function nn(I, A, g, Q) {
-        ug().exports.cross_i64(I, A, g, Q);
+        lg().exports.cross_i64(I, A, g, Q);
     }
     B(nn, "w$E");
     function rn(I, A, g, Q) {
-        ug().exports.cross_i32(I, A, g, Q);
+        lg().exports.cross_i32(I, A, g, Q);
     }
     B(rn, "u$p");
     function an(I, A, g, Q) {
-        ug().exports.cross_i16(I, A, g, Q);
+        lg().exports.cross_i16(I, A, g, Q);
     }
     B(an, "G$I");
     function sn(I, A, g, Q) {
-        ug().exports.cross_i8(I, A, g, Q);
+        lg().exports.cross_i8(I, A, g, Q);
     }
     B(sn, "t$q");
     const z_ = 8, j_ = {
@@ -7961,13 +7961,13 @@ let __tla = (async ()=>{
         return ui;
     }
     B(cG, "l$7");
-    function Xg() {
+    function Pg() {
         return cG();
     }
-    B(Xg, "o$g");
+    B(Pg, "o$g");
     let hn = null;
     function li() {
-        return hn ??= Xg() ? sG : tG, hn;
+        return hn ??= Pg() ? sG : tG, hn;
     }
     B(li, "n$B");
     const wG = 32, hG = {
@@ -8125,7 +8125,7 @@ let __tla = (async ()=>{
     B(Nn, "q$j");
     let dn = null;
     function Ji() {
-        return dn ??= Xg() ? SG : GG, dn;
+        return dn ??= Pg() ? SG : GG, dn;
     }
     B(Ji, "d$h");
     const bG = 32, JG = {
@@ -8396,7 +8396,7 @@ let __tla = (async ()=>{
     B(kn, "s$O");
     let qn = null;
     function pB() {
-        return qn ??= Xg() ? iR : AR, qn;
+        return qn ??= Pg() ? iR : AR, qn;
     }
     B(pB, "C$s");
     const tR = 32, oR = {
@@ -8693,7 +8693,7 @@ let __tla = (async ()=>{
     B(Ln, "e$o");
     let Hn = null;
     function lC() {
-        return Hn ??= Xg() ? yR : hR, Hn;
+        return Hn ??= Pg() ? yR : hR, Hn;
     }
     B(lC, "s$M");
     const GR = 32, RR = {
@@ -8752,7 +8752,7 @@ let __tla = (async ()=>{
     B(g0, "z$i");
     const mR = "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";
     let FC = null;
-    function lg() {
+    function Fg() {
         if (FC) return FC;
         const I = atob(mR), A = new Uint8Array(I.length);
         for(let Q = 0; Q < I.length; Q++)A[Q] = I.charCodeAt(Q);
@@ -8764,37 +8764,37 @@ let __tla = (async ()=>{
         const g = FC.exports.__heap_base;
         return g && typeof g.value == "number" && AA(g.value), FC;
     }
-    B(lg, "g$u");
+    B(Fg, "g$u");
     function pR(I, A, g, Q, C) {
-        lg().exports.outer_f64(I, A, g, Q, C);
+        Fg().exports.outer_f64(I, A, g, Q, C);
     }
     B(pR, "F$x");
     function xn(I, A, g, Q, C) {
-        lg().exports.outer_f32(I, A, g, Q, C);
+        Fg().exports.outer_f32(I, A, g, Q, C);
     }
     B(xn, "e$n");
     function SR(I, A, g, Q, C) {
-        lg().exports.outer_c128(I, A, g, Q, C);
+        Fg().exports.outer_c128(I, A, g, Q, C);
     }
     B(SR, "a$G");
     function MR(I, A, g, Q, C) {
-        lg().exports.outer_c64(I, A, g, Q, C);
+        Fg().exports.outer_c64(I, A, g, Q, C);
     }
     B(MR, "r$u");
     function Yn(I, A, g, Q, C) {
-        lg().exports.outer_i64(I, A, g, Q, C);
+        Fg().exports.outer_i64(I, A, g, Q, C);
     }
     B(Yn, "q$e");
     function Kn(I, A, g, Q, C) {
-        lg().exports.outer_i32(I, A, g, Q, C);
+        Fg().exports.outer_i32(I, A, g, Q, C);
     }
     B(Kn, "R$p");
     function Xn(I, A, g, Q, C) {
-        lg().exports.outer_i16(I, A, g, Q, C);
+        Fg().exports.outer_i16(I, A, g, Q, C);
     }
     B(Xn, "h$r");
     function Pn(I, A, g, Q, C) {
-        lg().exports.outer_i8(I, A, g, Q, C);
+        Fg().exports.outer_i8(I, A, g, Q, C);
     }
     B(Pn, "n$y");
     const bR = 32, JR = {
@@ -9116,7 +9116,7 @@ let __tla = (async ()=>{
     B(Zn, "w$u");
     let Tn = null;
     function RC() {
-        return Tn ??= Xg() ? Ek : Ik, Tn;
+        return Tn ??= Pg() ? Ek : Ik, Tn;
     }
     B(RC, "s$G");
     const ok = 32, ek = {
@@ -9284,7 +9284,7 @@ let __tla = (async ()=>{
     B(Ar, "n$w");
     let Ir = null;
     function pC() {
-        return Ir ??= Xg() ? yk : hk, Ir;
+        return Ir ??= Pg() ? yk : hk, Ir;
     }
     B(pC, "s$C");
     const Gk = 32, Rk = {
@@ -9402,7 +9402,7 @@ let __tla = (async ()=>{
     }));
     let gr = null;
     function zE() {
-        return gr ??= Xg() ? Lk : Mk, gr;
+        return gr ??= Pg() ? Lk : Mk, gr;
     }
     B(zE, "n$t");
     const Hk = 32, xk = {
@@ -9832,7 +9832,7 @@ let __tla = (async ()=>{
         throw new Error(`dot: unexpected combination of dimensions ${g}D · ${Q}D`);
     }
     B(xB, "nt$1");
-    function $g(I, A) {
+    function zg(I, A) {
         const [g = 0, Q = 0] = I.shape, [C = 0, i = 0] = A.shape;
         if (Q !== C) throw new Error(`matmul shape mismatch: (${g},${Q}) @ (${C},${i})`);
         const E = tA(I.dtype, A.dtype);
@@ -9896,7 +9896,7 @@ let __tla = (async ()=>{
         }
         return l;
     }
-    B($g, "tt$1");
+    B(zg, "tt$1");
     function zk(I, A) {
         const g = Math.max(I.length, A.length), Q = new Array(g);
         for(let C = 0; C < g; C++){
@@ -9907,13 +9907,13 @@ let __tla = (async ()=>{
         return Q;
     }
     B(zk, "re$1");
-    function mg(I, A) {
+    function pg(I, A) {
         const g = new Array(A.length);
         let Q = I;
         for(let C = A.length - 1; C >= 0; C--)g[C] = Q % A[C], Q = Math.floor(Q / A[C]);
         return g;
     }
-    B(mg, "H$8");
+    B(pg, "H$8");
     function Qr(I, A) {
         const g = A.length;
         let Q = 0;
@@ -9990,7 +9990,7 @@ let __tla = (async ()=>{
         ]) : A, o = i.ndim, e = E.ndim, n = i.shape[o - 2], t = i.shape[o - 1], r = E.shape[e - 2], s = E.shape[e - 1];
         if (t !== r) throw new Error(`matmul: shape mismatch: (...,${n},${t}) @ (...,${r},${s}): inner dimensions must match`);
         if (o === 2 && e === 2) {
-            const k = $g(i, E);
+            const k = zg(i, E);
             return Q && C ? GA(k, []) : Q ? GA(k, [
                 s
             ]) : C ? GA(k, [
@@ -9999,8 +9999,8 @@ let __tla = (async ()=>{
         }
         const a = Array.from(i.shape).slice(0, o - 2), D = Array.from(E.shape).slice(0, e - 2), f = zk(a, D), h = f.reduce((k, q)=>k * q, 1), F = tA(i.dtype, E.dtype), u = [];
         for(let k = 0; k < h; k++){
-            const q = mg(k, f), m = Qr(q, a), b = Qr(q, D), U = Cr(i, m, n, t), H = Cr(E, b, t, s);
-            u.push($g(U, H));
+            const q = pg(k, f), m = Qr(q, a), b = Qr(q, D), U = Cr(i, m, n, t), H = Cr(E, b, t, s);
+            u.push(zg(U, H));
         }
         const c = n * s, w = M(F), l = V(F), N = w ? 2 : 1, y = [
             ...f,
@@ -10515,7 +10515,7 @@ let __tla = (async ()=>{
         return E;
     }
     B(MB, "lt$3");
-    function Gg(I, A = "fro", g = !1) {
+    function Rg(I, A = "fro", g = !1) {
         if (I.ndim < 2) throw new Error(`matrix_norm: input must be at least 2D, got ${I.ndim}D`);
         if (I.ndim > 2) {
             const E = Array.from(I.shape).slice(0, -2), o = I.shape[I.ndim - 2], e = I.shape[I.ndim - 1], n = E.reduce((a, D)=>a * D, 1), t = R.empty(E, "float64"), r = t.data, s = RI(I);
@@ -10524,7 +10524,7 @@ let __tla = (async ()=>{
                     o,
                     e
                 ], "float64");
-                r[a] = Gg(f, A, !1);
+                r[a] = Rg(f, A, !1);
             }
             if (g) {
                 const a = [
@@ -10546,7 +10546,7 @@ let __tla = (async ()=>{
             }
             i = Math.sqrt(i);
         } else if (A === "nuc") {
-            const { s: E } = Rg(I);
+            const { s: E } = kg(I);
             i = 0;
             for(let o = 0; o < E.size; o++)i += Number(E.get(o));
         } else if (A === 1) {
@@ -10578,10 +10578,10 @@ let __tla = (async ()=>{
                 i = Math.min(i, o);
             }
         } else if (A === 2) {
-            const { s: E } = Rg(I);
+            const { s: E } = kg(I);
             i = Number(E.get(0));
         } else if (A === -2) {
-            const { s: E } = Rg(I);
+            const { s: E } = kg(I);
             i = Number(E.get(E.size - 1));
         } else throw new Error(`matrix_norm: invalid ord value: ${A}`);
         if (g) {
@@ -10596,7 +10596,7 @@ let __tla = (async ()=>{
         }
         return i;
     }
-    B(Gg, "rt$1");
+    B(Rg, "rt$1");
     function Bq(I, A = null, g = null, Q = !1) {
         if (A === null) {
             if (g === null) return MB(I, 2, null, Q);
@@ -10606,7 +10606,7 @@ let __tla = (async ()=>{
         if (Array.isArray(g)) {
             if (g.length !== 2) throw new Error("norm: axis must be a 2-tuple for matrix norms");
             const C = g[0] < 0 ? I.ndim + g[0] : g[0], i = g[1] < 0 ? I.ndim + g[1] : g[1], E = A ?? "fro";
-            if (I.ndim === 2) return Gg(I, E, Q);
+            if (I.ndim === 2) return Rg(I, E, Q);
             const o = I.ndim, e = Array.from({
                 length: o
             }, (h, F)=>F).filter((h)=>h !== C && h !== i), n = e.map((h)=>I.shape[h]), t = n.reduce((h, F)=>h * F, 1) || 1, r = I.shape[C], s = I.shape[i], a = [
@@ -10626,7 +10626,7 @@ let __tla = (async ()=>{
                     l,
                     N
                 ], Number(D.get(...F, l, N)));
-                const w = Gg(c, E, !1);
+                const w = Rg(c, E, !1);
                 f[h] = typeof w == "number" ? w : Number(w);
             }
             if (Q) {
@@ -10635,7 +10635,7 @@ let __tla = (async ()=>{
             }
             return n.length === 0 ? f[0] : R.fromData(f, n, "float64");
         }
-        if (I.ndim === 2 && g === null && (A === "fro" || A === "nuc")) return Gg(I, A, Q);
+        if (I.ndim === 2 && g === null && (A === "fro" || A === "nuc")) return Rg(I, A, Q);
         if (typeof A != "number" && A !== null) throw new Error(`norm: ord '${A}' not valid for vector norm`);
         return MB(I, A ?? 2, g, Q);
     }
@@ -10655,7 +10655,7 @@ let __tla = (async ()=>{
                 f
             ], "float64");
             for(let l = 0; l < F; l++){
-                const N = mg(l, a), y = R.zeros([
+                const N = pg(l, a), y = R.zeros([
                     D,
                     f
                 ], "float64");
@@ -10804,7 +10804,7 @@ let __tla = (async ()=>{
                 e
             ], "float64"), s = r.data;
             for(let a = 0; a < t; a++){
-                const D = mg(a, o), f = R.zeros([
+                const D = pg(a, o), f = R.zeros([
                     e,
                     e
                 ], "float64");
@@ -10872,7 +10872,7 @@ let __tla = (async ()=>{
         return E;
     }
     B(i0, "se$1");
-    function Rg(I) {
+    function kg(I) {
         if (I.ndim !== 2) throw new Error(`svd: input must be 2D, got ${I.ndim}D`);
         const A = vR(I);
         if (A) return A;
@@ -10959,7 +10959,7 @@ let __tla = (async ()=>{
             vt: r
         };
     }
-    B(Rg, "K$9");
+    B(kg, "K$9");
     function pt(I) {
         const A = I.shape[0], g = 100 * A * A, Q = 1e-10, C = [];
         for(let o = 0; o < A; o++){
@@ -11009,7 +11009,7 @@ let __tla = (async ()=>{
                     o
                 ], "float64");
                 for(let f = 0; f < e; f++){
-                    const h = mg(f, C), F = R.zeros([
+                    const h = pg(f, C), F = R.zeros([
                         i,
                         E
                     ], I.dtype);
@@ -11017,7 +11017,7 @@ let __tla = (async ()=>{
                         l,
                         N
                     ], I.get(...h, l, N));
-                    const { u, s: c, vt: w } = Rg(F);
+                    const { u, s: c, vt: w } = kg(F);
                     for(let l = 0; l < o; l++)D.set([
                         ...h,
                         l
@@ -11039,7 +11039,7 @@ let __tla = (async ()=>{
                 E
             ], "float64");
             for(let D = 0; D < e; D++){
-                const f = mg(D, C), h = R.zeros([
+                const f = pg(D, C), h = R.zeros([
                     i,
                     E
                 ], I.dtype);
@@ -11070,7 +11070,7 @@ let __tla = (async ()=>{
                 vt: a
             };
         }
-        const Q = Rg(I);
+        const Q = kg(I);
         if (!g) return Q.u.dispose(), Q.vt.dispose(), Q.s;
         if (!A) {
             const [C, i] = I.shape, E = Math.min(C, i), o = R.zeros([
@@ -11149,7 +11149,7 @@ let __tla = (async ()=>{
                 const t = I.get(0, 0), r = I.get(0, 1), s = I.get(1, 0), a = I.get(1, 1);
                 return t.mul(a).sub(r.mul(s));
             }
-            const { lu: e, sign: n } = pg(I);
+            const { lu: e, sign: n } = Sg(I);
             try {
                 const t = e.data;
                 let r = n, s = 0;
@@ -11174,7 +11174,7 @@ let __tla = (async ()=>{
                 return e.lu.dispose(), t;
             }
         }
-        const { lu: E, sign: o } = pg(I);
+        const { lu: E, sign: o } = Sg(I);
         try {
             const e = E.data;
             let n = o;
@@ -11185,7 +11185,7 @@ let __tla = (async ()=>{
         }
     }
     B(jE, "St$2");
-    function pg(I) {
+    function Sg(I) {
         const [A, g] = I.shape, Q = A, C = g;
         if (M(I.dtype)) return iq(I, Q, C);
         const i = R.zeros([
@@ -11224,7 +11224,7 @@ let __tla = (async ()=>{
             sign: n
         };
     }
-    B(pg, "Y$a");
+    B(Sg, "Y$a");
     function iq(I, A, g) {
         const Q = R.zeros([
             A,
@@ -11325,7 +11325,7 @@ let __tla = (async ()=>{
                 if (r.dispose(), D) return D;
             }
         }
-        const { lu: i, piv: E } = pg(I), o = i.data, e = R.zeros([
+        const { lu: i, piv: E } = Sg(I), o = i.data, e = R.zeros([
             C,
             C
         ], "float64"), n = e.data;
@@ -11348,7 +11348,7 @@ let __tla = (async ()=>{
     }
     B(QQ, "st$1");
     function Eq(I, A) {
-        const { lu: g, piv: Q } = pg(I), C = g.data;
+        const { lu: g, piv: Q } = Sg(I), C = g.data;
         for(let e = 0; e < A; e++){
             const n = (e * A + e) * 2;
             if (C[n] * C[n] + C[n + 1] * C[n + 1] < 1e-30) throw g.dispose(), new Error("inv: singular matrix");
@@ -11383,7 +11383,7 @@ let __tla = (async ()=>{
     function Br(I, A) {
         const [g] = I.shape, Q = g;
         if (M(I.dtype) || M(A.dtype)) return tq(I, A, Q);
-        const { lu: C, piv: i } = pg(I);
+        const { lu: C, piv: i } = Sg(I);
         try {
             const E = C.data, o = A.data, e = new Float64Array(Q);
             for(let s = 0; s < Q; s++)e[s] = Number(o[i[s]]);
@@ -11410,7 +11410,7 @@ let __tla = (async ()=>{
     }
     B(Br, "It$1");
     function tq(I, A, g) {
-        const { lu: Q, piv: C } = pg(I);
+        const { lu: Q, piv: C } = Sg(I);
         try {
             const i = Q.data, E = new Float64Array(g), o = new Float64Array(g);
             for(let a = 0; a < g; a++){
@@ -11522,7 +11522,7 @@ let __tla = (async ()=>{
             1
         ]) : A, o = E.shape[1];
         if (E.shape[0] !== Q) throw new Error(`lstsq: incompatible shapes (${Q},${C}) and (${A.shape.join(",")})`);
-        const { u: e, s: n, vt: t } = Rg(I);
+        const { u: e, s: n, vt: t } = kg(I);
         try {
             const r = n.data, s = e.data, a = t.data, D = g ?? Math.max(Q, C) * Number.EPSILON, f = r[0] * D;
             let h = 0;
@@ -11543,7 +11543,7 @@ let __tla = (async ()=>{
                 Q
             ], "float64"), w = c.data;
             for(let G = 0; G < i; G++)for(let k = 0; k < Q; k++)w[G * Q + k] = s[k * Q + G];
-            const l = SB(c, E) ?? $g(c, E), N = SB(F, l) ?? $g(F, l);
+            const l = SB(c, E) ?? zg(c, E), N = SB(F, l) ?? zg(F, l);
             F.dispose(), c.dispose(), l.dispose();
             let y;
             if (Q > C && h === C) {
@@ -11553,7 +11553,7 @@ let __tla = (async ()=>{
                 const G = y.data, k = A.ndim === 1 ? GA(N, [
                     C,
                     1
-                ]) : N, q = SB(I, k) ?? $g(I, k);
+                ]) : N, q = SB(I, k) ?? zg(I, k);
                 k !== N && k.dispose();
                 const m = q.data;
                 for(let b = 0; b < o; b++){
@@ -11595,9 +11595,9 @@ let __tla = (async ()=>{
             }
         }
         if (g !== Q) throw new Error(`cond: matrix must be square for p=${A}`);
-        const C = Gg(I, A), i = QQ(I);
+        const C = Rg(I, A), i = QQ(I);
         try {
-            const E = Gg(i, A);
+            const E = Rg(i, A);
             return C * E;
         } finally{
             i.dispose();
@@ -11700,7 +11700,7 @@ let __tla = (async ()=>{
             }
             return r;
         }
-        const [g, Q] = I.shape, { u: C, s: i, vt: E } = Rg(I);
+        const [g, Q] = I.shape, { u: C, s: i, vt: E } = kg(I);
         try {
             const o = Math.min(g, Q), e = i.data, n = e[0] * A, t = R.zeros([
                 Q,
@@ -11718,7 +11718,7 @@ let __tla = (async ()=>{
                 g
             ], "float64"), a = s.data, D = C.data;
             for(let h = 0; h < o; h++)for(let F = 0; F < g; F++)a[h * g + F] = D[F * g + h];
-            const f = SB(t, s) ?? $g(t, s);
+            const f = SB(t, s) ?? zg(t, s);
             return t.dispose(), s.dispose(), f;
         } finally{
             C.dispose(), i.dispose(), E.dispose();
@@ -11739,7 +11739,7 @@ let __tla = (async ()=>{
                 r
             ], "float64"), h = D.data, F = f.data;
             for(let u = 0; u < a; u++){
-                const c = mg(u, t), w = R.zeros([
+                const c = pg(u, t), w = R.zeros([
                     r,
                     r
                 ], "float64");
@@ -11868,7 +11868,7 @@ let __tla = (async ()=>{
                 s
             ], "float64"), F = f.data, u = h.data;
             for(let c = 0; c < D; c++){
-                const w = mg(c, r), l = R.zeros([
+                const w = pg(c, r), l = R.zeros([
                     s,
                     s
                 ], "float64");
@@ -12157,7 +12157,7 @@ let __tla = (async ()=>{
                 };
             }
         }
-        const { lu: C, sign: i } = pg(I);
+        const { lu: C, sign: i } = Sg(I);
         try {
             const E = C.data, o = M(C.dtype);
             let e = 0, n = i;
@@ -12276,7 +12276,7 @@ let __tla = (async ()=>{
     }
     B(n0, "b$v");
     function Lt(I, A) {
-        return Lg(wi(J(I), A), I);
+        return Hg(wi(J(I), A), I);
     }
     B(Lt, "l$6");
     function r0(I, A) {
@@ -12299,11 +12299,11 @@ let __tla = (async ()=>{
     }
     B(Nq, "g$o");
     function dq(I) {
-        return Lg(cq(J(I)), I);
+        return Hg(cq(J(I)), I);
     }
     B(dq, "x$h");
     function yq(I, A) {
-        return Lg(wq(J(I), A), I);
+        return Hg(wq(J(I), A), I);
     }
     B(yq, "d$g");
     function _q(I, A) {
@@ -12397,7 +12397,7 @@ let __tla = (async ()=>{
             return typeof C == "number" ? C : L(C);
         }, "vector_norm"),
         matrix_norm: B((I, A, g)=>{
-            const Q = Gg(J(I), A, g);
+            const Q = Rg(J(I), A, g);
             return typeof Q == "number" ? Q : L(Q);
         }, "matrix_norm"),
         cross: B((I, A, g, Q, C, i)=>Gq(I, A, g, Q, C, i), "cross"),
@@ -12841,7 +12841,7 @@ let __tla = (async ()=>{
     B(Dr, "O$6");
     const _m = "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";
     let HC = null;
-    function Pg() {
+    function Vg() {
         if (HC) return HC;
         const I = atob(_m), A = new Uint8Array(I.length);
         for(let Q = 0; Q < I.length; Q++)A[Q] = I.charCodeAt(Q);
@@ -12853,33 +12853,33 @@ let __tla = (async ()=>{
         const g = HC.exports.__heap_base;
         return g && typeof g.value == "number" && AA(g.value), HC;
     }
-    B(Pg, "g$j");
+    B(Vg, "g$j");
     function Gm(I, A, g) {
-        Pg().exports.logical_not_f64(I, A, g);
+        Vg().exports.logical_not_f64(I, A, g);
     }
     B(Gm, "e$h");
     function Rm(I, A, g) {
-        Pg().exports.logical_not_f32(I, A, g);
+        Vg().exports.logical_not_f32(I, A, g);
     }
     B(Rm, "s$w");
     function km(I, A, g) {
-        Pg().exports.logical_not_f16(I, A, g);
+        Vg().exports.logical_not_f16(I, A, g);
     }
     B(km, "a$u");
     function fr(I, A, g) {
-        Pg().exports.logical_not_i64(I, A, g);
+        Vg().exports.logical_not_i64(I, A, g);
     }
     B(fr, "t$l");
     function cr(I, A, g) {
-        Pg().exports.logical_not_i32(I, A, g);
+        Vg().exports.logical_not_i32(I, A, g);
     }
     B(cr, "r$m");
     function wr(I, A, g) {
-        Pg().exports.logical_not_i16(I, A, g);
+        Vg().exports.logical_not_i16(I, A, g);
     }
     B(wr, "b$q");
     function hr(I, A, g) {
-        Pg().exports.logical_not_i8(I, A, g);
+        Vg().exports.logical_not_i8(I, A, g);
     }
     B(hr, "F$p");
     const qm = 32, mm = {
@@ -13200,7 +13200,7 @@ let __tla = (async ()=>{
     B(Ur, "v$9");
     const Ap = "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";
     let KC = null;
-    function Vg() {
+    function Wg() {
         if (KC) return KC;
         const I = atob(Ap), A = new Uint8Array(I.length);
         for(let Q = 0; Q < I.length; Q++)A[Q] = I.charCodeAt(Q);
@@ -13212,33 +13212,33 @@ let __tla = (async ()=>{
         const g = KC.exports.__heap_base;
         return g && typeof g.value == "number" && AA(g.value), KC;
     }
-    B(Vg, "E$v");
+    B(Wg, "E$v");
     function Ip(I, A, g) {
-        Vg().exports.signbit_f64(I, A, g);
+        Wg().exports.signbit_f64(I, A, g);
     }
     B(Ip, "s$t");
     function gp(I, A, g) {
-        Vg().exports.signbit_f32(I, A, g);
+        Wg().exports.signbit_f32(I, A, g);
     }
     B(gp, "n$o");
     function Qp(I, A, g) {
-        Vg().exports.signbit_f16(I, A, g);
+        Wg().exports.signbit_f16(I, A, g);
     }
     B(Qp, "e$e");
     function Cp(I, A, g) {
-        Vg().exports.signbit_i64(I, A, g);
+        Wg().exports.signbit_i64(I, A, g);
     }
     B(Cp, "D$n");
     function Bp(I, A, g) {
-        Vg().exports.signbit_i32(I, A, g);
+        Wg().exports.signbit_i32(I, A, g);
     }
     B(Bp, "t$i");
     function ip(I, A, g) {
-        Vg().exports.signbit_i16(I, A, g);
+        Wg().exports.signbit_i16(I, A, g);
     }
     B(ip, "b$m");
     function Ep(I, A, g) {
-        Vg().exports.signbit_i8(I, A, g);
+        Wg().exports.signbit_i8(I, A, g);
     }
     B(Ep, "r$k");
     const tp = 32, op = {
@@ -13657,7 +13657,7 @@ let __tla = (async ()=>{
         const g = hQ(I.shape, A.shape), Q = g.reduce((n, t)=>n * t, 1), C = FA(tA(I.dtype, A.dtype)), i = R.zeros(g, C), E = i.data, o = Li(I, g), e = Li(A, g);
         for(let n = 0; n < Q; n++){
             const t = Number(o.iget(n)), r = Number(e.iget(n));
-            E[n] = zg(t, r);
+            E[n] = jg(t, r);
         }
         return i;
     }
@@ -13666,7 +13666,7 @@ let __tla = (async ()=>{
         const g = FA(tA(I.dtype, A.dtype)), Q = R.zeros(Array.from(I.shape), g), C = Q.data, i = I.size, E = I.data, o = A.data, e = I.offset, n = A.offset, t = V(I.dtype), r = V(A.dtype);
         for(let s = 0; s < i; s++){
             const a = t ? Number(E[e + s]) : E[e + s], D = r ? Number(o[n + s]) : o[n + s];
-            C[s] = zg(a, D);
+            C[s] = jg(a, D);
         }
         return Q;
     }
@@ -13677,13 +13677,13 @@ let __tla = (async ()=>{
             const E = I.data, o = I.offset;
             if (V(I.dtype)) {
                 const e = E;
-                for(let n = 0; n < i; n++)C[n] = zg(Number(e[o + n]), A);
-            } else for(let e = 0; e < i; e++)C[e] = zg(E[o + e], A);
-        } else for(let E = 0; E < i; E++)C[E] = zg(Number(I.iget(E)), A);
+                for(let n = 0; n < i; n++)C[n] = jg(Number(e[o + n]), A);
+            } else for(let e = 0; e < i; e++)C[e] = jg(E[o + e], A);
+        } else for(let E = 0; E < i; E++)C[E] = jg(Number(I.iget(E)), A);
         return Q;
     }
     B(_p, "et$1");
-    function zg(I, A) {
+    function jg(I, A) {
         if (Number.isNaN(I) || Number.isNaN(A)) return NaN;
         if (I === A) return A;
         if (I === 0) return A > 0 ? Number.MIN_VALUE : -Number.MIN_VALUE;
@@ -13692,7 +13692,7 @@ let __tla = (async ()=>{
         let i = C[0];
         return (I > 0 ? A > I : A < I) ? i = i + 1n : i = i - 1n, C[0] = i, Q[0];
     }
-    B(zg, "z$f");
+    B(jg, "z$f");
     function Gp(I) {
         cA(I.dtype, "spacing", "spacing is only defined for real numbers.");
         const A = new Set([
@@ -13756,7 +13756,7 @@ let __tla = (async ()=>{
         if (Number.isNaN(I)) return NaN;
         if (!Number.isFinite(I)) return NaN;
         if (Math.abs(I) === 0) return Number.MIN_VALUE;
-        const A = zg(I, 1 / 0);
+        const A = jg(I, 1 / 0);
         return Math.abs(A - I);
     }
     B(GE, "U$p");
@@ -15391,7 +15391,7 @@ let __tla = (async ()=>{
         uint8: tf
     };
     function RE(I, A, g, Q) {
-        const C = yg(Q), i = A + g * C;
+        const C = _g(Q), i = A + g * C;
         switch(Q){
             case "float64":
                 return new Float64Array(I, i, 1)[0];
@@ -15435,7 +15435,7 @@ let __tla = (async ()=>{
         if (Q < nf * p.thresholdMultiplier) return null;
         const C = rf[g], i = af[g];
         if (!C && !i) return null;
-        const E = yg(g);
+        const E = _g(g);
         p.wasmCallCount++, K();
         const o = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, Q, E);
         let e;
@@ -15461,7 +15461,7 @@ let __tla = (async ()=>{
         if (E < nf * p.thresholdMultiplier) return null;
         const o = DJ[i], e = rf[i], n = af[i];
         if (!e && !n) return null;
-        const t = yg(i), r = A * Q, s = r * 8, a = X(s);
+        const t = _g(i), r = A * Q, s = r * 8, a = X(s);
         if (!a) return null;
         p.wasmCallCount++, K();
         const D = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, E, t);
@@ -16138,7 +16138,7 @@ let __tla = (async ()=>{
         }
     }
     B(YB, "ut$2");
-    function fg(I, A, g = !1) {
+    function cg(I, A, g = !1) {
         const Q = I.dtype, C = I.shape, i = C.length, E = I.size, o = I.data, e = I.offset, n = I.strides;
         if (M(Q)) {
             const u = o;
@@ -16156,7 +16156,7 @@ let __tla = (async ()=>{
             if (c < 0 && (c = i + c), c < 0 || c >= i) throw new Error(`axis ${A} is out of bounds for array of dimension ${i}`);
             const w = Array.from(C).filter((q, m)=>m !== c);
             if (w.length === 0) {
-                const q = fg(I);
+                const q = cg(I);
                 return g ? PA(q, i, Q) : q;
             }
             const l = R.zeros(w, Q), N = l.data, y = C[c], _ = w.reduce((q, m)=>q * m, 1), { baseOffsets: G, axisStride: k } = fA(C, n, e, c, _);
@@ -16203,7 +16203,7 @@ let __tla = (async ()=>{
         if (t < 0 && (t = i + t), t < 0 || t >= i) throw new Error(`axis ${A} is out of bounds for array of dimension ${i}`);
         const r = Array.from(C).filter((u, c)=>c !== t);
         if (r.length === 0) {
-            const u = fg(I);
+            const u = cg(I);
             return g ? PA(u, i, Q) : u;
         }
         const s = C[t], a = r.reduce((u, c)=>u * c, 1);
@@ -16245,7 +16245,7 @@ let __tla = (async ()=>{
         }
         return D;
     }
-    B(fg, "ot");
+    B(cg, "ot");
     function Hi(I, A, g = !1) {
         const Q = I.dtype, C = I.shape, i = C.length, E = I.size, o = I.data, e = I.offset, n = I.strides, t = I.isCContiguous;
         if (A === void 0) {
@@ -16365,7 +16365,7 @@ let __tla = (async ()=>{
         return h;
     }
     B(Hi, "yt$2");
-    function cg(I, A, g = !1) {
+    function wg(I, A, g = !1) {
         const Q = I.dtype, C = I.shape, i = C.length, E = I.size, o = I.data, e = I.offset, n = I.strides;
         if (M(Q)) {
             const u = o;
@@ -16383,7 +16383,7 @@ let __tla = (async ()=>{
             if (c < 0 && (c = i + c), c < 0 || c >= i) throw new Error(`axis ${A} is out of bounds for array of dimension ${i}`);
             const w = Array.from(C).filter((q, m)=>m !== c);
             if (w.length === 0) {
-                const q = cg(I);
+                const q = wg(I);
                 return g ? PA(q, i, Q) : q;
             }
             const l = R.zeros(w, Q), N = l.data, y = C[c], _ = w.reduce((q, m)=>q * m, 1), { baseOffsets: G, axisStride: k } = fA(C, n, e, c, _);
@@ -16430,7 +16430,7 @@ let __tla = (async ()=>{
         if (t < 0 && (t = i + t), t < 0 || t >= i) throw new Error(`axis ${A} is out of bounds for array of dimension ${i}`);
         const r = Array.from(C).filter((u, c)=>c !== t);
         if (r.length === 0) {
-            const u = cg(I);
+            const u = wg(I);
             return g ? PA(u, i, Q) : u;
         }
         const s = C[t], a = r.reduce((u, c)=>u * c, 1);
@@ -16472,7 +16472,7 @@ let __tla = (async ()=>{
         }
         return D;
     }
-    B(cg, "nt");
+    B(wg, "nt");
     function lI(I, A, g, Q) {
         return I < g ? -1 : I > g ? 1 : A < Q ? -1 : A > Q ? 1 : 0;
     }
@@ -17080,7 +17080,7 @@ let __tla = (async ()=>{
         const Q = I.dtype;
         if (Q === "bool") throw new TypeError("ufunc 'subtract' not supported for boolean dtype. The '-' operator is not supported for booleans, use 'bitwise_xor' instead.");
         if (M(Q)) {
-            const e = fg(I, A, g), n = cg(I, A, g);
+            const e = cg(I, A, g), n = wg(I, A, g);
             if (e instanceof Y && n instanceof Y) return new Y(e.re - n.re, e.im - n.im);
             const t = e, r = n;
             try {
@@ -17093,7 +17093,7 @@ let __tla = (async ()=>{
                 t.dispose(), r.dispose();
             }
         }
-        const C = fg(I, A, g), i = cg(I, A, g);
+        const C = cg(I, A, g), i = wg(I, A, g);
         if (typeof C == "number" && typeof i == "number") {
             const e = C - i;
             if (Q === "int8" || Q === "int16" || Q === "int32" || Q === "uint8" || Q === "uint16" || Q === "uint32") {
@@ -17741,7 +17741,7 @@ let __tla = (async ()=>{
     B(ha, "Be");
     function Yi(I, A, g = !1) {
         const Q = I.dtype, C = I.shape, i = C.length, E = I.data, o = I.offset, e = I.strides;
-        if (!M(Q) && !pA(Q)) return cg(I, A, g);
+        if (!M(Q) && !pA(Q)) return wg(I, A, g);
         if (M(Q)) {
             const u = E;
             if (A === void 0) {
@@ -17821,7 +17821,7 @@ let __tla = (async ()=>{
     B(Yi, "St");
     function Ki(I, A, g = !1) {
         const Q = I.dtype, C = I.shape, i = C.length, E = I.data, o = I.offset, e = I.strides;
-        if (!M(Q) && !pA(Q)) return fg(I, A, g);
+        if (!M(Q) && !pA(Q)) return cg(I, A, g);
         if (M(Q)) {
             const u = E;
             if (A === void 0) {
@@ -19982,9 +19982,9 @@ let __tla = (async ()=>{
     function qf(I, A, g, Q) {
         const C = L(yQ(I, "max", Q));
         let i;
-        if (Array.isArray(A)) i = VA(C, A, g ?? !1, (E, o, e)=>fg(E, o, e));
+        if (Array.isArray(A)) i = VA(C, A, g ?? !1, (E, o, e)=>cg(E, o, e));
         else {
-            const E = fg(J(C), A, g);
+            const E = cg(J(C), A, g);
             i = typeof E == "number" || E instanceof Y ? E : L(E);
         }
         return Q?.initial !== void 0 ? _Q(i, Q.initial, "max") : i;
@@ -19994,9 +19994,9 @@ let __tla = (async ()=>{
     function mf(I, A, g, Q) {
         const C = L(yQ(I, "min", Q));
         let i;
-        if (Array.isArray(A)) i = VA(C, A, g ?? !1, (E, o, e)=>cg(E, o, e));
+        if (Array.isArray(A)) i = VA(C, A, g ?? !1, (E, o, e)=>wg(E, o, e));
         else {
-            const E = cg(J(C), A, g);
+            const E = wg(J(C), A, g);
             i = typeof E == "number" || E instanceof Y ? E : L(E);
         }
         return Q?.initial !== void 0 ? _Q(i, Q.initial, "min") : i;
@@ -20005,7 +20005,7 @@ let __tla = (async ()=>{
     A4 = mf;
     function U2(I, A, g) {
         if (Array.isArray(A)) {
-            const C = VA(I, A, g ?? !1, (E, o, e)=>fg(E, o, e)), i = VA(I, A, g ?? !1, (E, o, e)=>cg(E, o, e));
+            const C = VA(I, A, g ?? !1, (E, o, e)=>cg(E, o, e)), i = VA(I, A, g ?? !1, (E, o, e)=>wg(E, o, e));
             if (typeof C == "number" && typeof i == "number") return C - i;
             if (C instanceof Y || i instanceof Y) throw new Error("multi-axis ptp not supported for complex");
             return L(qD(J(C), J(i)));
@@ -20184,16 +20184,16 @@ let __tla = (async ()=>{
         return i;
     }
     B(Mf, "z$b");
-    function jg(I) {
+    function AQ(I) {
         if (!Number.isFinite(I)) return I;
         const A = Math.floor(I), g = I - A;
         return Math.abs(g - .5) < 1e-10 ? A % 2 === 0 ? A : A + 1 : Math.round(I);
     }
-    B(jg, "d$1");
+    B(AQ, "d$1");
     function o9(I, A = 0) {
         if (M(I.dtype)) {
             const n = 10 ** A;
-            return Mf(I, (t)=>jg(t * n) / n);
+            return Mf(I, (t)=>AQ(t * n) / n);
         }
         if (tI(I.dtype) && A >= 0) return I.copy();
         if (I.dtype === "bool") {
@@ -20206,11 +20206,11 @@ let __tla = (async ()=>{
             const n = I.data, t = I.offset;
             for(let r = 0; r < C; r++){
                 const s = Number(n[t + r]);
-                o[r] = jg(s * e) / e;
+                o[r] = AQ(s * e) / e;
             }
         } else for(let n = 0; n < C; n++){
             const t = Number(I.iget(n));
-            o[n] = jg(t * e) / e;
+            o[n] = AQ(t * e) / e;
         }
         return E;
     }
@@ -20246,7 +20246,7 @@ let __tla = (async ()=>{
     }
     B(r9, "M$d");
     function a9(I) {
-        if (M(I.dtype)) return Mf(I, jg);
+        if (M(I.dtype)) return Mf(I, AQ);
         if (tI(I.dtype) || I.dtype === "bool") {
             const o = FA(I.dtype), e = R.empty(Array.from(I.shape), o), n = I.data, t = I.offset;
             for(let r = 0; r < I.size; r++)e.data[r] = Number(n[t + r]);
@@ -20255,8 +20255,8 @@ let __tla = (async ()=>{
         const A = I.dtype, g = Array.from(I.shape), Q = I.size, C = A, i = R.zeros(g, C), E = i.data;
         if (I.isCContiguous) {
             const o = I.data, e = I.offset;
-            for(let n = 0; n < Q; n++)E[n] = jg(Number(o[e + n]));
-        } else for(let o = 0; o < Q; o++)E[o] = jg(Number(I.iget(o)));
+            for(let n = 0; n < Q; n++)E[n] = AQ(Number(o[e + n]));
+        } else for(let o = 0; o < Q; o++)E[o] = AQ(Number(I.iget(o)));
         return i;
     }
     B(a9, "F$7");
@@ -20307,19 +20307,19 @@ let __tla = (async ()=>{
     }
     B(N9, "s$b");
     function d9(I, A) {
-        return Lg(Yc(J(I), A), I);
+        return Hg(Yc(J(I), A), I);
     }
     B(d9, "l$1");
     function y9(I, A) {
-        return Lg(_t(J(I), A), I);
+        return Hg(_t(J(I), A), I);
     }
     B(y9, "f$5");
     function _9(I, A, g) {
-        return Lg(Kc(J(I), A, g), I);
+        return Hg(Kc(J(I), A, g), I);
     }
     B(_9, "b$8");
     function G9(I, A, g) {
-        return Lg(Xc(J(I), A, g), I);
+        return Hg(Xc(J(I), A, g), I);
     }
     B(G9, "x$b");
     function R9(I, A = 0) {
@@ -21594,7 +21594,7 @@ let __tla = (async ()=>{
         uint16: Ya,
         int8: Xa,
         uint8: Xa
-    }, AQ = {
+    }, IQ = {
         float64: Float64Array,
         float32: Float32Array,
         float16: Float32Array,
@@ -21613,7 +21613,7 @@ let __tla = (async ()=>{
         if (g < Pf * p.thresholdMultiplier) return null;
         const Q = BA(tA(I.dtype, A.dtype)), C = y8[Q];
         if (C) {
-            const o = AQ[Q], e = o.BYTES_PER_ELEMENT, n = g * e, t = X(n);
+            const o = IQ[Q], e = o.BYTES_PER_ELEMENT, n = g * e, t = X(n);
             if (!t) return null;
             p.wasmCallCount++, K();
             let r, s;
@@ -21621,7 +21621,7 @@ let __tla = (async ()=>{
         }
         const i = R8[Q];
         if (i) {
-            const o = AQ[Q].BYTES_PER_ELEMENT, e = g * 4, n = X(e);
+            const o = IQ[Q].BYTES_PER_ELEMENT, e = g * 4, n = X(e);
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o), r = x(A.data, A.isWasmBacked, A.wasmPtr, A.offset, g, o);
@@ -21629,7 +21629,7 @@ let __tla = (async ()=>{
         }
         const E = G8[Q];
         if (E) {
-            const o = AQ[Q].BYTES_PER_ELEMENT, e = g * 8, n = X(e);
+            const o = IQ[Q].BYTES_PER_ELEMENT, e = g * 8, n = X(e);
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o), r = x(A.data, A.isWasmBacked, A.wasmPtr, A.offset, g, o);
@@ -21644,7 +21644,7 @@ let __tla = (async ()=>{
         if (g < Pf * p.thresholdMultiplier) return null;
         const Q = BA(I.dtype), C = _8[Q];
         if (C) {
-            const o = AQ[Q], e = o.BYTES_PER_ELEMENT, n = g * e, t = X(n);
+            const o = IQ[Q], e = o.BYTES_PER_ELEMENT, n = g * e, t = X(n);
             if (!t) return null;
             p.wasmCallCount++, K();
             let r;
@@ -21652,7 +21652,7 @@ let __tla = (async ()=>{
         }
         const i = q8[Q];
         if (i) {
-            const o = AQ[Q].BYTES_PER_ELEMENT, e = g * 4, n = X(e);
+            const o = IQ[Q].BYTES_PER_ELEMENT, e = g * 4, n = X(e);
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o);
@@ -21660,7 +21660,7 @@ let __tla = (async ()=>{
         }
         const E = k8[Q];
         if (E) {
-            const o = AQ[Q].BYTES_PER_ELEMENT, e = g * 8, n = X(e);
+            const o = IQ[Q].BYTES_PER_ELEMENT, e = g * 8, n = X(e);
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o);
@@ -21917,12 +21917,12 @@ let __tla = (async ()=>{
         return E(n, e.ptr, A), R.fromWasmRegion(Array.from(I.shape), "float64", e, A, Float64Array);
     }
     B(ex, "G$1");
-    function IQ(I) {
+    function gQ(I) {
         const A = FA("bool"), g = R.empty(Array.from(I.shape), A), Q = I.data, C = I.offset;
         for(let i = 0; i < I.size; i++)g.data[i] = Q[C + i];
         return g;
     }
-    B(IQ, "C$1");
+    B(gQ, "C$1");
     function nx(I) {
         const A = I.dtype;
         if (M(A)) {
@@ -22064,7 +22064,7 @@ let __tla = (async ()=>{
     }
     B(Wa, "w");
     function Dt(I, A) {
-        return I.dtype === "bool" ? Dt(IQ(I), typeof A == "number" ? A : A.dtype === "bool" ? IQ(A) : A) : typeof A != "number" && A.dtype === "bool" ? Dt(I, IQ(A)) : (cA(I.dtype, "arctan2", "arctan2 is only defined for real numbers."), typeof A != "number" && cA(A.dtype, "arctan2", "arctan2 is only defined for real numbers."), typeof A == "number" ? wx(I, A) : cx(I, A));
+        return I.dtype === "bool" ? Dt(gQ(I), typeof A == "number" ? A : A.dtype === "bool" ? gQ(A) : A) : typeof A != "number" && A.dtype === "bool" ? Dt(I, gQ(A)) : (cA(I.dtype, "arctan2", "arctan2 is only defined for real numbers."), typeof A != "number" && cA(A.dtype, "arctan2", "arctan2 is only defined for real numbers."), typeof A == "number" ? wx(I, A) : cx(I, A));
     }
     B(Dt, "N$1");
     function cx(I, A) {
@@ -22107,7 +22107,7 @@ let __tla = (async ()=>{
     }
     B(wx, "J");
     function ft(I, A) {
-        return I.dtype === "bool" ? ft(IQ(I), typeof A == "number" ? A : A.dtype === "bool" ? IQ(A) : A) : typeof A != "number" && A.dtype === "bool" ? ft(I, IQ(A)) : (cA(I.dtype, "hypot", "hypot is only defined for real numbers."), typeof A != "number" && cA(A.dtype, "hypot", "hypot is only defined for real numbers."), typeof A == "number" ? ux(I, A) : hx(I, A));
+        return I.dtype === "bool" ? ft(gQ(I), typeof A == "number" ? A : A.dtype === "bool" ? gQ(A) : A) : typeof A != "number" && A.dtype === "bool" ? ft(I, gQ(A)) : (cA(I.dtype, "hypot", "hypot is only defined for real numbers."), typeof A != "number" && cA(A.dtype, "hypot", "hypot is only defined for real numbers."), typeof A == "number" ? ux(I, A) : hx(I, A));
     }
     B(ft, "z");
     function hx(I, A) {
@@ -22263,7 +22263,7 @@ let __tla = (async ()=>{
             return this.transpose();
         }
         get itemsize() {
-            return yg(this._storage.dtype);
+            return _g(this._storage.dtype);
         }
         get nbytes() {
             return this.size * this.itemsize;
@@ -22399,7 +22399,7 @@ let __tla = (async ()=>{
         }
         view(A) {
             if (!A || A === this.dtype) return iI.fromStorage(this._storage, this._base ?? this);
-            const g = yg(this.dtype), Q = yg(A);
+            const g = _g(this.dtype), Q = _g(A);
             if (g !== Q) throw new Error("When changing to a larger dtype, its size must be a divisor of the total size in bytes of the last axis of the array.");
             const C = Bg(A);
             if (!C) throw new Error(`Unsupported dtype: ${A}`);
@@ -22974,7 +22974,7 @@ let __tla = (async ()=>{
         return uA(mx(I));
     };
     B(G4, "Lt");
-    class Sg {
+    class Mg {
         static{
             B(this, "Actuator");
         }
@@ -23037,8 +23037,8 @@ let __tla = (async ()=>{
             }
         }
     }
-    Symbol.dispose && (Sg.prototype[Symbol.dispose] = Sg.prototype.free);
-    class PB extends Sg {
+    Symbol.dispose && (Mg.prototype[Symbol.dispose] = Mg.prototype.free);
+    class PB extends Mg {
         static{
             B(this, "AdhesionActuator");
         }
@@ -23459,7 +23459,7 @@ let __tla = (async ()=>{
         }
     }
     Symbol.dispose && (ZB.prototype[Symbol.dispose] = ZB.prototype.free);
-    class TB extends Sg {
+    class TB extends Mg {
         static{
             B(this, "GeneralActuator");
         }
@@ -23566,7 +23566,7 @@ let __tla = (async ()=>{
         get hfield() {
             const A = d.geom_hfield(this.__wbg_ptr_Geom);
             if (A[2]) throw S(A[1]);
-            return A[0] === 0 ? void 0 : Mg.__wrap(A[0]);
+            return A[0] === 0 ? void 0 : bg.__wrap(A[0]);
         }
         get index() {
             return d.geom_index(this.__wbg_ptr_Geom) >>> 0;
@@ -23785,7 +23785,7 @@ let __tla = (async ()=>{
         get hfield() {
             const A = d.geomhfield_hfield(this.__wbg_ptr_GeomHField);
             if (A[2]) throw S(A[1]);
-            return A[0] === 0 ? void 0 : Mg.__wrap(A[0]);
+            return A[0] === 0 ? void 0 : bg.__wrap(A[0]);
         }
         sampleHeight(A, g, Q) {
             const C = d.geomhfield_sampleHeight(this.__wbg_ptr_GeomHField, A, g, Z(Q) ? 0 : CA(Q));
@@ -23918,12 +23918,12 @@ let __tla = (async ()=>{
         }
     }
     Symbol.dispose && (Bi.prototype[Symbol.dispose] = Bi.prototype.free);
-    class Mg {
+    class bg {
         static{
             B(this, "HField");
         }
         static __wrap(A) {
-            const g = Object.create(Mg.prototype);
+            const g = Object.create(bg.prototype);
             return g.__wbg_ptr = A, rs.register(g, g.__wbg_ptr, g), g;
         }
         __destroy_into_raw() {
@@ -23967,7 +23967,7 @@ let __tla = (async ()=>{
             return d.hfield_nrow(this.__wbg_ptr) >>> 0;
         }
     }
-    Symbol.dispose && (Mg.prototype[Symbol.dispose] = Mg.prototype.free);
+    Symbol.dispose && (bg.prototype[Symbol.dispose] = bg.prototype.free);
     class ii {
         static{
             B(this, "Joint");
@@ -24253,7 +24253,7 @@ let __tla = (async ()=>{
         }
     }
     Symbol.dispose && (oi.prototype[Symbol.dispose] = oi.prototype.free);
-    class ei extends Sg {
+    class ei extends Mg {
         static{
             B(this, "MotorActuator");
         }
@@ -24359,7 +24359,7 @@ let __tla = (async ()=>{
         }
     }
     Symbol.dispose && (ni.prototype[Symbol.dispose] = ni.prototype.free);
-    ri = class extends Sg {
+    ri = class extends Mg {
         static{
             B(this, "PositionActuator");
         }
@@ -24408,12 +24408,12 @@ let __tla = (async ()=>{
         }
     };
     Symbol.dispose && (ri.prototype[Symbol.dispose] = ri.prototype.free);
-    kg = class {
+    qg = class {
         static{
             B(this, "SceneData");
         }
         static __wrap(A) {
-            const g = Object.create(kg.prototype);
+            const g = Object.create(qg.prototype);
             return g.__wbg_ptr = A, us.register(g, g.__wbg_ptr, g), g;
         }
         __destroy_into_raw() {
@@ -24442,18 +24442,18 @@ let __tla = (async ()=>{
         get(A) {
             const g = d.scenedata_get(this.__wbg_ptr, A);
             if (g[2]) throw S(g[1]);
-            return kg.__wrap(g[0]);
+            return qg.__wrap(g[0]);
         }
         getItem(A) {
             const g = d.scenedata_getItem(this.__wbg_ptr, A);
             if (g[2]) throw S(g[1]);
-            return kg.__wrap(g[0]);
+            return qg.__wrap(g[0]);
         }
         get ndim() {
             return d.scenedata_ndim(this.__wbg_ptr) >>> 0;
         }
         constructor(A, g){
-            if (arguments[0] === Fg) return;
+            if (arguments[0] === Ng) return;
             var Q = Z(g) ? 0 : vt(g, d.__wbindgen_malloc), C = iA;
             const i = d.scenedata_new(A, Q, C);
             if (i[2]) throw S(i[1]);
@@ -24481,7 +24481,7 @@ let __tla = (async ()=>{
             return S(A[0]);
         }
     };
-    Symbol.dispose && (kg.prototype[Symbol.dispose] = kg.prototype.free);
+    Symbol.dispose && (qg.prototype[Symbol.dispose] = qg.prototype.free);
     ai = class {
         static{
             B(this, "SceneModel");
@@ -24593,7 +24593,7 @@ let __tla = (async ()=>{
         static getHfield(A, g) {
             const Q = d.scenemodel_getHfield(A, g);
             if (Q[2]) throw S(Q[1]);
-            return Q[0] === 0 ? void 0 : Mg.__wrap(Q[0]);
+            return Q[0] === 0 ? void 0 : bg.__wrap(Q[0]);
         }
         getHfieldIndex(A) {
             const g = oA(A, d.__wbindgen_malloc, d.__wbindgen_realloc), Q = iA, C = d.scenemodel_getHfieldIndex(this.__wbg_ptr, g, Q);
@@ -24827,7 +24827,7 @@ let __tla = (async ()=>{
         }
     }
     Symbol.dispose && (si.prototype[Symbol.dispose] = si.prototype.free);
-    class Di extends Sg {
+    class Di extends Mg {
         static{
             B(this, "VelocityActuator");
         }
@@ -24875,7 +24875,7 @@ let __tla = (async ()=>{
             d.__wbg_ik__dlssolver_free(A, 0);
         }
         constructor(A, g, Q, C){
-            if (arguments[0] === Fg) return;
+            if (arguments[0] === Ng) return;
             const i = d.ik__dlssolver_new(Z(A) ? Number.MAX_SAFE_INTEGER : A >>> 0, Z(g) ? Number.MAX_SAFE_INTEGER : Math.fround(g), Z(Q) ? Number.MAX_SAFE_INTEGER : Math.fround(Q), Z(C) ? Number.MAX_SAFE_INTEGER : Math.fround(C));
             if (i[2]) throw S(i[1]);
             return this.__wbg_ptr = i[0], ds.register(this, this.__wbg_ptr, this), this;
@@ -24900,7 +24900,7 @@ let __tla = (async ()=>{
             d.__wbg_ik__gaussnewtonsolver_free(A, 0);
         }
         constructor(A, g, Q){
-            if (arguments[0] === Fg) return;
+            if (arguments[0] === Ng) return;
             const C = d.ik__gaussnewtonsolver_new(Z(A) ? Number.MAX_SAFE_INTEGER : A >>> 0, Z(g) ? Number.MAX_SAFE_INTEGER : Math.fround(g), Z(Q) ? Number.MAX_SAFE_INTEGER : Math.fround(Q));
             if (C[2]) throw S(C[1]);
             return this.__wbg_ptr = C[0], ys.register(this, this.__wbg_ptr, this), this;
@@ -24912,12 +24912,12 @@ let __tla = (async ()=>{
         }
     }
     Symbol.dispose && (wt.prototype[Symbol.dispose] = wt.prototype.free);
-    class bg {
+    class Jg {
         static{
             B(this, "ik__IkChain");
         }
         static __wrap(A) {
-            const g = Object.create(bg.prototype);
+            const g = Object.create(Jg.prototype);
             return g.__wbg_ptr = A, _s.register(g, g.__wbg_ptr, g), g;
         }
         __destroy_into_raw() {
@@ -24974,7 +24974,7 @@ let __tla = (async ()=>{
             return S(g[0]);
         }
         constructor(A, g, Q, C){
-            if (arguments[0] === Fg) return;
+            if (arguments[0] === Ng) return;
             const i = oA(g, d.__wbindgen_malloc, d.__wbindgen_realloc), E = iA;
             var o = Z(Q) ? 0 : oA(Q, d.__wbindgen_malloc, d.__wbindgen_realloc), e = iA;
             const n = d.ik__ikchain_new(A, i, E, o, e, Z(C) ? 0 : CA(C));
@@ -24991,11 +24991,11 @@ let __tla = (async ()=>{
             return d.ik__ikchain_numLinks(this.__wbg_ptr) >>> 0;
         }
     }
-    Symbol.dispose && (bg.prototype[Symbol.dispose] = bg.prototype.free);
+    Symbol.dispose && (Jg.prototype[Symbol.dispose] = Jg.prototype.free);
     Ot = {};
     Ot.DlsSolver = ct;
     Ot.GaussNewtonSolver = wt;
-    Ot.IkChain = bg;
+    Ot.IkChain = Jg;
     R4 = function(I) {
         const A = oA(I, d.__wbindgen_malloc, d.__wbindgen_realloc), g = iA;
         return d.loadMjcfStr(A, g);
@@ -25065,13 +25065,13 @@ let __tla = (async ()=>{
             d.__wbg_osc__oscsolver_free(A, 0);
         }
         constructor(A, g, Q, C, i){
-            if (arguments[0] === Fg) return;
+            if (arguments[0] === Ng) return;
             const E = d.osc__oscsolver_new(Z(A) ? 16777215 : A ? 1 : 0, Z(g) ? 16777215 : g ? 1 : 0, Z(Q) ? 0 : CA(Q), Z(C) ? Number.MAX_SAFE_INTEGER : Math.fround(C), Z(i) ? Number.MAX_SAFE_INTEGER : Math.fround(i));
             if (E[2]) throw S(E[1]);
             return this.__wbg_ptr = E[0], Rs.register(this, this.__wbg_ptr, this), this;
         }
         solve(A, g, Q, C, i) {
-            fI(A, bg);
+            fI(A, Jg);
             const E = d.osc__oscsolver_solve(this.__wbg_ptr, A.__wbg_ptr, g, Q, C, i);
             if (E[2]) throw S(E[1]);
             return S(E[0]);
@@ -25080,12 +25080,12 @@ let __tla = (async ()=>{
     Symbol.dispose && (ht.prototype[Symbol.dispose] = ht.prototype.free);
     Kx = {};
     Kx.OscSolver = ht;
-    class Jg {
+    class Ug {
         static{
             B(this, "render__CaptureTask");
         }
         static __wrap(A) {
-            const g = Object.create(Jg.prototype);
+            const g = Object.create(Ug.prototype);
             return g.__wbg_ptr = A, ks.register(g, g.__wbg_ptr, g), g;
         }
         __destroy_into_raw() {
@@ -25108,10 +25108,10 @@ let __tla = (async ()=>{
         takeImage() {
             const A = d.render__capturetask_takeImage(this.__wbg_ptr);
             if (A[2]) throw S(A[1]);
-            return A[0] === 0 ? void 0 : Ug.__wrap(A[0]);
+            return A[0] === 0 ? void 0 : Lg.__wrap(A[0]);
         }
     }
-    Symbol.dispose && (Jg.prototype[Symbol.dispose] = Jg.prototype.free);
+    Symbol.dispose && (Ug.prototype[Symbol.dispose] = Ug.prototype.free);
     class WA {
         static{
             B(this, "render__Color");
@@ -25162,12 +25162,12 @@ let __tla = (async ()=>{
         }
     }
     Symbol.dispose && (WA.prototype[Symbol.dispose] = WA.prototype.free);
-    class Ug {
+    class Lg {
         static{
             B(this, "render__Image");
         }
         static __wrap(A) {
-            const g = Object.create(Ug.prototype);
+            const g = Object.create(Lg.prototype);
             return g.__wbg_ptr = A, ms.register(g, g.__wbg_ptr, g), g;
         }
         __destroy_into_raw() {
@@ -25183,7 +25183,7 @@ let __tla = (async ()=>{
             if (C[1]) throw S(C[0]);
         }
     }
-    Symbol.dispose && (Ug.prototype[Symbol.dispose] = Ug.prototype.free);
+    Symbol.dispose && (Lg.prototype[Symbol.dispose] = Lg.prototype.free);
     class EQ {
         static{
             B(this, "render__Input");
@@ -25232,7 +25232,7 @@ let __tla = (async ()=>{
             d.__wbg_render__layout_free(A, 0);
         }
         constructor(A, g, Q, C, i, E){
-            if (arguments[0] === Fg) return;
+            if (arguments[0] === Ng) return;
             const o = d.render__layout_new(Z(A) ? 0 : CA(A), Z(g) ? 0 : CA(g), Z(Q) ? 0 : CA(Q), Z(C) ? 0 : CA(C), Z(i) ? 0 : CA(i), Z(E) ? 0 : CA(E));
             if (o[2]) throw S(o[1]);
             return this.__wbg_ptr = o[0], Ss.register(this, this.__wbg_ptr, this), this;
@@ -25262,7 +25262,7 @@ let __tla = (async ()=>{
         static getTextureImage(A, g) {
             const Q = oA(g, d.__wbindgen_malloc, d.__wbindgen_realloc), C = iA, i = d.render__renderapp_getTextureImage(A, Q, C);
             if (i[2]) throw S(i[1]);
-            return Ug.__wrap(i[0]);
+            return Lg.__wrap(i[0]);
         }
         static gizmos(A) {
             const g = d.render__renderapp_gizmos(A);
@@ -25279,7 +25279,7 @@ let __tla = (async ()=>{
             return Z(C) || (fI(C, Dg), i = C.__destroy_into_raw()), d.render__renderapp_launch(this.__wbg_ptr, A, Z(g) ? Number.MAX_SAFE_INTEGER : g >>> 0, Z(Q) ? 0 : CA(Q), i);
         }
         constructor(A, g, Q){
-            if (arguments[0] === Fg) return;
+            if (arguments[0] === Ng) return;
             var C = Z(A) ? 0 : oA(A, d.__wbindgen_malloc, d.__wbindgen_realloc), i = iA;
             const E = d.render__renderapp_new(C, i, Z(g) ? 16777215 : g ? 1 : 0, Z(Q) ? Number.MAX_SAFE_INTEGER : Q >>> 0);
             if (E[2]) throw S(E[1]);
@@ -25331,7 +25331,7 @@ let __tla = (async ()=>{
         capture() {
             const A = d.render__rendercamera_capture(this.__wbg_ptr);
             if (A[2]) throw S(A[1]);
-            return Jg.__wrap(A[0]);
+            return Ug.__wrap(A[0]);
         }
         set active(A) {
             d.render__rendercamera_set_active(this.__wbg_ptr, A);
@@ -25499,7 +25499,7 @@ let __tla = (async ()=>{
             return d.__wbg_get_render__rendersettings_simplify_render_mesh(this.__wbg_ptr) !== 0;
         }
         constructor(A, g, Q, C, i, E){
-            if (arguments[0] === Fg) return;
+            if (arguments[0] === Ng) return;
             const o = d.render__rendersettings_new(A, g, Q, C, i, Z(E) ? 16777215 : E ? 1 : 0);
             return this.__wbg_ptr = o, JE.register(this, this.__wbg_ptr, this), this;
         }
@@ -25585,7 +25585,7 @@ let __tla = (async ()=>{
         capture() {
             const A = d.render__systemcamera_capture(this.__wbg_ptr);
             if (A[2]) throw S(A[1]);
-            return Jg.__wrap(A[0]);
+            return Ug.__wrap(A[0]);
         }
         get pose() {
             return d.render__systemcamera_pose(this.__wbg_ptr);
@@ -25662,9 +25662,9 @@ let __tla = (async ()=>{
     }
     Symbol.dispose && (DQ.prototype[Symbol.dispose] = DQ.prototype.free);
     oI = {};
-    oI.CaptureTask = Jg;
+    oI.CaptureTask = Ug;
     oI.Color = WA;
-    oI.Image = Ug;
+    oI.Image = Lg;
     oI.Input = EQ;
     oI.Layout = ut;
     oI.RenderApp = tQ;
@@ -26612,7 +26612,7 @@ let __tla = (async ()=>{
                 }, "__wbg_getParameter_1e77e23f5ccf0300"),
                 __wbg_getPreferredCanvasFormat_56e30944cc798353: B(function(A) {
                     const g = A.getPreferredCanvasFormat();
-                    return (Ng.indexOf(g) + 1 || 96) - 1;
+                    return (dg.indexOf(g) + 1 || 96) - 1;
                 }, "__wbg_getPreferredCanvasFormat_56e30944cc798353"),
                 __wbg_getProgramInfoLog_2f9cfcecc4f772e1: B(function(A, g, Q) {
                     const C = g.getProgramInfoLog(Q);
@@ -26730,7 +26730,7 @@ let __tla = (async ()=>{
                     eA().setInt32(A + 4, i, !0), eA().setInt32(A + 0, C, !0);
                 }, "__wbg_id_5c9a88ea57ea290f"),
                 __wbg_ik__ikchain_new: B(function(A) {
-                    return bg.__wrap(A);
+                    return Jg.__wrap(A);
                 }, "__wbg_ik__ikchain_new"),
                 __wbg_includes_367c36d32b948d18: B(function(A, g, Q) {
                     return A.includes(g, Q);
@@ -27577,7 +27577,7 @@ let __tla = (async ()=>{
                     A.samplerParameteri(g, Q >>> 0, C);
                 }, "__wbg_samplerParameteri_dae56bd940ca2480"),
                 __wbg_scenedata_new: B(function(A) {
-                    return kg.__wrap(A);
+                    return qg.__wrap(A);
                 }, "__wbg_scenedata_new"),
                 __wbg_scenemodel_new: B(function(A) {
                     return ai.__wrap(A);
@@ -27874,25 +27874,25 @@ let __tla = (async ()=>{
                     A.failOp = SE[g];
                 }, "__wbg_set_fail_op_ac8f2b4c077715b1"),
                 __wbg_set_format_12bcbdd3428cd4b5: B(function(A, g) {
-                    A.format = Ng[g];
+                    A.format = dg[g];
                 }, "__wbg_set_format_12bcbdd3428cd4b5"),
                 __wbg_set_format_1fc8a436841b29c8: B(function(A, g) {
-                    A.format = Ng[g];
+                    A.format = dg[g];
                 }, "__wbg_set_format_1fc8a436841b29c8"),
                 __wbg_set_format_2a42ed14de233ae5: B(function(A, g) {
                     A.format = l3[g];
                 }, "__wbg_set_format_2a42ed14de233ae5"),
                 __wbg_set_format_3759d043ddc658d4: B(function(A, g) {
-                    A.format = Ng[g];
+                    A.format = dg[g];
                 }, "__wbg_set_format_3759d043ddc658d4"),
                 __wbg_set_format_b08e529cc1612d7b: B(function(A, g) {
-                    A.format = Ng[g];
+                    A.format = dg[g];
                 }, "__wbg_set_format_b08e529cc1612d7b"),
                 __wbg_set_format_e0cf5a237864edb6: B(function(A, g) {
-                    A.format = Ng[g];
+                    A.format = dg[g];
                 }, "__wbg_set_format_e0cf5a237864edb6"),
                 __wbg_set_format_ffa0a97f114a945a: B(function(A, g) {
-                    A.format = Ng[g];
+                    A.format = dg[g];
                 }, "__wbg_set_format_ffa0a97f114a945a"),
                 __wbg_set_fragment_703ddd6f5db6e4af: B(function(A, g) {
                     A.fragment = g;
@@ -28757,7 +28757,7 @@ let __tla = (async ()=>{
         };
     }
     B(Xx, "__wbg_get_imports");
-    const Fg = Symbol("wasm-bindgen.super-skip");
+    const Ng = Symbol("wasm-bindgen.super-skip");
     function Px(I, A) {
         d.wasm_bindgen__convert__closures_____invoke__h97a0628c90b49c8f(I, A);
     }
@@ -28933,7 +28933,7 @@ let __tla = (async ()=>{
         "1d",
         "2d",
         "3d"
-    ], Ng = [
+    ], dg = [
         "r8unorm",
         "r8snorm",
         "r8uint",
@@ -29371,9 +29371,9 @@ ${I.stack}` : Q;
         return (NB === null || NB.byteLength === 0) && (NB = new BigInt64Array(d.memory.buffer)), NB;
     }
     B(k3, "getBigInt64ArrayMemory0");
-    let dg = null;
+    let yg = null;
     function eA() {
-        return (dg === null || dg.buffer.detached === !0 || dg.buffer.detached === void 0 && dg.buffer !== d.memory.buffer) && (dg = new DataView(d.memory.buffer)), dg;
+        return (yg === null || yg.buffer.detached === !0 || yg.buffer.detached === void 0 && yg.buffer !== d.memory.buffer) && (yg = new DataView(d.memory.buffer)), yg;
     }
     B(eA, "getDataViewMemory0");
     let dB = null;
@@ -29522,7 +29522,7 @@ ${I.stack}` : Q;
     });
     let iA = 0, d;
     function L3(I, A) {
-        return d = I.exports, NB = null, dg = null, dB = null, yB = null, _B = null, GB = null, RB = null, kB = null, qB = null, mB = null, d.__wbindgen_start(), d;
+        return d = I.exports, NB = null, yg = null, dB = null, yB = null, _B = null, GB = null, RB = null, kB = null, qB = null, mB = null, d.__wbindgen_start(), d;
     }
     B(L3, "__wbg_finalize_init");
     async function H3(I, A) {
@@ -29586,60 +29586,60 @@ ${I.stack}` : Q;
     const P3 = typeof window < "u" && window.self !== window.top || /[?&]embed=1\b/.test(window.location.search);
     P3 && document.body.classList.add("embedded");
     const zf = Object.assign({
-        "./bench/grasp/shake_test.ts": B(()=>nA(()=>import("./shake_test-D8uwZXPT.js"), __vite__mapDeps([0,1,2]), import.meta.url), "./bench/grasp/shake_test.ts"),
-        "./bench/gyroscope.ts": B(()=>nA(()=>import("./gyroscope-OxtPW-T-.js"), __vite__mapDeps([3,1,2]), import.meta.url), "./bench/gyroscope.ts"),
-        "./bench/gyroscope_zero_gravity.ts": B(()=>nA(()=>import("./gyroscope_zero_gravity-5hQ0VXdv.js"), __vite__mapDeps([4,1,2]), import.meta.url), "./bench/gyroscope_zero_gravity.ts"),
-        "./bench/newton_cradle.ts": B(()=>nA(()=>import("./newton_cradle-DChq6xmc.js"), __vite__mapDeps([5,1,2]), import.meta.url), "./bench/newton_cradle.ts"),
-        "./control/car.ts": B(()=>nA(()=>import("./car-d8tcvbJu.js"), __vite__mapDeps([6,1,2]), import.meta.url), "./control/car.ts"),
-        "./control/go1.ts": B(()=>nA(()=>import("./go1-DcHrSRji.js"), __vite__mapDeps([7,1,8,9,2]), import.meta.url), "./control/go1.ts"),
-        "./control/go1_multi_task.ts": B(()=>nA(()=>import("./go1_multi_task-DiG3iEW0.js"), __vite__mapDeps([10,1,2]), import.meta.url), "./control/go1_multi_task.ts"),
-        "./control/ik.ts": B(()=>nA(()=>import("./ik-D-tzYiyu.js"), __vite__mapDeps([11,1,8,9,2]), import.meta.url), "./control/ik.ts"),
-        "./control/keyboard_car.ts": B(()=>nA(()=>import("./keyboard_car-DXV2uiws.js"), __vite__mapDeps([12,1,2]), import.meta.url), "./control/keyboard_car.ts"),
-        "./control/local_arm.ts": B(()=>nA(()=>import("./local_arm-Dvgiz8WM.js"), __vite__mapDeps([13,1,2]), import.meta.url), "./control/local_arm.ts"),
-        "./control/mouse_click.ts": B(()=>nA(()=>import("./mouse_click-BaksSgas.js"), __vite__mapDeps([14,1,2]), import.meta.url), "./control/mouse_click.ts"),
-        "./control/osc.ts": B(()=>nA(()=>import("./osc-CrXQgSXR.js"), __vite__mapDeps([15,1,8,2]), import.meta.url), "./control/osc.ts"),
-        "./control/rm65_open_cabinet.ts": B(()=>nA(()=>import("./rm65_open_cabinet-BXQw_p6g.js"), __vite__mapDeps([16,1,2]), import.meta.url), "./control/rm65_open_cabinet.ts"),
-        "./control/robot_locomotion.ts": B(()=>nA(()=>import("./robot_locomotion-BudlGJvj.js").then((I)=>I.r), __vite__mapDeps([17,1,2,8]), import.meta.url), "./control/robot_locomotion.ts"),
-        "./control/robot_locomotion_g1.ts": B(()=>nA(()=>import("./robot_locomotion_g1-CiM1SV5l.js"), __vite__mapDeps([18,17,1,2,8]), import.meta.url), "./control/robot_locomotion_g1.ts"),
-        "./control/robot_locomotion_g1_parlour.ts": B(()=>nA(()=>import("./robot_locomotion_g1_parlour-BA-qlqE-.js"), __vite__mapDeps([19,17,1,2,8]), import.meta.url), "./control/robot_locomotion_g1_parlour.ts"),
-        "./control/robot_locomotion_go1.ts": B(()=>nA(()=>import("./robot_locomotion_go1-DyXYNG4V.js"), __vite__mapDeps([20,17,1,2,8]), import.meta.url), "./control/robot_locomotion_go1.ts"),
-        "./control/robotic_arm.ts": B(()=>nA(()=>import("./robotic_arm-BPhXTa0_.js"), __vite__mapDeps([21,1,2]), import.meta.url), "./control/robotic_arm.ts"),
-        "./control/shadow_hand_repose.ts": B(()=>nA(()=>import("./shadow_hand_repose-C0mmKF1Z.js"), __vite__mapDeps([22,1,2]), import.meta.url), "./control/shadow_hand_repose.ts"),
-        "./getting_started/empty.ts": B(()=>nA(()=>import("./empty-DO704pVe.js"), __vite__mapDeps([23,1,2]), import.meta.url), "./getting_started/empty.ts"),
-        "./getting_started/falling_ball.ts": B(()=>nA(()=>import("./falling_ball-uzcytuXR.js"), __vite__mapDeps([24,1,2]), import.meta.url), "./getting_started/falling_ball.ts"),
-        "./getting_started/load_from_str.ts": B(()=>nA(()=>import("./load_from_str-4g1ReukI.js"), __vite__mapDeps([25,1,2]), import.meta.url), "./getting_started/load_from_str.ts"),
-        "./getting_started/slope.ts": B(()=>nA(()=>import("./slope-FnZWDPP2.js"), __vite__mapDeps([26,1,2]), import.meta.url), "./getting_started/slope.ts"),
-        "./physics/actuator.ts": B(()=>nA(()=>import("./actuator-Df9wmp2x.js"), __vite__mapDeps([27,1,2]), import.meta.url), "./physics/actuator.ts"),
-        "./physics/adhesion.ts": B(()=>nA(()=>import("./adhesion-BnfQQiIH.js"), __vite__mapDeps([28,1,2]), import.meta.url), "./physics/adhesion.ts"),
-        "./physics/body.ts": B(()=>nA(()=>import("./body-C3kMSKhP.js"), __vite__mapDeps([29,1,9,2]), import.meta.url), "./physics/body.ts"),
-        "./physics/external_force.ts": B(()=>nA(()=>import("./external_force-2t5ekgN9.js"), __vite__mapDeps([30,1,2]), import.meta.url), "./physics/external_force.ts"),
-        "./physics/friction.ts": B(()=>nA(()=>import("./friction-Tg9wbusD.js"), __vite__mapDeps([31,1,2]), import.meta.url), "./physics/friction.ts"),
-        "./physics/geom.ts": B(()=>nA(()=>import("./geom-BKmE4_39.js"), __vite__mapDeps([32,1,2]), import.meta.url), "./physics/geom.ts"),
-        "./physics/hfield.ts": B(()=>nA(()=>import("./hfield-CutO7B3C.js"), __vite__mapDeps([33,1,2]), import.meta.url), "./physics/hfield.ts"),
-        "./physics/joint.ts": B(()=>nA(()=>import("./joint-CFLREfhV.js"), __vite__mapDeps([34,1,9,2]), import.meta.url), "./physics/joint.ts"),
-        "./physics/link.ts": B(()=>nA(()=>import("./link-BQRnbwtf.js"), __vite__mapDeps([35,1,2]), import.meta.url), "./physics/link.ts"),
-        "./physics/model.ts": B(()=>nA(()=>import("./model-YACYlpNe.js"), __vite__mapDeps([36,1,2]), import.meta.url), "./physics/model.ts"),
-        "./physics/options.ts": B(()=>nA(()=>import("./options-Da_3Hoak.js"), __vite__mapDeps([37,1,2]), import.meta.url), "./physics/options.ts"),
-        "./physics/site_and_sensor.ts": B(()=>nA(()=>import("./site_and_sensor-CYyr2A7u.js"), __vite__mapDeps([38,1,2]), import.meta.url), "./physics/site_and_sensor.ts"),
-        "./randomize/actuator_kp_kd.ts": B(()=>nA(()=>import("./actuator_kp_kd-DtNj-cNN.js"), __vite__mapDeps([39,1]), import.meta.url), "./randomize/actuator_kp_kd.ts"),
-        "./sensors/touch_sensor_demo.ts": B(()=>nA(()=>import("./touch_sensor_demo-CG4IdMSU.js"), __vite__mapDeps([40,1,2]), import.meta.url), "./sensors/touch_sensor_demo.ts"),
-        "./unilab/allegro_inhand.ts": B(()=>nA(()=>import("./allegro_inhand-KdNWAJDn.js"), __vite__mapDeps([41,42,1,2]), import.meta.url), "./unilab/allegro_inhand.ts"),
-        "./unilab/g1_climb_tracking.ts": B(()=>nA(()=>import("./g1_climb_tracking-C_BAcVEK.js"), __vite__mapDeps([43,42,1,2]), import.meta.url), "./unilab/g1_climb_tracking.ts"),
-        "./unilab/g1_flip_tracking.ts": B(()=>nA(()=>import("./g1_flip_tracking-Ba9QOBPQ.js"), __vite__mapDeps([44,42,1,2]), import.meta.url), "./unilab/g1_flip_tracking.ts"),
-        "./unilab/g1_motion_tracking_dance.ts": B(()=>nA(()=>import("./g1_motion_tracking_dance-CN3f7hWB.js"), __vite__mapDeps([45,42,1,2]), import.meta.url), "./unilab/g1_motion_tracking_dance.ts"),
-        "./unilab/g1_motion_tracking_shuttle.ts": B(()=>nA(()=>import("./g1_motion_tracking_shuttle-CSKxOjPb.js"), __vite__mapDeps([46,42,1,2]), import.meta.url), "./unilab/g1_motion_tracking_shuttle.ts"),
-        "./unilab/g1_sac_wbt_dance.ts": B(()=>nA(()=>import("./g1_sac_wbt_dance-BgoPiq9Z.js"), __vite__mapDeps([47,42,1,2]), import.meta.url), "./unilab/g1_sac_wbt_dance.ts"),
-        "./unilab/g1_walk_flat_ppo.ts": B(()=>nA(()=>import("./g1_walk_flat_ppo-Cj0wPcMr.js"), __vite__mapDeps([48,42,1,2]), import.meta.url), "./unilab/g1_walk_flat_ppo.ts"),
-        "./unilab/g1_walk_flat_sac.ts": B(()=>nA(()=>import("./g1_walk_flat_sac-qZjfTISW.js"), __vite__mapDeps([49,42,1,2]), import.meta.url), "./unilab/g1_walk_flat_sac.ts"),
-        "./unilab/g1_walk_rough.ts": B(()=>nA(()=>import("./g1_walk_rough-MjbWBMYy.js"), __vite__mapDeps([50,42,1,2]), import.meta.url), "./unilab/g1_walk_rough.ts"),
-        "./unilab/g1_wall_flip_tracking.ts": B(()=>nA(()=>import("./g1_wall_flip_tracking-BJnuOE7P.js"), __vite__mapDeps([51,42,1,2]), import.meta.url), "./unilab/g1_wall_flip_tracking.ts"),
-        "./unilab/go1_joystick_flat_ppo.ts": B(()=>nA(()=>import("./go1_joystick_flat_ppo-C-rX59S9.js"), __vite__mapDeps([52,42,1,2]), import.meta.url), "./unilab/go1_joystick_flat_ppo.ts"),
-        "./unilab/go2_arm_manip_loco.ts": B(()=>nA(()=>import("./go2_arm_manip_loco-CEXWmLpr.js"), __vite__mapDeps([53,42,1,2]), import.meta.url), "./unilab/go2_arm_manip_loco.ts"),
-        "./unilab/go2_handstand.ts": B(()=>nA(()=>import("./go2_handstand-CJqcGXL4.js"), __vite__mapDeps([54,42,1,2]), import.meta.url), "./unilab/go2_handstand.ts"),
-        "./unilab/go2_joystick_flat.ts": B(()=>nA(()=>import("./go2_joystick_flat-CEuZR7Iy.js"), __vite__mapDeps([55,42,1,2]), import.meta.url), "./unilab/go2_joystick_flat.ts"),
-        "./unilab/go2_joystick_rough.ts": B(()=>nA(()=>import("./go2_joystick_rough-C3VCUlx4.js"), __vite__mapDeps([56,42,1,2]), import.meta.url), "./unilab/go2_joystick_rough.ts"),
-        "./unilab/go2w_rough_tiles.ts": B(()=>nA(()=>import("./go2w_rough_tiles-Bu5kjVQF.js"), __vite__mapDeps([57,42,1,2]), import.meta.url), "./unilab/go2w_rough_tiles.ts"),
-        "./unilab/sharpa_inhand.ts": B(()=>nA(()=>import("./sharpa_inhand-CewKQChn.js"), __vite__mapDeps([58,42,1,2]), import.meta.url), "./unilab/sharpa_inhand.ts")
+        "./bench/grasp/shake_test.ts": B(()=>nA(()=>import("./shake_test-b2fKBsuT.js"), __vite__mapDeps([0,1,2]), import.meta.url), "./bench/grasp/shake_test.ts"),
+        "./bench/gyroscope.ts": B(()=>nA(()=>import("./gyroscope-BDg9NA8G.js"), __vite__mapDeps([3,1,2]), import.meta.url), "./bench/gyroscope.ts"),
+        "./bench/gyroscope_zero_gravity.ts": B(()=>nA(()=>import("./gyroscope_zero_gravity-zn9iLIlg.js"), __vite__mapDeps([4,1,2]), import.meta.url), "./bench/gyroscope_zero_gravity.ts"),
+        "./bench/newton_cradle.ts": B(()=>nA(()=>import("./newton_cradle-Dk-3c9QX.js"), __vite__mapDeps([5,1,2]), import.meta.url), "./bench/newton_cradle.ts"),
+        "./control/car.ts": B(()=>nA(()=>import("./car-BTqWUOaM.js"), __vite__mapDeps([6,1,2]), import.meta.url), "./control/car.ts"),
+        "./control/go1.ts": B(()=>nA(()=>import("./go1-DbO6-PK0.js"), __vite__mapDeps([7,1,8,9,2]), import.meta.url), "./control/go1.ts"),
+        "./control/go1_multi_task.ts": B(()=>nA(()=>import("./go1_multi_task-DakFXMDo.js"), __vite__mapDeps([10,1,2]), import.meta.url), "./control/go1_multi_task.ts"),
+        "./control/ik.ts": B(()=>nA(()=>import("./ik-FEQf55WI.js"), __vite__mapDeps([11,1,8,9,2]), import.meta.url), "./control/ik.ts"),
+        "./control/keyboard_car.ts": B(()=>nA(()=>import("./keyboard_car-CYz44s9z.js"), __vite__mapDeps([12,1,2]), import.meta.url), "./control/keyboard_car.ts"),
+        "./control/local_arm.ts": B(()=>nA(()=>import("./local_arm-D7g_YfDM.js"), __vite__mapDeps([13,1,2]), import.meta.url), "./control/local_arm.ts"),
+        "./control/mouse_click.ts": B(()=>nA(()=>import("./mouse_click-CXi6L8ZU.js"), __vite__mapDeps([14,1,2]), import.meta.url), "./control/mouse_click.ts"),
+        "./control/osc.ts": B(()=>nA(()=>import("./osc-BW3A1tbC.js"), __vite__mapDeps([15,1,8,2]), import.meta.url), "./control/osc.ts"),
+        "./control/rm65_open_cabinet.ts": B(()=>nA(()=>import("./rm65_open_cabinet-CW7Tychq.js"), __vite__mapDeps([16,1,2]), import.meta.url), "./control/rm65_open_cabinet.ts"),
+        "./control/robot_locomotion.ts": B(()=>nA(()=>import("./robot_locomotion-BuVFIFkP.js").then((I)=>I.r), __vite__mapDeps([17,1,2,8]), import.meta.url), "./control/robot_locomotion.ts"),
+        "./control/robot_locomotion_g1.ts": B(()=>nA(()=>import("./robot_locomotion_g1-D7BQI4PM.js"), __vite__mapDeps([18,17,1,2,8]), import.meta.url), "./control/robot_locomotion_g1.ts"),
+        "./control/robot_locomotion_g1_parlour.ts": B(()=>nA(()=>import("./robot_locomotion_g1_parlour-CFmbSobU.js"), __vite__mapDeps([19,17,1,2,8]), import.meta.url), "./control/robot_locomotion_g1_parlour.ts"),
+        "./control/robot_locomotion_go1.ts": B(()=>nA(()=>import("./robot_locomotion_go1-Cwdu1YkU.js"), __vite__mapDeps([20,17,1,2,8]), import.meta.url), "./control/robot_locomotion_go1.ts"),
+        "./control/robotic_arm.ts": B(()=>nA(()=>import("./robotic_arm-C7h_todF.js"), __vite__mapDeps([21,1,2]), import.meta.url), "./control/robotic_arm.ts"),
+        "./control/shadow_hand_repose.ts": B(()=>nA(()=>import("./shadow_hand_repose-szAeSyDV.js"), __vite__mapDeps([22,1,2]), import.meta.url), "./control/shadow_hand_repose.ts"),
+        "./getting_started/empty.ts": B(()=>nA(()=>import("./empty-arCpBuVB.js"), __vite__mapDeps([23,1,2]), import.meta.url), "./getting_started/empty.ts"),
+        "./getting_started/falling_ball.ts": B(()=>nA(()=>import("./falling_ball-C954TSRu.js"), __vite__mapDeps([24,1,2]), import.meta.url), "./getting_started/falling_ball.ts"),
+        "./getting_started/load_from_str.ts": B(()=>nA(()=>import("./load_from_str-BPLOnHzu.js"), __vite__mapDeps([25,1,2]), import.meta.url), "./getting_started/load_from_str.ts"),
+        "./getting_started/slope.ts": B(()=>nA(()=>import("./slope-gnJRw-G7.js"), __vite__mapDeps([26,1,2]), import.meta.url), "./getting_started/slope.ts"),
+        "./physics/actuator.ts": B(()=>nA(()=>import("./actuator-i_c4d4_r.js"), __vite__mapDeps([27,1,2]), import.meta.url), "./physics/actuator.ts"),
+        "./physics/adhesion.ts": B(()=>nA(()=>import("./adhesion-D_X0ZeYB.js"), __vite__mapDeps([28,1,2]), import.meta.url), "./physics/adhesion.ts"),
+        "./physics/body.ts": B(()=>nA(()=>import("./body-YkDzVSt9.js"), __vite__mapDeps([29,1,9,2]), import.meta.url), "./physics/body.ts"),
+        "./physics/external_force.ts": B(()=>nA(()=>import("./external_force-CLXuR8QA.js"), __vite__mapDeps([30,1,2]), import.meta.url), "./physics/external_force.ts"),
+        "./physics/friction.ts": B(()=>nA(()=>import("./friction-B7vM-uI3.js"), __vite__mapDeps([31,1,2]), import.meta.url), "./physics/friction.ts"),
+        "./physics/geom.ts": B(()=>nA(()=>import("./geom-3i9iv_mD.js"), __vite__mapDeps([32,1,2]), import.meta.url), "./physics/geom.ts"),
+        "./physics/hfield.ts": B(()=>nA(()=>import("./hfield-DYCaexQj.js"), __vite__mapDeps([33,1,2]), import.meta.url), "./physics/hfield.ts"),
+        "./physics/joint.ts": B(()=>nA(()=>import("./joint-Bq89vg03.js"), __vite__mapDeps([34,1,9,2]), import.meta.url), "./physics/joint.ts"),
+        "./physics/link.ts": B(()=>nA(()=>import("./link-CktiqkqP.js"), __vite__mapDeps([35,1,2]), import.meta.url), "./physics/link.ts"),
+        "./physics/model.ts": B(()=>nA(()=>import("./model-D5tzg-os.js"), __vite__mapDeps([36,1,2]), import.meta.url), "./physics/model.ts"),
+        "./physics/options.ts": B(()=>nA(()=>import("./options-B0Cl0MPg.js"), __vite__mapDeps([37,1,2]), import.meta.url), "./physics/options.ts"),
+        "./physics/site_and_sensor.ts": B(()=>nA(()=>import("./site_and_sensor-CHICO0dJ.js"), __vite__mapDeps([38,1,2]), import.meta.url), "./physics/site_and_sensor.ts"),
+        "./randomize/actuator_kp_kd.ts": B(()=>nA(()=>import("./actuator_kp_kd-CAN3xLef.js"), __vite__mapDeps([39,1]), import.meta.url), "./randomize/actuator_kp_kd.ts"),
+        "./sensors/touch_sensor_demo.ts": B(()=>nA(()=>import("./touch_sensor_demo-DGooLMUt.js"), __vite__mapDeps([40,1,2]), import.meta.url), "./sensors/touch_sensor_demo.ts"),
+        "./unilab/allegro_inhand.ts": B(()=>nA(()=>import("./allegro_inhand-DZWq3rk2.js"), __vite__mapDeps([41,42,1,2]), import.meta.url), "./unilab/allegro_inhand.ts"),
+        "./unilab/g1_climb_tracking.ts": B(()=>nA(()=>import("./g1_climb_tracking-4o3GRwyL.js"), __vite__mapDeps([43,42,1,2]), import.meta.url), "./unilab/g1_climb_tracking.ts"),
+        "./unilab/g1_flip_tracking.ts": B(()=>nA(()=>import("./g1_flip_tracking-nb-M_XHV.js"), __vite__mapDeps([44,42,1,2]), import.meta.url), "./unilab/g1_flip_tracking.ts"),
+        "./unilab/g1_motion_tracking_dance.ts": B(()=>nA(()=>import("./g1_motion_tracking_dance-DZ_JeeGl.js"), __vite__mapDeps([45,42,1,2]), import.meta.url), "./unilab/g1_motion_tracking_dance.ts"),
+        "./unilab/g1_motion_tracking_shuttle.ts": B(()=>nA(()=>import("./g1_motion_tracking_shuttle-BCSVUQEt.js"), __vite__mapDeps([46,42,1,2]), import.meta.url), "./unilab/g1_motion_tracking_shuttle.ts"),
+        "./unilab/g1_sac_wbt_dance.ts": B(()=>nA(()=>import("./g1_sac_wbt_dance-CpnuMNLR.js"), __vite__mapDeps([47,42,1,2]), import.meta.url), "./unilab/g1_sac_wbt_dance.ts"),
+        "./unilab/g1_walk_flat_ppo.ts": B(()=>nA(()=>import("./g1_walk_flat_ppo-DRMZdSDR.js"), __vite__mapDeps([48,42,1,2]), import.meta.url), "./unilab/g1_walk_flat_ppo.ts"),
+        "./unilab/g1_walk_flat_sac.ts": B(()=>nA(()=>import("./g1_walk_flat_sac-BC4HQSdf.js"), __vite__mapDeps([49,42,1,2]), import.meta.url), "./unilab/g1_walk_flat_sac.ts"),
+        "./unilab/g1_walk_rough.ts": B(()=>nA(()=>import("./g1_walk_rough-D-5Ab1C4.js"), __vite__mapDeps([50,42,1,2]), import.meta.url), "./unilab/g1_walk_rough.ts"),
+        "./unilab/g1_wall_flip_tracking.ts": B(()=>nA(()=>import("./g1_wall_flip_tracking-EThyRfER.js"), __vite__mapDeps([51,42,1,2]), import.meta.url), "./unilab/g1_wall_flip_tracking.ts"),
+        "./unilab/go1_joystick_flat_ppo.ts": B(()=>nA(()=>import("./go1_joystick_flat_ppo-BPV22hz3.js"), __vite__mapDeps([52,42,1,2]), import.meta.url), "./unilab/go1_joystick_flat_ppo.ts"),
+        "./unilab/go2_arm_manip_loco.ts": B(()=>nA(()=>import("./go2_arm_manip_loco-CxC6BS9L.js"), __vite__mapDeps([53,42,1,2]), import.meta.url), "./unilab/go2_arm_manip_loco.ts"),
+        "./unilab/go2_handstand.ts": B(()=>nA(()=>import("./go2_handstand-AHtJJZOi.js"), __vite__mapDeps([54,42,1,2]), import.meta.url), "./unilab/go2_handstand.ts"),
+        "./unilab/go2_joystick_flat.ts": B(()=>nA(()=>import("./go2_joystick_flat-B2bor-cw.js"), __vite__mapDeps([55,42,1,2]), import.meta.url), "./unilab/go2_joystick_flat.ts"),
+        "./unilab/go2_joystick_rough.ts": B(()=>nA(()=>import("./go2_joystick_rough-D-fYryU_.js"), __vite__mapDeps([56,42,1,2]), import.meta.url), "./unilab/go2_joystick_rough.ts"),
+        "./unilab/go2w_rough_tiles.ts": B(()=>nA(()=>import("./go2w_rough_tiles-BMPVwF7i.js"), __vite__mapDeps([57,42,1,2]), import.meta.url), "./unilab/go2w_rough_tiles.ts"),
+        "./unilab/sharpa_inhand.ts": B(()=>nA(()=>import("./sharpa_inhand-fQ0tk7bB.js"), __vite__mapDeps([58,42,1,2]), import.meta.url), "./unilab/sharpa_inhand.ts")
     }), jf = Object.keys(zf).map((I)=>I.replace(/^\.\//, "").replace(/\.ts$/, "")).sort();
     function V3(I) {
         const A = zf[`./${I}.ts`];
@@ -29726,19 +29726,24 @@ ${I.stack}` : Q;
         return xE === null && (xE = x3()), xE;
     }
     B(v3, "ensureWasm");
-    let gQ = null, gc = "", YE = !1;
+    let fg = null, gc = "", YE = !1;
     if (Nt !== null) {
         const I = Nt;
         window.setInterval(()=>{
-            if (gQ === null) return;
-            const { fps: A, simMs: g, syncMs: Q } = gQ.getStats();
+            if (fg === null) return;
+            const { fps: A, simMs: g, syncMs: Q } = fg.getStats();
             I.innerHTML = `<span class="stat-label">FPS</span> ${A.toFixed(1)}  ·  <span class="stat-label">Sim</span> ${g.toFixed(2)}ms  ·  <span class="stat-label">Sync</span> ${Q.toFixed(2)}ms`;
         }, 250);
     }
     window.addEventListener("beforeunload", ()=>{
-        gQ?.cancel();
+        fg?.cancel();
         const I = ng?.getContext("webgl2") ?? ng?.getContext("webgl");
         (I instanceof WebGLRenderingContext || I instanceof WebGL2RenderingContext) && I.getExtension("WEBGL_lose_context")?.loseContext();
+    });
+    window.addEventListener("message", (I)=>{
+        const A = I.data;
+        if (A === null || typeof A != "object" || A.type !== "motrixsim:visibility") return;
+        !!A.visible ? fg?.resume() : fg?.pause();
     });
     async function vs(I) {
         if (ng === null) {
@@ -29751,9 +29756,9 @@ ${I.stack}` : Q;
             eg !== null && A < Ws.length && (eg.textContent = Ws[A], A += 1);
         }, 400);
         try {
-            eg !== null && (eg.textContent = "Loading WASM Module..."), gQ?.cancel(), gQ = null;
+            eg !== null && (eg.textContent = "Loading WASM Module..."), fg?.cancel(), fg = null;
             const Q = V3(I);
-            X3(I), await v3(), eg !== null && (eg.textContent = `Running ${I}`), gQ = await (await Q).main(), gc = I, eg !== null && (eg.textContent = "System Active"), Fi !== null && (Fi.textContent = "Ready"), Ft?.classList.add("hidden"), cI?.classList.add("visible"), Nt?.classList.add("visible");
+            X3(I), await v3(), eg !== null && (eg.textContent = `Running ${I}`), fg = await (await Q).main(), gc = I, eg !== null && (eg.textContent = "System Active"), Fi !== null && (Fi.textContent = "Ready"), Ft?.classList.add("hidden"), cI?.classList.add("visible"), Nt?.classList.add("visible");
         } catch (Q) {
             const C = Q instanceof Error ? Q.message : String(Q);
             Os(`Failed to run example: ${C}
@@ -29781,4 +29786,4 @@ Check the browser console for details, then refresh the page.`);
     });
     Qc(fQ());
 })();
-export { i4 as $, Bg as A, DA as B, Kx as C, t4 as D, oI as E, aA as F, A4 as G, q4 as H, s4 as I, Op as J, g4 as K, G4 as L, D4 as M, M as N, o4 as O, ri as P, Q4 as Q, iI as R, I4 as S, e4 as T, z3 as U, u4 as V, C4 as X, B4 as Z, E4 as a, l4 as b, VB as c, f4 as d, N4 as e, d4 as f, X as g, kg as h, ai as i, h4 as j, F4 as k, c4 as l, w4 as m, _4 as n, W as o, a4 as p, r4 as q, Ot as r, j3 as s, $3 as t, R as u, R4 as v, k4 as w, y4 as x, wE as y, n4 as z, __tla };
+export { i4 as $, Bg as A, DA as B, Kx as C, t4 as D, oI as E, aA as F, A4 as G, q4 as H, s4 as I, Op as J, g4 as K, G4 as L, D4 as M, M as N, o4 as O, ri as P, Q4 as Q, iI as R, I4 as S, e4 as T, z3 as U, u4 as V, C4 as X, B4 as Z, E4 as a, l4 as b, VB as c, f4 as d, N4 as e, d4 as f, X as g, qg as h, ai as i, h4 as j, F4 as k, c4 as l, w4 as m, _4 as n, W as o, a4 as p, r4 as q, Ot as r, j3 as s, $3 as t, R as u, R4 as v, k4 as w, y4 as x, wE as y, n4 as z, __tla };
