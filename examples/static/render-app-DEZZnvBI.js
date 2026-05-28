@@ -1,0 +1,1 @@
+var d=Object.defineProperty;var r=(n,t)=>d(n,"name",{value:t,configurable:!0});import{E as p}from"./index-BoM50N38.js";let e;function a(){return e===void 0?e=new p.RenderApp:p.RenderApp.widgets(e).clear(),e}r(a,"getRenderApp");export{a as g};

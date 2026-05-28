@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./shake_test-b2fKBsuT.js","./run-CaHCTi1t.js","./render-app-D1HwAi2F.js","./gyroscope-BDg9NA8G.js","./gyroscope_zero_gravity-zn9iLIlg.js","./newton_cradle-Dk-3c9QX.js","./car-BTqWUOaM.js","./go1-DbO6-PK0.js","./rotation-BHD6tz7U.js","./assert-BVgGaJzk.js","./go1_multi_task-DakFXMDo.js","./ik-FEQf55WI.js","./keyboard_car-CYz44s9z.js","./local_arm-D7g_YfDM.js","./mouse_click-CXi6L8ZU.js","./osc-BW3A1tbC.js","./rm65_open_cabinet-CW7Tychq.js","./robot_locomotion-BuVFIFkP.js","./robot_locomotion_g1-D7BQI4PM.js","./robot_locomotion_g1_parlour-CFmbSobU.js","./robot_locomotion_go1-Cwdu1YkU.js","./robotic_arm-C7h_todF.js","./shadow_hand_repose-szAeSyDV.js","./empty-arCpBuVB.js","./falling_ball-C954TSRu.js","./load_from_str-BPLOnHzu.js","./slope-gnJRw-G7.js","./actuator-i_c4d4_r.js","./adhesion-D_X0ZeYB.js","./body-YkDzVSt9.js","./external_force-CLXuR8QA.js","./friction-B7vM-uI3.js","./geom-3i9iv_mD.js","./hfield-DYCaexQj.js","./joint-Bq89vg03.js","./link-CktiqkqP.js","./model-D5tzg-os.js","./options-B0Cl0MPg.js","./site_and_sensor-CHICO0dJ.js","./actuator_kp_kd-CAN3xLef.js","./touch_sensor_demo-DGooLMUt.js","./allegro_inhand-DZWq3rk2.js","./unilab_runner-DqTOObTQ.js","./g1_climb_tracking-4o3GRwyL.js","./g1_flip_tracking-nb-M_XHV.js","./g1_motion_tracking_dance-DZ_JeeGl.js","./g1_motion_tracking_shuttle-BCSVUQEt.js","./g1_sac_wbt_dance-CpnuMNLR.js","./g1_walk_flat_ppo-DRMZdSDR.js","./g1_walk_flat_sac-BC4HQSdf.js","./g1_walk_rough-D-5Ab1C4.js","./g1_wall_flip_tracking-EThyRfER.js","./go1_joystick_flat_ppo-BPV22hz3.js","./go2_arm_manip_loco-CxC6BS9L.js","./go2_handstand-AHtJJZOi.js","./go2_joystick_flat-B2bor-cw.js","./go2_joystick_rough-D-fYryU_.js","./go2w_rough_tiles-BMPVwF7i.js","./sharpa_inhand-fQ0tk7bB.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./shake_test-CtLPXhtR.js","./run-CaHCTi1t.js","./render-app-DEZZnvBI.js","./gyroscope-WAoMT_C8.js","./gyroscope_zero_gravity-CW-iBgfE.js","./newton_cradle-DwWrpBYD.js","./car-LjhQEmqx.js","./go1-CVIn29AC.js","./rotation-CwJvDeDq.js","./assert-BVgGaJzk.js","./go1_multi_task-DD0nvcTW.js","./ik-DgIZ10B3.js","./keyboard_car-CQ1eGrPI.js","./local_arm-DRZCqoyN.js","./mouse_click-DcY8EfM9.js","./osc-CAST7zY8.js","./rm65_open_cabinet-DsC8fEDL.js","./robot_locomotion-TLbRP6qF.js","./robot_locomotion_g1-D0TcZpF5.js","./robot_locomotion_g1_parlour-DcMJNZT2.js","./robot_locomotion_go1-Btib4FWN.js","./robotic_arm-DlLAKNYQ.js","./shadow_hand_repose-DSJW9oMt.js","./empty-DjqXAcLl.js","./falling_ball-XYmEonVp.js","./load_from_str-DqKWknL6.js","./slope-B50NWI4h.js","./actuator-BSYNfm2z.js","./adhesion-BgTitTnI.js","./body-D2y-rzop.js","./external_force-C2UJIr0w.js","./friction-12OG_Icm.js","./geom-DDZnEqhG.js","./hfield-CreFMcLL.js","./joint-F5e9Mfgk.js","./link-DjOmb3ch.js","./model-Cik73hxM.js","./options-DO-NMv_U.js","./site_and_sensor-CrAFDc2D.js","./actuator_kp_kd-BA-QTSNg.js","./touch_sensor_demo-BHpmkLwL.js","./allegro_inhand-C8K1_-OQ.js","./unilab_runner-8xqI2F1u.js","./g1_climb_tracking-DddMjqiX.js","./g1_flip_tracking-D0YNh0xL.js","./g1_motion_tracking_dance-JS0RQvTr.js","./g1_motion_tracking_shuttle-BzZDpw9B.js","./g1_sac_wbt_dance-CvRZ8oQS.js","./g1_walk_flat_ppo-M5ETm_d_.js","./g1_walk_flat_sac-1P2SRhev.js","./g1_walk_rough-Dhe7Zeqr.js","./g1_wall_flip_tracking-DiTgWvLi.js","./go1_joystick_flat_ppo-DuEgoHS_.js","./go2_arm_manip_loco-BEo23R5K.js","./go2_handstand-DtGg4_Yj.js","./go2_joystick_flat-D26ZS5-v.js","./go2_joystick_rough-CKVa8_gu.js","./go2w_rough_tiles-_wmyd7gA.js","./sharpa_inhand-CPDpzy3w.js"])))=>i.map(i=>d[i]);
 let i4, Bg, DA, Kx, t4, oI, aA, A4, q4, s4, Op, g4, G4, D4, M, o4, ri, Q4, iI, I4, e4, z3, u4, C4, B4, E4, l4, VB, f4, N4, d4, X, qg, ai, h4, F4, c4, w4, _4, W, a4, r4, Ot, j3, $3, R, R4, k4, y4, wE, n4;
 let __tla = (async ()=>{
     var Cc = Object.defineProperty;
@@ -162,7 +162,7 @@ let __tla = (async ()=>{
         return I === "float16" && !aA ? "float32" : I;
     }
     B(BA, "y$l");
-    const rg = "float64";
+    const ag = "float64";
     Bg = function(I) {
         switch(I){
             case "float64":
@@ -830,11 +830,11 @@ let __tla = (async ()=>{
         return new Float16Array(Q.buffer, g.ptr, A).set(C), g;
     }
     B(sA, "k$N");
-    function tg(I, A) {
+    function og(I, A) {
         const g = W(), Q = new Float32Array(g.buffer, I.ptr, A), C = new Float16Array(g.buffer, I.ptr, A);
         for(let i = 0; i < A; i++)C[i] = Q[i];
     }
-    B(tg, "z$s");
+    B(og, "z$s");
     Symbol.dispose ??= Symbol.for("Symbol.dispose");
     const zt = 64;
     R = class _A {
@@ -1010,7 +1010,7 @@ let __tla = (async ()=>{
             const E = W(), o = new i(E.buffer, Q.ptr, C);
             return new _A(o, A, _A._computeStrides(A), 0, g, Q);
         }
-        static zeros(A, g = rg) {
+        static zeros(A, g = ag) {
             const Q = A.reduce((t, r)=>t * r, 1), C = M(g), i = Bg(g);
             if (!i) throw new Error(`Cannot create array with dtype ${g}`);
             const E = C ? Q * 2 : Q, o = E * i.BYTES_PER_ELEMENT, e = X(o);
@@ -1023,7 +1023,7 @@ let __tla = (async ()=>{
             const n = new i(E);
             return new _A(n, A, _A._computeStrides(A), 0, g);
         }
-        static empty(A, g = rg) {
+        static empty(A, g = ag) {
             const Q = A.reduce((t, r)=>t * r, 1), C = M(g), i = Bg(g);
             if (!i) throw new Error(`Cannot create array with dtype ${g}`);
             const E = C ? Q * 2 : Q, o = E * i.BYTES_PER_ELEMENT, e = X(o);
@@ -1034,7 +1034,7 @@ let __tla = (async ()=>{
             const n = new i(E);
             return new _A(n, A, _A._computeStrides(A), 0, g);
         }
-        static ones(A, g = rg) {
+        static ones(A, g = ag) {
             const Q = A.reduce((t, r)=>t * r, 1), C = M(g), i = Bg(g);
             if (!i) throw new Error(`Cannot create array with dtype ${g}`);
             const E = C ? Q * 2 : Q, o = E * i.BYTES_PER_ELEMENT, e = X(o);
@@ -2201,7 +2201,7 @@ let __tla = (async ()=>{
         return !!(I instanceof DA || I && typeof I == "object" && "storage" in I && I.storage instanceof R);
     }
     B(cw, "j$g");
-    function CD(I, A = rg) {
+    function CD(I, A = ag) {
         const g = R.zeros(I, A);
         return new DA(g);
     }
@@ -2243,7 +2243,7 @@ let __tla = (async ()=>{
         if (I instanceof DA) return !A || I.dtype === A ? I.copy() : I.astype(A);
         const g = BD(I), Q = iD(I), C = hw(I), i = C.reduce((r, s)=>r * s, 1);
         let E = A;
-        E || (I instanceof Float64Array ? E = "float64" : I instanceof Float32Array ? E = "float32" : I instanceof Int32Array ? E = "int32" : I instanceof Int16Array ? E = "int16" : I instanceof Int8Array ? E = "int8" : I instanceof Uint32Array ? E = "uint32" : I instanceof Uint16Array ? E = "uint16" : I instanceof Uint8Array || I instanceof Uint8ClampedArray ? E = "uint8" : I instanceof BigInt64Array ? E = "int64" : I instanceof BigUint64Array ? E = "uint64" : typeof Float16Array < "u" && I instanceof Float16Array ? E = "float16" : Q ? E = "complex128" : g ? E = "int64" : E = rg);
+        E || (I instanceof Float64Array ? E = "float64" : I instanceof Float32Array ? E = "float32" : I instanceof Int32Array ? E = "int32" : I instanceof Int16Array ? E = "int16" : I instanceof Int8Array ? E = "int8" : I instanceof Uint32Array ? E = "uint32" : I instanceof Uint16Array ? E = "uint16" : I instanceof Uint8Array || I instanceof Uint8ClampedArray ? E = "uint8" : I instanceof BigInt64Array ? E = "int64" : I instanceof BigUint64Array ? E = "uint64" : typeof Float16Array < "u" && I instanceof Float16Array ? E = "float16" : Q ? E = "complex128" : g ? E = "int64" : E = ag);
         const o = M(E), e = R.empty(C, E), n = e.data, t = uw(I);
         if (V(E)) {
             const r = n;
@@ -2279,7 +2279,7 @@ let __tla = (async ()=>{
         return CD(Array.from(I.shape), I.dtype);
     }
     B(lw, "nr$5");
-    function Fw(I, A = rg, g = -1, Q = 0) {
+    function Fw(I, A = ag, g = -1, Q = 0) {
         const C = Bg(A);
         if (!C) throw new Error(`Unsupported dtype: ${A}`);
         let i;
@@ -3846,7 +3846,7 @@ let __tla = (async ()=>{
     B(Nl, "q$v");
     const dl = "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";
     let YQ = null;
-    function og() {
+    function eg() {
         if (YQ) return YQ;
         const I = atob(dl), A = new Uint8Array(I.length);
         for(let Q = 0; Q < I.length; Q++)A[Q] = I.charCodeAt(Q);
@@ -3858,41 +3858,41 @@ let __tla = (async ()=>{
         const g = YQ.exports.__heap_base;
         return g && typeof g.value == "number" && AA(g.value), YQ;
     }
-    B(og, "C$R");
+    B(eg, "C$R");
     function yl(I, A, g) {
-        og().exports.neg_f64(I, A, g);
+        eg().exports.neg_f64(I, A, g);
     }
     B(yl, "D$X");
     function _l(I, A, g) {
-        og().exports.neg_f32(I, A, g);
+        eg().exports.neg_f32(I, A, g);
     }
     B(_l, "s$16");
     function Gl(I, A, g) {
-        og().exports.neg_f16(I, A, g);
+        eg().exports.neg_f16(I, A, g);
     }
     B(Gl, "e$G");
     function Rl(I, A, g) {
-        og().exports.neg_c128(I, A, g);
+        eg().exports.neg_c128(I, A, g);
     }
     B(Rl, "n$W");
     function kl(I, A, g) {
-        og().exports.neg_c64(I, A, g);
+        eg().exports.neg_c64(I, A, g);
     }
     B(kl, "r$M");
     function Ho(I, A, g) {
-        og().exports.neg_i64(I, A, g);
+        eg().exports.neg_i64(I, A, g);
     }
     B(Ho, "F$I");
     function xo(I, A, g) {
-        og().exports.neg_i32(I, A, g);
+        eg().exports.neg_i32(I, A, g);
     }
     B(xo, "w$T");
     function Yo(I, A, g) {
-        og().exports.neg_i16(I, A, g);
+        eg().exports.neg_i16(I, A, g);
     }
     B(Yo, "G$S");
     function Ko(I, A, g) {
-        og().exports.neg_i8(I, A, g);
+        eg().exports.neg_i8(I, A, g);
     }
     B(Ko, "q$u");
     const ql = 32, ml = {
@@ -4435,10 +4435,10 @@ let __tla = (async ()=>{
         return E;
     }
     B(UF, "k$C");
-    function ag(I, A) {
+    function sg(I, A) {
         return I.isCContiguous && A.isCContiguous && I.shape.length === A.shape.length && I.shape.every((g, Q)=>g === A.shape[Q]);
     }
-    B(ag, "q$q");
+    B(sg, "q$q");
     function Gg(I) {
         const A = R.empty(Array.from(I.shape), "int8"), g = I.data, Q = A.data, C = I.offset;
         for(let i = 0; i < I.size; i++)Q[i] = g[C + i];
@@ -4507,7 +4507,7 @@ let __tla = (async ()=>{
             const g = Number(A.iget(0));
             return ge(I, g);
         }
-        return ag(I, A) ? oh(I, A) || LF(I, A) : AI(I, A, (g, Q)=>g + Q, "add");
+        return sg(I, A) ? oh(I, A) || LF(I, A) : AI(I, A, (g, Q)=>g + Q, "add");
     }
     B(kD, "be");
     function LF(I, A) {
@@ -4553,7 +4553,7 @@ let __tla = (async ()=>{
             const g = Number(A.iget(0));
             return Qe(I, g);
         }
-        return ag(I, A) ? RF(I, A) || HF(I, A) : AI(I, A, (g, Q)=>g - Q, "subtract");
+        return sg(I, A) ? RF(I, A) || HF(I, A) : AI(I, A, (g, Q)=>g - Q, "subtract");
     }
     B(qD, "Ae");
     function HF(I, A) {
@@ -4597,7 +4597,7 @@ let __tla = (async ()=>{
             const g = Number(A.iget(0));
             return Ce(I, g);
         }
-        return ag(I, A) ? Fl(I, A) || xF(I, A) : AI(I, A, (g, Q)=>g * Q, "multiply");
+        return sg(I, A) ? Fl(I, A) || xF(I, A) : AI(I, A, (g, Q)=>g * Q, "multiply");
     }
     B(mD, "he");
     function xF(I, A) {
@@ -4644,7 +4644,7 @@ let __tla = (async ()=>{
         const g = M(I.dtype), Q = M(A.dtype);
         if (g || Q) {
             const n = tA(I.dtype, A.dtype);
-            if (g && Q && I.dtype === A.dtype && ag(I, A)) {
+            if (g && Q && I.dtype === A.dtype && sg(I, A)) {
                 const F = dE(I, A);
                 if (F) return F;
             }
@@ -4661,7 +4661,7 @@ let __tla = (async ()=>{
             }
             return t;
         }
-        if (I.dtype === A.dtype && ag(I, A)) {
+        if (I.dtype === A.dtype && sg(I, A)) {
             const n = dE(I, A);
             if (n) return n;
         }
@@ -4671,7 +4671,7 @@ let __tla = (async ()=>{
         const o = I.dtype === E ? I : HB(I, E), e = A.dtype === E ? A : HB(A, E);
         try {
             let n;
-            if (ag(o, e) ? n = dE(o, e) ?? AI(o, e, (t, r)=>t / r, "divide") : n = AI(o, e, (t, r)=>t / r, "divide"), i && aA) {
+            if (sg(o, e) ? n = dE(o, e) ?? AI(o, e, (t, r)=>t / r, "divide") : n = AI(o, e, (t, r)=>t / r, "divide"), i && aA) {
                 const t = R.empty(Array.from(n.shape), "float16");
                 return t.data.set(n.data), n.dispose(), t;
             }
@@ -5200,7 +5200,7 @@ let __tla = (async ()=>{
         } else if (A.size === 1) {
             const g = Go(I, Number(A.iget(0)));
             if (g) return g;
-        } else if (ag(I, A)) {
+        } else if (sg(I, A)) {
             const g = Ku(I, A);
             if (g) return g;
         }
@@ -5226,7 +5226,7 @@ let __tla = (async ()=>{
         } else if (A.size === 1) {
             const g = qo(I, Number(A.iget(0)));
             if (g) return g;
-        } else if (ag(I, A)) {
+        } else if (sg(I, A)) {
             const g = el(I, A);
             if (g) return g;
         }
@@ -5328,7 +5328,7 @@ let __tla = (async ()=>{
             if (!e) return null;
             p.wasmCallCount++, K();
             const n = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, A, E);
-            return C(n, e.ptr, A), aA && (g === "int8" || g === "uint8" || g === "bool") ? (tg(e, A), R.fromWasmRegion(Array.from(I.shape), "float16", e, A, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), "float32", e, A, Float32Array);
+            return C(n, e.ptr, A), aA && (g === "int8" || g === "uint8" || g === "bool") ? (og(e, A), R.fromWasmRegion(Array.from(I.shape), "float16", e, A, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), "float32", e, A, Float32Array);
         }
         const i = EN[g];
         if (i) {
@@ -12587,7 +12587,7 @@ let __tla = (async ()=>{
         if (!t) return null;
         p.wasmCallCount++, K();
         const r = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, e), s = x(A.data, A.isWasmBacked, A.wasmPtr, A.offset, g, e);
-        return C(r, s, t.ptr, g), aA && (Q === "int8" || Q === "uint8") ? (tg(t, g), R.fromWasmRegion(Array.from(I.shape), "float16", t, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), E, t, g, o);
+        return C(r, s, t.ptr, g), aA && (Q === "int8" || Q === "uint8") ? (og(t, g), R.fromWasmRegion(Array.from(I.shape), "float16", t, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), E, t, g, o);
     }
     B(jq, "rr$4");
     function ir(I, A) {
@@ -12600,7 +12600,7 @@ let __tla = (async ()=>{
         if (!t) return null;
         p.wasmCallCount++, K();
         const r = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, e);
-        return Q === "float16" ? C(r, t.ptr, g, A < 0 || Object.is(A, -0) ? 1 : 0) : C(r, t.ptr, g, A), aA && (Q === "int8" || Q === "uint8") ? (tg(t, g), R.fromWasmRegion(Array.from(I.shape), "float16", t, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), E, t, g, o);
+        return Q === "float16" ? C(r, t.ptr, g, A < 0 || Object.is(A, -0) ? 1 : 0) : C(r, t.ptr, g, A), aA && (Q === "int8" || Q === "uint8") ? (og(t, g), R.fromWasmRegion(Array.from(I.shape), "float16", t, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), E, t, g, o);
     }
     B(ir, "nr$4");
     const Am = "AGFzbQEAAAABBwFgA39/fwACDwEDZW52Bm1lbW9yeQIAOwMEAwAAAAQFAXABAQEGCQF/AUGAgOwBCwcuAwxpc2Zpbml0ZV91MTYAAAxpc2Zpbml0ZV9mMzIAAQxpc2Zpbml0ZV9mNjQAAgqqCAP6AgIEfwF7QQAhAwJAIAJBeHEiBEUNACAAIQUDQCABIANqIgZBB2ogBf0AAAD9DAB8AHwAfAB8AHwAfAB8AHwiB/1OIAf9LiIH/RkHQQFxOgAAIAZBBmogB/0ZBkEBcToAACAGQQVqIAf9GQVBAXE6AAAgBkEEaiAH/RkEQQFxOgAAIAZBA2ogB/0ZA0EBcToAACAGQQJqIAf9GQJBAXE6AAAgBkEBaiAH/RkBQQFxOgAAIAYgB/0ZAEEBcToAACAFQRBqIQUgA0EIaiIDIARJDQALCwJAIAIgA00NACADQQFqIQYCQCACIANrQQFxRQ0AIAEgA2ogACADQQF0ai8BAEGA+AFxQYD4AUc6AAAgBiEDCyACIAZGDQAgASADaiEGIAIgA2shBSAAIANBAXRqIQMDQCAGIAMvAQBBgPgBcUGA+AFHOgAAIAZBAWogA0ECai8BAEGA+AFxQYD4AUc6AAAgBkECaiEGIANBBGohAyAFQX5qIgUNAAsLC8YCAgR/AXtBACEDAkAgAkF8cSIERQ0AIAAhBQNAIAEgA2oiBkEDaiAF/QACAP0MAACAfwAAgH8AAIB/AACAfyIH/U4gB/04Igf9GwNBAXE6AAAgBkECaiAH/RsCQQFxOgAAIAZBAWogB/0bAUEBcToAACAGIAf9GwBBAXE6AAAgBUEQaiEFIANBBGoiAyAESQ0ACwsCQCACIANNDQAgA0EBaiEGAkAgAiADa0EBcUUNACABIANqIAAgA0ECdGooAgBBgICA/AdxQYCAgPwHRzoAACAGIQMLIAIgBkYNACABIANqIQYgAiADayEFIAAgA0ECdGohAwNAIAYgAygCAEGAgID8B3FBgICA/AdHOgAAIAZBAWogA0EEaigCAEGAgID8B3FBgICA/AdHOgAAIAZBAmohBiADQQhqIQMgBUF+aiIFDQALCwvjAgIFfwJ7AkACQCACQX5xIgMNAEEAIQQMAQsCQAJAIANBf2oiBUEBRw0AQQAhBAwBCyAFQQF2QQFqQX5xIQZBACEEIAAhAwNAIAEgBGoiB0EBaiAD/QADAP0MAAAAAAAA8H8AAAAAAADwfyII/U4gCP3XASIJ/RsCQQFxOgAAIAcgCf0bAEEBcToAACAHQQNqIANBEGr9AAMAIAj9TiAI/dcBIgj9GwJBAXE6AAAgB0ECaiAI/RsAQQFxOgAAIANBIGohAyAEQQRqIQQgBkF+aiIGDQALCyAFQQJxDQAgASAEaiIDQQFqIAAgBEEDdGr9AAMA/QwAAAAAAADwfwAAAAAAAPB/Igj9TiAI/dcBIgj9GwJBAXE6AAAgAyAI/RsAQQFxOgAAIARBAmohBAsCQCAEIAJPDQAgASAEaiAAIARBA3RqKQMAQoCAgICAgID4/wCDQoCAgICAgID4/wBSOgAACws=";
@@ -15939,7 +15939,7 @@ let __tla = (async ()=>{
         return Q.iset(0, I), Q;
     }
     B(PA, "G$j");
-    function sg(I, A, g = !1) {
+    function Dg(I, A, g = !1) {
         const Q = I.dtype, C = I.shape, i = C.length, E = I.size, o = I.data, e = I.offset, n = I.strides, t = I.isCContiguous;
         if (A === void 0) {
             const w = AU(I);
@@ -15982,7 +15982,7 @@ let __tla = (async ()=>{
         if (r < 0 && (r = i + r), r < 0 || r >= i) throw new Error(`axis ${A} is out of bounds for array of dimension ${i}`);
         const s = Df(Q), a = Array.from(C).filter((w, l)=>l !== r);
         if (a.length === 0) {
-            const w = sg(I);
+            const w = Dg(I);
             if (!g) return w;
             const l = R.zeros(Array(i).fill(1), s);
             return l.iset(0, w), l;
@@ -16069,7 +16069,7 @@ let __tla = (async ()=>{
         }
         return h;
     }
-    B(sg, "et");
+    B(Dg, "et");
     function YB(I, A, g = !1) {
         const Q = I.dtype, C = I.shape;
         if (A === void 0) {
@@ -16082,7 +16082,7 @@ let __tla = (async ()=>{
                 else for(let s = 0; s < I.size; s++)t += Number(I.iget(s));
                 return gt(t / I.size, Q);
             }
-            const n = sg(I);
+            const n = Dg(I);
             return n instanceof Y ? new Y(n.re / I.size, n.im / I.size) : n / I.size;
         }
         let i = A;
@@ -16109,7 +16109,7 @@ let __tla = (async ()=>{
                 const a = Q === "float16" && aA ? new Float32Array(n.subarray(r, r + I.size)) : n, D = Q === "float16" && aA ? 0 : r;
                 for(let f = 0; f < I.size; f++)t[f] = Number(a[D + f]);
             } else for(let a = 0; a < I.size; a++)t[a] = Number(I.iget(a));
-            const s = sg(e, i, g);
+            const s = Dg(e, i, g);
             if (e.dispose(), typeof s == "number") return gt(s / C[i], Q);
             E = s;
             try {
@@ -16120,7 +16120,7 @@ let __tla = (async ()=>{
                 E.dispose();
             }
         }
-        const o = sg(I, A, g);
+        const o = Dg(I, A, g);
         if (typeof o == "number") return o / C[i];
         if (o instanceof Y) return new Y(o.re / C[i], o.im / C[i]);
         try {
@@ -16652,7 +16652,7 @@ let __tla = (async ()=>{
         const C = I.dtype, i = I.shape, E = i.length, o = I.size, e = I.data, n = I.offset, t = I.strides;
         let r;
         if (C === "float16" && A === void 0 && Eg) {
-            const h = sg(I);
+            const h = Dg(I);
             Eg[0] = h, Eg[0] /= o, r = Eg[0];
         } else r = YB(I, A, Q);
         const s = I.isCContiguous;
@@ -17340,7 +17340,7 @@ let __tla = (async ()=>{
     B(wA, "K$4");
     function Et(I, A, g = !1) {
         const Q = I.dtype, C = M(Q), i = I.shape, E = i.length, o = I.data, e = I.offset, n = I.strides;
-        if (!C && !pA(Q)) return sg(I, A, g);
+        if (!C && !pA(Q)) return Dg(I, A, g);
         if (A === void 0) {
             const u = Lb(I);
             if (u !== null) return u;
@@ -19954,9 +19954,9 @@ let __tla = (async ()=>{
     function b2(I, A, g, Q) {
         const C = L(yQ(I, "sum", Q));
         let i;
-        if (Array.isArray(A)) i = VA(C, A, g ?? !1, (E, o, e)=>sg(E, o, e));
+        if (Array.isArray(A)) i = VA(C, A, g ?? !1, (E, o, e)=>Dg(E, o, e));
         else {
-            const E = sg(J(C), A, g);
+            const E = Dg(J(C), A, g);
             i = typeof E == "number" || typeof E == "bigint" || E instanceof Y ? E : L(E);
         }
         return Q?.initial !== void 0 ? _Q(i, Q.initial, "sum") : i;
@@ -20716,7 +20716,7 @@ let __tla = (async ()=>{
             if (!r) return null;
             p.wasmCallCount++, K();
             const s = QA(I, A);
-            return Lf(s, r.ptr, A), tg(r, A), R.fromWasmRegion(Array.from(I.shape), g, r, A, Float16Array);
+            return Lf(s, r.ptr, A), og(r, A), R.fromWasmRegion(Array.from(I.shape), g, r, A, Float16Array);
         }
         const Q = RH[g];
         if (Q) {
@@ -20734,7 +20734,7 @@ let __tla = (async ()=>{
             if (!r) return null;
             p.wasmCallCount++, K();
             const s = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, A, C);
-            return i(s, r.ptr, A), aA && (g === "int8" || g === "uint8" || g === "bool") ? (tg(r, A), R.fromWasmRegion(Array.from(I.shape), "float16", r, A, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), "float32", r, A, Float32Array);
+            return i(s, r.ptr, A), aA && (g === "int8" || g === "uint8" || g === "bool") ? (og(r, A), R.fromWasmRegion(Array.from(I.shape), "float16", r, A, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), "float32", r, A, Float32Array);
         }
         const E = kH[g];
         if (!E) return null;
@@ -21617,7 +21617,7 @@ let __tla = (async ()=>{
             if (!t) return null;
             p.wasmCallCount++, K();
             let r, s;
-            return Q === "float16" ? (r = QA(I, g), s = QA(A, g)) : (r = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, e), s = x(A.data, A.isWasmBacked, A.wasmPtr, A.offset, g, e)), C(r, s, t.ptr, g), Q === "float16" ? (tg(t, g), R.fromWasmRegion(Array.from(I.shape), Q, t, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), Q, t, g, o);
+            return Q === "float16" ? (r = QA(I, g), s = QA(A, g)) : (r = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, e), s = x(A.data, A.isWasmBacked, A.wasmPtr, A.offset, g, e)), C(r, s, t.ptr, g), Q === "float16" ? (og(t, g), R.fromWasmRegion(Array.from(I.shape), Q, t, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), Q, t, g, o);
         }
         const i = R8[Q];
         if (i) {
@@ -21625,7 +21625,7 @@ let __tla = (async ()=>{
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o), r = x(A.data, A.isWasmBacked, A.wasmPtr, A.offset, g, o);
-            return i(t, r, n.ptr, g), aA && (Q === "int8" || Q === "uint8") ? (tg(n, g), R.fromWasmRegion(Array.from(I.shape), "float16", n, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), "float32", n, g, Float32Array);
+            return i(t, r, n.ptr, g), aA && (Q === "int8" || Q === "uint8") ? (og(n, g), R.fromWasmRegion(Array.from(I.shape), "float16", n, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), "float32", n, g, Float32Array);
         }
         const E = G8[Q];
         if (E) {
@@ -21648,7 +21648,7 @@ let __tla = (async ()=>{
             if (!t) return null;
             p.wasmCallCount++, K();
             let r;
-            return Q === "float16" ? r = QA(I, g) : r = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, e), C(r, t.ptr, g, A), Q === "float16" ? (tg(t, g), R.fromWasmRegion(Array.from(I.shape), Q, t, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), Q, t, g, o);
+            return Q === "float16" ? r = QA(I, g) : r = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, e), C(r, t.ptr, g, A), Q === "float16" ? (og(t, g), R.fromWasmRegion(Array.from(I.shape), Q, t, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), Q, t, g, o);
         }
         const i = q8[Q];
         if (i) {
@@ -21656,7 +21656,7 @@ let __tla = (async ()=>{
             if (!n) return null;
             p.wasmCallCount++, K();
             const t = x(I.data, I.isWasmBacked, I.wasmPtr, I.offset, g, o);
-            return i(t, n.ptr, g, A), aA && (Q === "int8" || Q === "uint8") ? (tg(n, g), R.fromWasmRegion(Array.from(I.shape), "float16", n, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), "float32", n, g, Float32Array);
+            return i(t, n.ptr, g, A), aA && (Q === "int8" || Q === "uint8") ? (og(n, g), R.fromWasmRegion(Array.from(I.shape), "float16", n, g, Float16Array)) : R.fromWasmRegion(Array.from(I.shape), "float32", n, g, Float32Array);
         }
         const E = k8[Q];
         if (E) {
@@ -22899,7 +22899,7 @@ let __tla = (async ()=>{
         return uA(WD(I, A, g));
     };
     B(e4, "zr");
-    n4 = function(I, A = rg) {
+    n4 = function(I, A = ag) {
         return uA(CD(I, A));
     };
     B(n4, "oe");
@@ -22911,7 +22911,7 @@ let __tla = (async ()=>{
         return uA(lw(I));
     };
     B(a4, "fe");
-    function Lx(I, A = rg, g = -1, Q = 0) {
+    function Lx(I, A = ag, g = -1, Q = 0) {
         return uA(Fw(I, A, g, Q));
     }
     B(Lx, "Le");
@@ -25276,7 +25276,7 @@ let __tla = (async ()=>{
         }
         launch(A, g, Q, C) {
             let i = 0;
-            return Z(C) || (fI(C, Dg), i = C.__destroy_into_raw()), d.render__renderapp_launch(this.__wbg_ptr, A, Z(g) ? Number.MAX_SAFE_INTEGER : g >>> 0, Z(Q) ? 0 : CA(Q), i);
+            return Z(C) || (fI(C, fg), i = C.__destroy_into_raw()), d.render__renderapp_launch(this.__wbg_ptr, A, Z(g) ? Number.MAX_SAFE_INTEGER : g >>> 0, Z(Q) ? 0 : CA(Q), i);
         }
         constructor(A, g, Q){
             if (arguments[0] === Ng) return;
@@ -25464,12 +25464,12 @@ let __tla = (async ()=>{
         }
     }
     Symbol.dispose && (nQ.prototype[Symbol.dispose] = nQ.prototype.free);
-    class Dg {
+    class fg {
         static{
             B(this, "render__RenderSettings");
         }
         static __wrap(A) {
-            const g = Object.create(Dg.prototype);
+            const g = Object.create(fg.prototype);
             return g.__wbg_ptr = A, JE.register(g, g.__wbg_ptr, g), g;
         }
         __destroy_into_raw() {
@@ -25505,11 +25505,11 @@ let __tla = (async ()=>{
         }
         static performance() {
             const A = d.render__rendersettings_performance();
-            return Dg.__wrap(A);
+            return fg.__wrap(A);
         }
         static quality() {
             const A = d.render__rendersettings_quality();
-            return Dg.__wrap(A);
+            return fg.__wrap(A);
         }
         set enable_oit(A) {
             d.__wbg_set_render__rendersettings_enable_oit(this.__wbg_ptr, A);
@@ -25530,7 +25530,7 @@ let __tla = (async ()=>{
             d.__wbg_set_render__rendersettings_simplify_render_mesh(this.__wbg_ptr, A);
         }
     }
-    Symbol.dispose && (Dg.prototype[Symbol.dispose] = Dg.prototype.free);
+    Symbol.dispose && (fg.prototype[Symbol.dispose] = fg.prototype.free);
     class rQ {
         static{
             B(this, "render__RenderWidgets");
@@ -25671,7 +25671,7 @@ let __tla = (async ()=>{
     oI.RenderCamera = oQ;
     oI.RenderGizmos = eQ;
     oI.RenderOpt = nQ;
-    oI.RenderSettings = Dg;
+    oI.RenderSettings = fg;
     oI.RenderWidgets = rQ;
     oI.SystemCamera = aQ;
     oI.widgets = {};
@@ -29586,60 +29586,60 @@ ${I.stack}` : Q;
     const P3 = typeof window < "u" && window.self !== window.top || /[?&]embed=1\b/.test(window.location.search);
     P3 && document.body.classList.add("embedded");
     const zf = Object.assign({
-        "./bench/grasp/shake_test.ts": B(()=>nA(()=>import("./shake_test-b2fKBsuT.js"), __vite__mapDeps([0,1,2]), import.meta.url), "./bench/grasp/shake_test.ts"),
-        "./bench/gyroscope.ts": B(()=>nA(()=>import("./gyroscope-BDg9NA8G.js"), __vite__mapDeps([3,1,2]), import.meta.url), "./bench/gyroscope.ts"),
-        "./bench/gyroscope_zero_gravity.ts": B(()=>nA(()=>import("./gyroscope_zero_gravity-zn9iLIlg.js"), __vite__mapDeps([4,1,2]), import.meta.url), "./bench/gyroscope_zero_gravity.ts"),
-        "./bench/newton_cradle.ts": B(()=>nA(()=>import("./newton_cradle-Dk-3c9QX.js"), __vite__mapDeps([5,1,2]), import.meta.url), "./bench/newton_cradle.ts"),
-        "./control/car.ts": B(()=>nA(()=>import("./car-BTqWUOaM.js"), __vite__mapDeps([6,1,2]), import.meta.url), "./control/car.ts"),
-        "./control/go1.ts": B(()=>nA(()=>import("./go1-DbO6-PK0.js"), __vite__mapDeps([7,1,8,9,2]), import.meta.url), "./control/go1.ts"),
-        "./control/go1_multi_task.ts": B(()=>nA(()=>import("./go1_multi_task-DakFXMDo.js"), __vite__mapDeps([10,1,2]), import.meta.url), "./control/go1_multi_task.ts"),
-        "./control/ik.ts": B(()=>nA(()=>import("./ik-FEQf55WI.js"), __vite__mapDeps([11,1,8,9,2]), import.meta.url), "./control/ik.ts"),
-        "./control/keyboard_car.ts": B(()=>nA(()=>import("./keyboard_car-CYz44s9z.js"), __vite__mapDeps([12,1,2]), import.meta.url), "./control/keyboard_car.ts"),
-        "./control/local_arm.ts": B(()=>nA(()=>import("./local_arm-D7g_YfDM.js"), __vite__mapDeps([13,1,2]), import.meta.url), "./control/local_arm.ts"),
-        "./control/mouse_click.ts": B(()=>nA(()=>import("./mouse_click-CXi6L8ZU.js"), __vite__mapDeps([14,1,2]), import.meta.url), "./control/mouse_click.ts"),
-        "./control/osc.ts": B(()=>nA(()=>import("./osc-BW3A1tbC.js"), __vite__mapDeps([15,1,8,2]), import.meta.url), "./control/osc.ts"),
-        "./control/rm65_open_cabinet.ts": B(()=>nA(()=>import("./rm65_open_cabinet-CW7Tychq.js"), __vite__mapDeps([16,1,2]), import.meta.url), "./control/rm65_open_cabinet.ts"),
-        "./control/robot_locomotion.ts": B(()=>nA(()=>import("./robot_locomotion-BuVFIFkP.js").then((I)=>I.r), __vite__mapDeps([17,1,2,8]), import.meta.url), "./control/robot_locomotion.ts"),
-        "./control/robot_locomotion_g1.ts": B(()=>nA(()=>import("./robot_locomotion_g1-D7BQI4PM.js"), __vite__mapDeps([18,17,1,2,8]), import.meta.url), "./control/robot_locomotion_g1.ts"),
-        "./control/robot_locomotion_g1_parlour.ts": B(()=>nA(()=>import("./robot_locomotion_g1_parlour-CFmbSobU.js"), __vite__mapDeps([19,17,1,2,8]), import.meta.url), "./control/robot_locomotion_g1_parlour.ts"),
-        "./control/robot_locomotion_go1.ts": B(()=>nA(()=>import("./robot_locomotion_go1-Cwdu1YkU.js"), __vite__mapDeps([20,17,1,2,8]), import.meta.url), "./control/robot_locomotion_go1.ts"),
-        "./control/robotic_arm.ts": B(()=>nA(()=>import("./robotic_arm-C7h_todF.js"), __vite__mapDeps([21,1,2]), import.meta.url), "./control/robotic_arm.ts"),
-        "./control/shadow_hand_repose.ts": B(()=>nA(()=>import("./shadow_hand_repose-szAeSyDV.js"), __vite__mapDeps([22,1,2]), import.meta.url), "./control/shadow_hand_repose.ts"),
-        "./getting_started/empty.ts": B(()=>nA(()=>import("./empty-arCpBuVB.js"), __vite__mapDeps([23,1,2]), import.meta.url), "./getting_started/empty.ts"),
-        "./getting_started/falling_ball.ts": B(()=>nA(()=>import("./falling_ball-C954TSRu.js"), __vite__mapDeps([24,1,2]), import.meta.url), "./getting_started/falling_ball.ts"),
-        "./getting_started/load_from_str.ts": B(()=>nA(()=>import("./load_from_str-BPLOnHzu.js"), __vite__mapDeps([25,1,2]), import.meta.url), "./getting_started/load_from_str.ts"),
-        "./getting_started/slope.ts": B(()=>nA(()=>import("./slope-gnJRw-G7.js"), __vite__mapDeps([26,1,2]), import.meta.url), "./getting_started/slope.ts"),
-        "./physics/actuator.ts": B(()=>nA(()=>import("./actuator-i_c4d4_r.js"), __vite__mapDeps([27,1,2]), import.meta.url), "./physics/actuator.ts"),
-        "./physics/adhesion.ts": B(()=>nA(()=>import("./adhesion-D_X0ZeYB.js"), __vite__mapDeps([28,1,2]), import.meta.url), "./physics/adhesion.ts"),
-        "./physics/body.ts": B(()=>nA(()=>import("./body-YkDzVSt9.js"), __vite__mapDeps([29,1,9,2]), import.meta.url), "./physics/body.ts"),
-        "./physics/external_force.ts": B(()=>nA(()=>import("./external_force-CLXuR8QA.js"), __vite__mapDeps([30,1,2]), import.meta.url), "./physics/external_force.ts"),
-        "./physics/friction.ts": B(()=>nA(()=>import("./friction-B7vM-uI3.js"), __vite__mapDeps([31,1,2]), import.meta.url), "./physics/friction.ts"),
-        "./physics/geom.ts": B(()=>nA(()=>import("./geom-3i9iv_mD.js"), __vite__mapDeps([32,1,2]), import.meta.url), "./physics/geom.ts"),
-        "./physics/hfield.ts": B(()=>nA(()=>import("./hfield-DYCaexQj.js"), __vite__mapDeps([33,1,2]), import.meta.url), "./physics/hfield.ts"),
-        "./physics/joint.ts": B(()=>nA(()=>import("./joint-Bq89vg03.js"), __vite__mapDeps([34,1,9,2]), import.meta.url), "./physics/joint.ts"),
-        "./physics/link.ts": B(()=>nA(()=>import("./link-CktiqkqP.js"), __vite__mapDeps([35,1,2]), import.meta.url), "./physics/link.ts"),
-        "./physics/model.ts": B(()=>nA(()=>import("./model-D5tzg-os.js"), __vite__mapDeps([36,1,2]), import.meta.url), "./physics/model.ts"),
-        "./physics/options.ts": B(()=>nA(()=>import("./options-B0Cl0MPg.js"), __vite__mapDeps([37,1,2]), import.meta.url), "./physics/options.ts"),
-        "./physics/site_and_sensor.ts": B(()=>nA(()=>import("./site_and_sensor-CHICO0dJ.js"), __vite__mapDeps([38,1,2]), import.meta.url), "./physics/site_and_sensor.ts"),
-        "./randomize/actuator_kp_kd.ts": B(()=>nA(()=>import("./actuator_kp_kd-CAN3xLef.js"), __vite__mapDeps([39,1]), import.meta.url), "./randomize/actuator_kp_kd.ts"),
-        "./sensors/touch_sensor_demo.ts": B(()=>nA(()=>import("./touch_sensor_demo-DGooLMUt.js"), __vite__mapDeps([40,1,2]), import.meta.url), "./sensors/touch_sensor_demo.ts"),
-        "./unilab/allegro_inhand.ts": B(()=>nA(()=>import("./allegro_inhand-DZWq3rk2.js"), __vite__mapDeps([41,42,1,2]), import.meta.url), "./unilab/allegro_inhand.ts"),
-        "./unilab/g1_climb_tracking.ts": B(()=>nA(()=>import("./g1_climb_tracking-4o3GRwyL.js"), __vite__mapDeps([43,42,1,2]), import.meta.url), "./unilab/g1_climb_tracking.ts"),
-        "./unilab/g1_flip_tracking.ts": B(()=>nA(()=>import("./g1_flip_tracking-nb-M_XHV.js"), __vite__mapDeps([44,42,1,2]), import.meta.url), "./unilab/g1_flip_tracking.ts"),
-        "./unilab/g1_motion_tracking_dance.ts": B(()=>nA(()=>import("./g1_motion_tracking_dance-DZ_JeeGl.js"), __vite__mapDeps([45,42,1,2]), import.meta.url), "./unilab/g1_motion_tracking_dance.ts"),
-        "./unilab/g1_motion_tracking_shuttle.ts": B(()=>nA(()=>import("./g1_motion_tracking_shuttle-BCSVUQEt.js"), __vite__mapDeps([46,42,1,2]), import.meta.url), "./unilab/g1_motion_tracking_shuttle.ts"),
-        "./unilab/g1_sac_wbt_dance.ts": B(()=>nA(()=>import("./g1_sac_wbt_dance-CpnuMNLR.js"), __vite__mapDeps([47,42,1,2]), import.meta.url), "./unilab/g1_sac_wbt_dance.ts"),
-        "./unilab/g1_walk_flat_ppo.ts": B(()=>nA(()=>import("./g1_walk_flat_ppo-DRMZdSDR.js"), __vite__mapDeps([48,42,1,2]), import.meta.url), "./unilab/g1_walk_flat_ppo.ts"),
-        "./unilab/g1_walk_flat_sac.ts": B(()=>nA(()=>import("./g1_walk_flat_sac-BC4HQSdf.js"), __vite__mapDeps([49,42,1,2]), import.meta.url), "./unilab/g1_walk_flat_sac.ts"),
-        "./unilab/g1_walk_rough.ts": B(()=>nA(()=>import("./g1_walk_rough-D-5Ab1C4.js"), __vite__mapDeps([50,42,1,2]), import.meta.url), "./unilab/g1_walk_rough.ts"),
-        "./unilab/g1_wall_flip_tracking.ts": B(()=>nA(()=>import("./g1_wall_flip_tracking-EThyRfER.js"), __vite__mapDeps([51,42,1,2]), import.meta.url), "./unilab/g1_wall_flip_tracking.ts"),
-        "./unilab/go1_joystick_flat_ppo.ts": B(()=>nA(()=>import("./go1_joystick_flat_ppo-BPV22hz3.js"), __vite__mapDeps([52,42,1,2]), import.meta.url), "./unilab/go1_joystick_flat_ppo.ts"),
-        "./unilab/go2_arm_manip_loco.ts": B(()=>nA(()=>import("./go2_arm_manip_loco-CxC6BS9L.js"), __vite__mapDeps([53,42,1,2]), import.meta.url), "./unilab/go2_arm_manip_loco.ts"),
-        "./unilab/go2_handstand.ts": B(()=>nA(()=>import("./go2_handstand-AHtJJZOi.js"), __vite__mapDeps([54,42,1,2]), import.meta.url), "./unilab/go2_handstand.ts"),
-        "./unilab/go2_joystick_flat.ts": B(()=>nA(()=>import("./go2_joystick_flat-B2bor-cw.js"), __vite__mapDeps([55,42,1,2]), import.meta.url), "./unilab/go2_joystick_flat.ts"),
-        "./unilab/go2_joystick_rough.ts": B(()=>nA(()=>import("./go2_joystick_rough-D-fYryU_.js"), __vite__mapDeps([56,42,1,2]), import.meta.url), "./unilab/go2_joystick_rough.ts"),
-        "./unilab/go2w_rough_tiles.ts": B(()=>nA(()=>import("./go2w_rough_tiles-BMPVwF7i.js"), __vite__mapDeps([57,42,1,2]), import.meta.url), "./unilab/go2w_rough_tiles.ts"),
-        "./unilab/sharpa_inhand.ts": B(()=>nA(()=>import("./sharpa_inhand-fQ0tk7bB.js"), __vite__mapDeps([58,42,1,2]), import.meta.url), "./unilab/sharpa_inhand.ts")
+        "./bench/grasp/shake_test.ts": B(()=>nA(()=>import("./shake_test-CtLPXhtR.js"), __vite__mapDeps([0,1,2]), import.meta.url), "./bench/grasp/shake_test.ts"),
+        "./bench/gyroscope.ts": B(()=>nA(()=>import("./gyroscope-WAoMT_C8.js"), __vite__mapDeps([3,1,2]), import.meta.url), "./bench/gyroscope.ts"),
+        "./bench/gyroscope_zero_gravity.ts": B(()=>nA(()=>import("./gyroscope_zero_gravity-CW-iBgfE.js"), __vite__mapDeps([4,1,2]), import.meta.url), "./bench/gyroscope_zero_gravity.ts"),
+        "./bench/newton_cradle.ts": B(()=>nA(()=>import("./newton_cradle-DwWrpBYD.js"), __vite__mapDeps([5,1,2]), import.meta.url), "./bench/newton_cradle.ts"),
+        "./control/car.ts": B(()=>nA(()=>import("./car-LjhQEmqx.js"), __vite__mapDeps([6,1,2]), import.meta.url), "./control/car.ts"),
+        "./control/go1.ts": B(()=>nA(()=>import("./go1-CVIn29AC.js"), __vite__mapDeps([7,1,8,9,2]), import.meta.url), "./control/go1.ts"),
+        "./control/go1_multi_task.ts": B(()=>nA(()=>import("./go1_multi_task-DD0nvcTW.js"), __vite__mapDeps([10,1,2]), import.meta.url), "./control/go1_multi_task.ts"),
+        "./control/ik.ts": B(()=>nA(()=>import("./ik-DgIZ10B3.js"), __vite__mapDeps([11,1,8,9,2]), import.meta.url), "./control/ik.ts"),
+        "./control/keyboard_car.ts": B(()=>nA(()=>import("./keyboard_car-CQ1eGrPI.js"), __vite__mapDeps([12,1,2]), import.meta.url), "./control/keyboard_car.ts"),
+        "./control/local_arm.ts": B(()=>nA(()=>import("./local_arm-DRZCqoyN.js"), __vite__mapDeps([13,1,2]), import.meta.url), "./control/local_arm.ts"),
+        "./control/mouse_click.ts": B(()=>nA(()=>import("./mouse_click-DcY8EfM9.js"), __vite__mapDeps([14,1,2]), import.meta.url), "./control/mouse_click.ts"),
+        "./control/osc.ts": B(()=>nA(()=>import("./osc-CAST7zY8.js"), __vite__mapDeps([15,1,8,2]), import.meta.url), "./control/osc.ts"),
+        "./control/rm65_open_cabinet.ts": B(()=>nA(()=>import("./rm65_open_cabinet-DsC8fEDL.js"), __vite__mapDeps([16,1,2]), import.meta.url), "./control/rm65_open_cabinet.ts"),
+        "./control/robot_locomotion.ts": B(()=>nA(()=>import("./robot_locomotion-TLbRP6qF.js").then((I)=>I.r), __vite__mapDeps([17,1,2,8]), import.meta.url), "./control/robot_locomotion.ts"),
+        "./control/robot_locomotion_g1.ts": B(()=>nA(()=>import("./robot_locomotion_g1-D0TcZpF5.js"), __vite__mapDeps([18,17,1,2,8]), import.meta.url), "./control/robot_locomotion_g1.ts"),
+        "./control/robot_locomotion_g1_parlour.ts": B(()=>nA(()=>import("./robot_locomotion_g1_parlour-DcMJNZT2.js"), __vite__mapDeps([19,17,1,2,8]), import.meta.url), "./control/robot_locomotion_g1_parlour.ts"),
+        "./control/robot_locomotion_go1.ts": B(()=>nA(()=>import("./robot_locomotion_go1-Btib4FWN.js"), __vite__mapDeps([20,17,1,2,8]), import.meta.url), "./control/robot_locomotion_go1.ts"),
+        "./control/robotic_arm.ts": B(()=>nA(()=>import("./robotic_arm-DlLAKNYQ.js"), __vite__mapDeps([21,1,2]), import.meta.url), "./control/robotic_arm.ts"),
+        "./control/shadow_hand_repose.ts": B(()=>nA(()=>import("./shadow_hand_repose-DSJW9oMt.js"), __vite__mapDeps([22,1,2]), import.meta.url), "./control/shadow_hand_repose.ts"),
+        "./getting_started/empty.ts": B(()=>nA(()=>import("./empty-DjqXAcLl.js"), __vite__mapDeps([23,1,2]), import.meta.url), "./getting_started/empty.ts"),
+        "./getting_started/falling_ball.ts": B(()=>nA(()=>import("./falling_ball-XYmEonVp.js"), __vite__mapDeps([24,1,2]), import.meta.url), "./getting_started/falling_ball.ts"),
+        "./getting_started/load_from_str.ts": B(()=>nA(()=>import("./load_from_str-DqKWknL6.js"), __vite__mapDeps([25,1,2]), import.meta.url), "./getting_started/load_from_str.ts"),
+        "./getting_started/slope.ts": B(()=>nA(()=>import("./slope-B50NWI4h.js"), __vite__mapDeps([26,1,2]), import.meta.url), "./getting_started/slope.ts"),
+        "./physics/actuator.ts": B(()=>nA(()=>import("./actuator-BSYNfm2z.js"), __vite__mapDeps([27,1,2]), import.meta.url), "./physics/actuator.ts"),
+        "./physics/adhesion.ts": B(()=>nA(()=>import("./adhesion-BgTitTnI.js"), __vite__mapDeps([28,1,2]), import.meta.url), "./physics/adhesion.ts"),
+        "./physics/body.ts": B(()=>nA(()=>import("./body-D2y-rzop.js"), __vite__mapDeps([29,1,9,2]), import.meta.url), "./physics/body.ts"),
+        "./physics/external_force.ts": B(()=>nA(()=>import("./external_force-C2UJIr0w.js"), __vite__mapDeps([30,1,2]), import.meta.url), "./physics/external_force.ts"),
+        "./physics/friction.ts": B(()=>nA(()=>import("./friction-12OG_Icm.js"), __vite__mapDeps([31,1,2]), import.meta.url), "./physics/friction.ts"),
+        "./physics/geom.ts": B(()=>nA(()=>import("./geom-DDZnEqhG.js"), __vite__mapDeps([32,1,2]), import.meta.url), "./physics/geom.ts"),
+        "./physics/hfield.ts": B(()=>nA(()=>import("./hfield-CreFMcLL.js"), __vite__mapDeps([33,1,2]), import.meta.url), "./physics/hfield.ts"),
+        "./physics/joint.ts": B(()=>nA(()=>import("./joint-F5e9Mfgk.js"), __vite__mapDeps([34,1,9,2]), import.meta.url), "./physics/joint.ts"),
+        "./physics/link.ts": B(()=>nA(()=>import("./link-DjOmb3ch.js"), __vite__mapDeps([35,1,2]), import.meta.url), "./physics/link.ts"),
+        "./physics/model.ts": B(()=>nA(()=>import("./model-Cik73hxM.js"), __vite__mapDeps([36,1,2]), import.meta.url), "./physics/model.ts"),
+        "./physics/options.ts": B(()=>nA(()=>import("./options-DO-NMv_U.js"), __vite__mapDeps([37,1,2]), import.meta.url), "./physics/options.ts"),
+        "./physics/site_and_sensor.ts": B(()=>nA(()=>import("./site_and_sensor-CrAFDc2D.js"), __vite__mapDeps([38,1,2]), import.meta.url), "./physics/site_and_sensor.ts"),
+        "./randomize/actuator_kp_kd.ts": B(()=>nA(()=>import("./actuator_kp_kd-BA-QTSNg.js"), __vite__mapDeps([39,1]), import.meta.url), "./randomize/actuator_kp_kd.ts"),
+        "./sensors/touch_sensor_demo.ts": B(()=>nA(()=>import("./touch_sensor_demo-BHpmkLwL.js"), __vite__mapDeps([40,1,2]), import.meta.url), "./sensors/touch_sensor_demo.ts"),
+        "./unilab/allegro_inhand.ts": B(()=>nA(()=>import("./allegro_inhand-C8K1_-OQ.js"), __vite__mapDeps([41,42,1,2]), import.meta.url), "./unilab/allegro_inhand.ts"),
+        "./unilab/g1_climb_tracking.ts": B(()=>nA(()=>import("./g1_climb_tracking-DddMjqiX.js"), __vite__mapDeps([43,42,1,2]), import.meta.url), "./unilab/g1_climb_tracking.ts"),
+        "./unilab/g1_flip_tracking.ts": B(()=>nA(()=>import("./g1_flip_tracking-D0YNh0xL.js"), __vite__mapDeps([44,42,1,2]), import.meta.url), "./unilab/g1_flip_tracking.ts"),
+        "./unilab/g1_motion_tracking_dance.ts": B(()=>nA(()=>import("./g1_motion_tracking_dance-JS0RQvTr.js"), __vite__mapDeps([45,42,1,2]), import.meta.url), "./unilab/g1_motion_tracking_dance.ts"),
+        "./unilab/g1_motion_tracking_shuttle.ts": B(()=>nA(()=>import("./g1_motion_tracking_shuttle-BzZDpw9B.js"), __vite__mapDeps([46,42,1,2]), import.meta.url), "./unilab/g1_motion_tracking_shuttle.ts"),
+        "./unilab/g1_sac_wbt_dance.ts": B(()=>nA(()=>import("./g1_sac_wbt_dance-CvRZ8oQS.js"), __vite__mapDeps([47,42,1,2]), import.meta.url), "./unilab/g1_sac_wbt_dance.ts"),
+        "./unilab/g1_walk_flat_ppo.ts": B(()=>nA(()=>import("./g1_walk_flat_ppo-M5ETm_d_.js"), __vite__mapDeps([48,42,1,2]), import.meta.url), "./unilab/g1_walk_flat_ppo.ts"),
+        "./unilab/g1_walk_flat_sac.ts": B(()=>nA(()=>import("./g1_walk_flat_sac-1P2SRhev.js"), __vite__mapDeps([49,42,1,2]), import.meta.url), "./unilab/g1_walk_flat_sac.ts"),
+        "./unilab/g1_walk_rough.ts": B(()=>nA(()=>import("./g1_walk_rough-Dhe7Zeqr.js"), __vite__mapDeps([50,42,1,2]), import.meta.url), "./unilab/g1_walk_rough.ts"),
+        "./unilab/g1_wall_flip_tracking.ts": B(()=>nA(()=>import("./g1_wall_flip_tracking-DiTgWvLi.js"), __vite__mapDeps([51,42,1,2]), import.meta.url), "./unilab/g1_wall_flip_tracking.ts"),
+        "./unilab/go1_joystick_flat_ppo.ts": B(()=>nA(()=>import("./go1_joystick_flat_ppo-DuEgoHS_.js"), __vite__mapDeps([52,42,1,2]), import.meta.url), "./unilab/go1_joystick_flat_ppo.ts"),
+        "./unilab/go2_arm_manip_loco.ts": B(()=>nA(()=>import("./go2_arm_manip_loco-BEo23R5K.js"), __vite__mapDeps([53,42,1,2]), import.meta.url), "./unilab/go2_arm_manip_loco.ts"),
+        "./unilab/go2_handstand.ts": B(()=>nA(()=>import("./go2_handstand-DtGg4_Yj.js"), __vite__mapDeps([54,42,1,2]), import.meta.url), "./unilab/go2_handstand.ts"),
+        "./unilab/go2_joystick_flat.ts": B(()=>nA(()=>import("./go2_joystick_flat-D26ZS5-v.js"), __vite__mapDeps([55,42,1,2]), import.meta.url), "./unilab/go2_joystick_flat.ts"),
+        "./unilab/go2_joystick_rough.ts": B(()=>nA(()=>import("./go2_joystick_rough-CKVa8_gu.js"), __vite__mapDeps([56,42,1,2]), import.meta.url), "./unilab/go2_joystick_rough.ts"),
+        "./unilab/go2w_rough_tiles.ts": B(()=>nA(()=>import("./go2w_rough_tiles-_wmyd7gA.js"), __vite__mapDeps([57,42,1,2]), import.meta.url), "./unilab/go2w_rough_tiles.ts"),
+        "./unilab/sharpa_inhand.ts": B(()=>nA(()=>import("./sharpa_inhand-CPDpzy3w.js"), __vite__mapDeps([58,42,1,2]), import.meta.url), "./unilab/sharpa_inhand.ts")
     }), jf = Object.keys(zf).map((I)=>I.replace(/^\.\//, "").replace(/\.ts$/, "")).sort();
     function V3(I) {
         const A = zf[`./${I}.ts`];
@@ -29652,14 +29652,14 @@ ${I.stack}` : Q;
         "Compiling Physics Engine",
         "Preparing Renderer",
         "Almost Ready"
-    ], Ft = document.getElementById("loading"), Fi = document.getElementById("loading-text"), eg = document.getElementById("loading-progress"), HE = document.getElementById("error-message"), Ac = document.getElementById("info-banner"), O3 = document.getElementById("status-bar"), cI = document.getElementById("example-picker"), yI = document.getElementById("example-select"), ng = document.getElementById("bevy"), Nt = document.getElementById("perf-stats");
+    ], Ft = document.getElementById("loading"), Fi = document.getElementById("loading-text"), ng = document.getElementById("loading-progress"), HE = document.getElementById("error-message"), Ac = document.getElementById("info-banner"), O3 = document.getElementById("status-bar"), cI = document.getElementById("example-picker"), yI = document.getElementById("example-select"), rg = document.getElementById("bevy"), Nt = document.getElementById("perf-stats");
     function fQ() {
         const I = window.location.hash.replace(/^#/, "").trim();
         return I.length > 0 && jf.includes(I) ? I : W3;
     }
     B(fQ, "selectedExampleName");
     function Ic() {
-        ng !== null && (ng.width = window.innerWidth, ng.height = window.innerHeight, ng.style.width = `${window.innerWidth}px`, ng.style.height = `${window.innerHeight}px`);
+        rg !== null && (rg.width = window.innerWidth, rg.height = window.innerHeight, rg.style.width = `${window.innerWidth}px`, rg.style.height = `${window.innerHeight}px`);
     }
     B(Ic, "resizeCanvas");
     function Os(I) {
@@ -29726,39 +29726,40 @@ ${I.stack}` : Q;
         return xE === null && (xE = x3()), xE;
     }
     B(v3, "ensureWasm");
-    let fg = null, gc = "", YE = !1;
+    let tg = null, gc = "", YE = !1;
     if (Nt !== null) {
         const I = Nt;
         window.setInterval(()=>{
-            if (fg === null) return;
-            const { fps: A, simMs: g, syncMs: Q } = fg.getStats();
+            if (tg === null) return;
+            const { fps: A, simMs: g, syncMs: Q } = tg.getStats();
             I.innerHTML = `<span class="stat-label">FPS</span> ${A.toFixed(1)}  ·  <span class="stat-label">Sim</span> ${g.toFixed(2)}ms  ·  <span class="stat-label">Sync</span> ${Q.toFixed(2)}ms`;
         }, 250);
     }
     window.addEventListener("beforeunload", ()=>{
-        fg?.cancel();
-        const I = ng?.getContext("webgl2") ?? ng?.getContext("webgl");
+        tg?.cancel();
+        const I = rg?.getContext("webgl2") ?? rg?.getContext("webgl");
         (I instanceof WebGLRenderingContext || I instanceof WebGL2RenderingContext) && I.getExtension("WEBGL_lose_context")?.loseContext();
     });
     window.addEventListener("message", (I)=>{
         const A = I.data;
         if (A === null || typeof A != "object" || A.type !== "motrixsim:visibility") return;
-        !!A.visible ? fg?.resume() : fg?.pause();
+        const g = !!A.visible;
+        console.log("[motrixsim-iframe] visibility=" + g + " currentLoop=" + (tg !== null)), g ? tg?.resume() : tg?.pause();
     });
     async function vs(I) {
-        if (ng === null) {
+        if (rg === null) {
             Os('Missing <canvas id="bevy"> element.');
             return;
         }
         Ft?.classList.remove("hidden"), yI !== null && (yI.disabled = !0, yI.value = I), Fi !== null && (Fi.textContent = I.replace(/_/g, " "));
         let A = 0;
         const g = window.setInterval(()=>{
-            eg !== null && A < Ws.length && (eg.textContent = Ws[A], A += 1);
+            ng !== null && A < Ws.length && (ng.textContent = Ws[A], A += 1);
         }, 400);
         try {
-            eg !== null && (eg.textContent = "Loading WASM Module..."), fg?.cancel(), fg = null;
+            ng !== null && (ng.textContent = "Loading WASM Module..."), tg?.cancel(), tg = null;
             const Q = V3(I);
-            X3(I), await v3(), eg !== null && (eg.textContent = `Running ${I}`), fg = await (await Q).main(), gc = I, eg !== null && (eg.textContent = "System Active"), Fi !== null && (Fi.textContent = "Ready"), Ft?.classList.add("hidden"), cI?.classList.add("visible"), Nt?.classList.add("visible");
+            X3(I), await v3(), ng !== null && (ng.textContent = `Running ${I}`), tg = await (await Q).main(), gc = I, ng !== null && (ng.textContent = "System Active"), Fi !== null && (Fi.textContent = "Ready"), Ft?.classList.add("hidden"), cI?.classList.add("visible"), Nt?.classList.add("visible");
         } catch (Q) {
             const C = Q instanceof Error ? Q.message : String(Q);
             Os(`Failed to run example: ${C}
