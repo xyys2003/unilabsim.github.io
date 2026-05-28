@@ -24,13 +24,13 @@ IFRAME_RE = re.compile(
 ROVING_MARKER = "<!-- motrix-roving-iframe -->"
 
 ROVING_HTML = """
-<!-- motrix-roving-iframe -->
+<!-- motrix-roving-iframe — src is set by motrixsim_roving.js so the
+     initial load goes straight to whatever card the user lands on,
+     not whichever card we happened to hardcode here. -->
 <iframe
   id="motrix-roving"
   class="iframe-slot ratio-16x9"
-  src="./examples/?embed=1#unilab/g1_sac_wbt_dance"
   title="MotrixSim demo (roving)"
-  loading="lazy"
   allow="autoplay; fullscreen"
   allowfullscreen
   sandbox="allow-scripts allow-same-origin allow-pointer-lock"

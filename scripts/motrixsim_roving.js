@@ -103,13 +103,52 @@
         }
         console.log("[motrix-roving] init: " + slots.length + " slot(s)");
 
-        var currentLeader = null;
+        // Pick the initial scene from whichever slot is closest to the
+        // viewport on first paint, and seed the iframe's src with it.
+        // Hardcoding `src=...#dance` in markup meant the iframe always
+        // started loading dance and the user saw dance's "ALMOST READY"
+        // overlay over whatever card they actually scrolled into.
+        var initialLeader = findLeader(slots) || slots[0];
+        var initialKey = initialLeader.getAttribute("data-motrix-key");
+        iframe.src = "./examples/?embed=1#" + initialKey;
+
+        var currentLeader = initialLeader;
         var dirty = true;
         var visible = false;
+        // The key the iframe is *currently* showing (last `motrixsim:ready`).
+        // Until this matches the desired leader, the iframe is faded to
+        // opacity 0 so a card never shows the previous scene under its
+        // title while the new one is still loading.
+        var loadedKey = null;
+        var desiredKey = initialKey;
+
+        function applyReadyState() {
+            var match = loadedKey === desiredKey;
+            iframe.style.opacity = match && visible ? "1" : "0";
+            iframe.style.pointerEvents = match && visible ? "auto" : "none";
+        }
+
+        // Listen for the iframe's "scene ready" pings so we can fade it back
+        // in only when the new scene is actually drawing.
+        window.addEventListener("message", function (event) {
+            var data = event.data;
+            if (
+                data === null ||
+                typeof data !== "object" ||
+                data.type !== "motrixsim:ready"
+            ) {
+                return;
+            }
+            loadedKey = data.example || null;
+            console.log("[motrix-roving] ready -> " + loadedKey);
+            applyReadyState();
+        });
 
         // Hash change is throttled — sending hash changes faster than the
         // scene-switch reload time piles up cancelled switches and stutters.
         var changeLeader = debounce(function (slot) {
+            desiredKey = slot.getAttribute("data-motrix-key");
+            applyReadyState();
             setLeader(iframe, slot);
         }, SWITCH_DELAY_MS);
 
@@ -124,18 +163,16 @@
             if (leader === null) {
                 if (visible) {
                     visible = false;
-                    iframe.style.opacity = "0";
-                    iframe.style.pointerEvents = "none";
                     sendVisibility(iframe, false);
                 }
+                applyReadyState();
             } else {
                 if (!visible) {
                     visible = true;
-                    iframe.style.opacity = "1";
-                    iframe.style.pointerEvents = "auto";
                     sendVisibility(iframe, true);
                 }
                 positionIframe(iframe, leader);
+                applyReadyState();
                 if (leader !== currentLeader) {
                     currentLeader = leader;
                     console.log(
