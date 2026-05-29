@@ -28,6 +28,8 @@ KEEP_DIRS = {"common", "hfields"}
 KEEP_FILES = {"online-assets-manifest.json"}
 # Anything starting with this prefix is kept.
 KEEP_PREFIX = "motrix_"
+# …except demos removed from the site (57fc234 dropped the G1 walk flat PPO card).
+DROP_DIRS = {"motrix_g1_walk_flat_ppo"}
 
 
 def main() -> None:
@@ -37,6 +39,11 @@ def main() -> None:
     removed_files: list[str] = []
     for entry in sorted(ASSETS.iterdir()):
         name = entry.name
+        if name in DROP_DIRS:
+            if entry.is_dir():
+                shutil.rmtree(entry)
+                removed_dirs.append(name)
+            continue
         if name.startswith(KEEP_PREFIX) or name in KEEP_DIRS or name in KEEP_FILES:
             continue
         if entry.is_dir():
