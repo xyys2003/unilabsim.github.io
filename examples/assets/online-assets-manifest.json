@@ -18,6 +18,8 @@
     "motrix_g1_motion_tracking_shuttle/assets",
     "motrix_g1_sac_wbt_dance",
     "motrix_g1_sac_wbt_dance/assets",
+    "motrix_g1_sac_wbt_transport",
+    "motrix_g1_sac_wbt_transport/assets",
     "motrix_g1_walk_flat_ppo",
     "motrix_g1_walk_flat_ppo/assets",
     "motrix_g1_walk_flat_sac",
@@ -41,6 +43,10 @@
     "motrix_go2_joystick_rough/hfields",
     "motrix_go2w_rough_tiles",
     "motrix_go2w_rough_tiles/assets",
+    "motrix_macos_g1_walk_flat_ppo",
+    "motrix_macos_g1_walk_flat_ppo/assets",
+    "motrix_macos_go2_joystick_flat_ppo",
+    "motrix_macos_go2_joystick_flat_ppo/assets",
     "motrix_sharpa_inhand",
     "motrix_sharpa_inhand/assets",
     "motrix_sharpa_inhand/meshes"
@@ -1311,6 +1317,226 @@
       "size": 2657
     },
     {
+      "path": "motrix_g1_sac_wbt_transport/assets/head_link.STL",
+      "size": 932784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_ankle_pitch_link.STL",
+      "size": 71184
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_ankle_roll_link.STL",
+      "size": 653384
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_elbow_link.STL",
+      "size": 88784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_index_0_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_index_1_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_middle_0_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_middle_1_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_palm_link.STL",
+      "size": 2140184
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_thumb_0_link.STL",
+      "size": 8884
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_thumb_1_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_thumb_2_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hip_pitch_link.STL",
+      "size": 181684
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hip_roll_link.STL",
+      "size": 192184
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_hip_yaw_link.STL",
+      "size": 296284
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_knee_link.STL",
+      "size": 854884
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_rubber_hand.STL",
+      "size": 2287484
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_shoulder_pitch_link.STL",
+      "size": 176784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_shoulder_roll_link.STL",
+      "size": 400284
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_shoulder_yaw_link.STL",
+      "size": 249184
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_wrist_pitch_link.STL",
+      "size": 85984
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_wrist_roll_link.STL",
+      "size": 356184
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/left_wrist_yaw_link.STL",
+      "size": 318684
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/logo_link.STL",
+      "size": 243384
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/pelvis_contour_link.STL",
+      "size": 1805184
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/pelvis.STL",
+      "size": 1060884
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_ankle_pitch_link.STL",
+      "size": 71184
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_ankle_roll_link.STL",
+      "size": 653784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_elbow_link.STL",
+      "size": 88784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_index_0_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_index_1_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_middle_0_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_middle_1_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_palm_link.STL",
+      "size": 2140184
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_thumb_0_link.STL",
+      "size": 8884
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_thumb_1_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_thumb_2_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hip_pitch_link.STL",
+      "size": 181284
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hip_roll_link.STL",
+      "size": 192684
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_hip_yaw_link.STL",
+      "size": 296284
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_knee_link.STL",
+      "size": 852284
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_rubber_hand.STL",
+      "size": 2192684
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_shoulder_pitch_link.STL",
+      "size": 176784
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_shoulder_roll_link.STL",
+      "size": 401884
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_shoulder_yaw_link.STL",
+      "size": 249984
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_wrist_pitch_link.STL",
+      "size": 79584
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_wrist_roll_link.STL",
+      "size": 356084
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/right_wrist_yaw_link.STL",
+      "size": 341484
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/torso_link_rev_1_0.STL",
+      "size": 2570584
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/waist_roll_link_rev_1_0.STL",
+      "size": 85884
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/assets/waist_yaw_link_rev_1_0.STL",
+      "size": 619984
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/g1.xml",
+      "size": 28690
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/policy.onnx",
+      "size": 1013889
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/scene_flat.xml",
+      "size": 2657
+    },
+    {
+      "path": "motrix_g1_sac_wbt_transport/sub3_largebox_003.npz",
+      "size": 601090
+    },
+    {
       "path": "motrix_g1_walk_flat_ppo/assets/head_link.STL",
       "size": 932784
     },
@@ -1737,6 +1963,10 @@
     {
       "path": "motrix_g1_walk_flat_sac/policy.onnx",
       "size": 886911
+    },
+    {
+      "path": "motrix_g1_walk_flat_sac/scene_flat_unilab_sac.xml",
+      "size": 2864
     },
     {
       "path": "motrix_g1_walk_flat_sac/scene_flat.xml",
@@ -2284,7 +2514,7 @@
     },
     {
       "path": "motrix_go2_arm_manip_loco/scene_manip_loco_box.xml",
-      "size": 4007
+      "size": 4281
     },
     {
       "path": "motrix_go2_handstand/assets/base_0.obj",
@@ -2661,6 +2891,314 @@
     {
       "path": "motrix_go2w_rough_tiles/scene_rough.xml",
       "size": 1235
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/head_link.STL",
+      "size": 932784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_ankle_pitch_link.STL",
+      "size": 71184
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_ankle_roll_link.STL",
+      "size": 653384
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_elbow_link.STL",
+      "size": 88784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_index_0_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_index_1_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_middle_0_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_middle_1_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_palm_link.STL",
+      "size": 2140184
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_thumb_0_link.STL",
+      "size": 8884
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_thumb_1_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_thumb_2_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hip_pitch_link.STL",
+      "size": 181684
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hip_roll_link.STL",
+      "size": 192184
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hip_yaw_link.STL",
+      "size": 296284
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_knee_link.STL",
+      "size": 854884
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_rubber_hand.STL",
+      "size": 2287484
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_shoulder_pitch_link.STL",
+      "size": 176784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_shoulder_roll_link.STL",
+      "size": 400284
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_shoulder_yaw_link.STL",
+      "size": 249184
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_wrist_pitch_link.STL",
+      "size": 85984
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_wrist_roll_link.STL",
+      "size": 356184
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_wrist_yaw_link.STL",
+      "size": 318684
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/logo_link.STL",
+      "size": 243384
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/pelvis_contour_link.STL",
+      "size": 1805184
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/pelvis.STL",
+      "size": 1060884
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_ankle_pitch_link.STL",
+      "size": 71184
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_ankle_roll_link.STL",
+      "size": 653784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_elbow_link.STL",
+      "size": 88784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_index_0_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_index_1_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_middle_0_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_middle_1_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_palm_link.STL",
+      "size": 2140184
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_thumb_0_link.STL",
+      "size": 8884
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_thumb_1_link.STL",
+      "size": 475984
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_thumb_2_link.STL",
+      "size": 1521784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hip_pitch_link.STL",
+      "size": 181284
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hip_roll_link.STL",
+      "size": 192684
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hip_yaw_link.STL",
+      "size": 296284
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_knee_link.STL",
+      "size": 852284
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_rubber_hand.STL",
+      "size": 2192684
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_shoulder_pitch_link.STL",
+      "size": 176784
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_shoulder_roll_link.STL",
+      "size": 401884
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_shoulder_yaw_link.STL",
+      "size": 249984
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_wrist_pitch_link.STL",
+      "size": 79584
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_wrist_roll_link.STL",
+      "size": 356084
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_wrist_yaw_link.STL",
+      "size": 341484
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/torso_link_rev_1_0.STL",
+      "size": 2570584
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/waist_roll_link_rev_1_0.STL",
+      "size": 85884
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/assets/waist_yaw_link_rev_1_0.STL",
+      "size": 619984
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/g1.xml",
+      "size": 28690
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/policy.onnx",
+      "size": 876814
+    },
+    {
+      "path": "motrix_macos_g1_walk_flat_ppo/scene_flat.xml",
+      "size": 2657
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_0.obj",
+      "size": 1330465
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_1.obj",
+      "size": 811791
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_2.obj",
+      "size": 294090
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_3.obj",
+      "size": 379093
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_4.obj",
+      "size": 7776234
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_0.obj",
+      "size": 877174
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_1.obj",
+      "size": 326865
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_mirror_0.obj",
+      "size": 876538
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_mirror_1.obj",
+      "size": 327261
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_mirror.stl",
+      "size": 1652384
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf.stl",
+      "size": 2247484
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/foot.obj",
+      "size": 1144729
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/hip_0.obj",
+      "size": 2863864
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/hip_1.obj",
+      "size": 2767918
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/thigh_0.obj",
+      "size": 2841868
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/thigh_1.obj",
+      "size": 1491320
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/thigh_mirror_0.obj",
+      "size": 2817674
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/thigh_mirror_1.obj",
+      "size": 1482261
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/wheel_convex.stl",
+      "size": 78484
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/assets/wheel.stl",
+      "size": 906584
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/go2.xml",
+      "size": 13325
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/policy.onnx",
+      "size": 767297
+    },
+    {
+      "path": "motrix_macos_go2_joystick_flat_ppo/scene_flat.xml",
+      "size": 3642
     },
     {
       "path": "motrix_sharpa_inhand/meshes/DP_elastomer_HB1_4F.STL",

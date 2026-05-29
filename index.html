@@ -717,7 +717,7 @@
           <div class="task__sims">
             <figure class="sim">
               <figcaption class="sim__caption">MotrixSim</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-sac-wbt-transport" data-label="MotrixSim web iframe — TBD"></div>
+              <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-sac-wbt-transport" data-motrix-key="unilab/g1_sac_wbt_transport" data-motrix-title="MotrixSim — G1 box transport (SAC WBT)"></div>
             </figure>
             <aside class="task__panel">
               <h5 class="task__panel-title">Placeholder title</h5>
@@ -779,6 +779,32 @@
           </div>
           <p class="task__note">
             Wall-launched back-flip, learnt via flip-tracking PPO in ~7 h on MotrixSim.
+          </p>
+        </article>
+
+        <article class="task" data-task-id="g1-climb-tracking">
+          <header class="task__head">
+            <h4 class="task__title">G1 — Climb (motion tracking)</h4>
+            <span class="task__badge task__badge--done">Done</span>
+          </header>
+          <div class="task__meta">
+            <span class="meta-chip">Humanoid · G1</span>
+            <span class="meta-chip">Motion tracking</span>
+            <span class="meta-chip">PPO (torch)</span>
+          </div>
+          <div class="task__sims">
+            <figure class="sim">
+              <figcaption class="sim__caption">MotrixSim</figcaption>
+              <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-climb-tracking" data-motrix-key="unilab/g1_climb_tracking" data-motrix-title="MotrixSim — G1 climb (motion tracking)"></div>
+            </figure>
+            <aside class="task__panel">
+              <h5 class="task__panel-title">Placeholder title</h5>
+              <p class="task__panel-body">Placeholder body. This panel will hold the per-task introduction — setup, reward design, what the policy observes, and what to look for when you steer the robot. Replace when the writeup is ready.</p>
+              <p class="task__panel-body">A second paragraph illustrates the body style across multiple blocks, so spacing and line-height read naturally in flowing text.</p>
+            </aside>
+          </div>
+          <p class="task__note">
+            G1 tracks a recorded climbing clip on the flat floor; playback starts from a steady frame to avoid early high-frequency jitter.
           </p>
         </article>
 
@@ -898,10 +924,10 @@
       <h3 class="subhead">macOS Evidence <span class="subhead__tag">planned</span></h3>
       <div class="task-grid">
 
-        <article class="task task--planned" data-task-id="macos-go2">
+        <article class="task" data-task-id="macos-go2">
           <header class="task__head">
             <h4 class="task__title">macOS — Go2 joystick (flat)</h4>
-            <span class="task__badge task__badge--planned">Planned</span>
+            <span class="task__badge task__badge--done">Done</span>
           </header>
           <div class="task__meta">
             <span class="meta-chip">M3 / M5 Max · MacBookNeo</span>
@@ -911,7 +937,7 @@
           <div class="task__sims">
             <figure class="sim">
               <figcaption class="sim__caption">MotrixSim</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-go2" data-label="MotrixSim web iframe — planned"></div>
+              <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-go2" data-motrix-key="unilab/macos_go2_joystick_flat_ppo" data-motrix-title="MotrixSim — macOS Go2 joystick (flat)"></div>
             </figure>
             <aside class="task__panel">
               <h5 class="task__panel-title">Placeholder title</h5>
@@ -924,10 +950,10 @@
           </p>
         </article>
 
-        <article class="task task--planned" data-task-id="macos-g1">
+        <article class="task" data-task-id="macos-g1">
           <header class="task__head">
             <h4 class="task__title">macOS — G1 walk (flat)</h4>
-            <span class="task__badge task__badge--planned">Planned</span>
+            <span class="task__badge task__badge--done">Done</span>
           </header>
           <div class="task__meta">
             <span class="meta-chip">Apple Silicon · MPS</span>
@@ -937,7 +963,7 @@
           <div class="task__sims">
             <figure class="sim">
               <figcaption class="sim__caption">MotrixSim</figcaption>
-              <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-g1" data-label="MotrixSim web iframe — planned"></div>
+              <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-g1" data-motrix-key="unilab/macos_g1_walk_flat_ppo" data-motrix-title="MotrixSim — macOS G1 walk (flat)"></div>
             </figure>
             <aside class="task__panel">
               <h5 class="task__panel-title">Placeholder title</h5>
