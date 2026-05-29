@@ -615,6 +615,35 @@ a.chip--featured:hover { box-shadow: 0 0 22px rgba(34, 211, 238, 0.32); }
 .mark.no      { color: var(--no); }
 .mark.partial { color: var(--partial); }
 
+.platform-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: max-content;
+}
+.platform-icon {
+  display: inline-flex;
+  width: 52px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 52px;
+  border: 1px solid rgba(255,255,255,0.24);
+  border-radius: 10px;
+  background: rgba(248,250,252,0.96);
+  padding: 6px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.18);
+}
+.platform-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.platform-icon--partial {
+  border-color: rgba(251,191,36,0.65);
+  box-shadow: 0 0 0 1px rgba(251,191,36,0.20), 0 1px 8px rgba(0,0,0,0.18);
+}
+
 .table-caption {
   font-size: 13px;
   color: var(--text-soft);

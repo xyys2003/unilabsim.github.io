@@ -301,7 +301,7 @@
               <th scope="col">GPU-resident sim</th>
               <th scope="col">Heterogeneous runtime</th>
               <th scope="col">PPO / SAC / TD3</th>
-              <th scope="col">Cross-platform</th>
+              <th scope="col">Hardware / backend support</th>
             </tr>
           </thead>
           <tbody>
@@ -310,48 +310,105 @@
               <td><span class="mark yes" title="Yes">●</span></td>
               <td><span class="mark no" title="No">○</span></td>
               <td><span class="mark partial" title="Partial">◐</span></td>
-              <td><span class="mark no">○</span></td>
+              <td>
+                <span class="platform-icons" aria-label="NVIDIA CUDA">
+                  <span class="platform-icon" title="NVIDIA CUDA">
+                    <img src="/assets/platform/Nvidia.svg" alt="">
+                  </span>
+                </span>
+              </td>
             </tr>
             <tr>
               <th scope="row">IsaacGym</th>
               <td><span class="mark yes">●</span></td>
               <td><span class="mark no">○</span></td>
               <td><span class="mark partial">◐</span></td>
-              <td><span class="mark no">○</span></td>
+              <td>
+                <span class="platform-icons" aria-label="NVIDIA CUDA">
+                  <span class="platform-icon" title="NVIDIA CUDA">
+                    <img src="/assets/platform/Nvidia.svg" alt="">
+                  </span>
+                </span>
+              </td>
             </tr>
             <tr>
               <th scope="row">mjlab (MuJoCo-Warp)</th>
               <td><span class="mark yes">●</span></td>
               <td><span class="mark no">○</span></td>
               <td><span class="mark partial">◐</span></td>
-              <td><span class="mark no">○</span></td>
+              <td>
+                <span class="platform-icons" aria-label="NVIDIA CUDA; Apple Silicon evaluation only">
+                  <span class="platform-icon" title="NVIDIA CUDA">
+                    <img src="/assets/platform/Nvidia.svg" alt="">
+                  </span>
+                  <span class="platform-icon platform-icon--partial" title="Apple Silicon (evaluation only)">
+                    <img src="/assets/platform/Apple.svg" alt="">
+                  </span>
+                </span>
+              </td>
             </tr>
             <tr>
               <th scope="row">Genesis</th>
               <td><span class="mark yes">●</span></td>
               <td><span class="mark no">○</span></td>
               <td><span class="mark partial">◐</span></td>
-              <td><span class="mark no">○</span></td>
+              <td>
+                <span class="platform-icons" aria-label="NVIDIA CUDA, Apple Silicon, AMD GPU, and Intel GPU">
+                  <span class="platform-icon" title="NVIDIA CUDA">
+                    <img src="/assets/platform/Nvidia.svg" alt="">
+                  </span>
+                  <span class="platform-icon" title="Apple Silicon">
+                    <img src="/assets/platform/Apple.svg" alt="">
+                  </span>
+                  <span class="platform-icon" title="AMD GPU">
+                    <img src="/assets/platform/AMD_ROCm.png" alt="">
+                  </span>
+                  <span class="platform-icon" title="Intel GPU">
+                    <img src="/assets/platform/Intel_Arc.svg" alt="">
+                  </span>
+                </span>
+              </td>
             </tr>
             <tr>
               <th scope="row">IsaacSim</th>
               <td><span class="mark yes">●</span></td>
               <td><span class="mark no">○</span></td>
               <td><span class="mark partial">◐</span></td>
-              <td><span class="mark no">○</span></td>
+              <td>
+                <span class="platform-icons" aria-label="NVIDIA RTX">
+                  <span class="platform-icon" title="NVIDIA RTX">
+                    <img src="/assets/platform/Nvidia.svg" alt="">
+                  </span>
+                </span>
+              </td>
             </tr>
             <tr class="ctable__highlight">
               <th scope="row">UniLab</th>
               <td><span class="mark no">○</span></td>
               <td><span class="mark yes">●</span></td>
               <td><span class="mark yes">●</span></td>
-              <td><span class="mark yes">●</span></td>
+              <td>
+                <span class="platform-icons" aria-label="NVIDIA CUDA, Apple Silicon, AMD ROCm, and Intel XPU">
+                  <span class="platform-icon" title="NVIDIA CUDA">
+                    <img src="/assets/platform/Nvidia.svg" alt="">
+                  </span>
+                  <span class="platform-icon" title="Apple Silicon">
+                    <img src="/assets/platform/Apple.svg" alt="">
+                  </span>
+                  <span class="platform-icon" title="AMD ROCm">
+                    <img src="/assets/platform/AMD_ROCm.png" alt="">
+                  </span>
+                  <span class="platform-icon" title="Intel XPU">
+                    <img src="/assets/platform/Intel_Arc.svg" alt="">
+                  </span>
+                </span>
+              </td>
             </tr>
           </tbody>
         </table>
         <p class="table-caption">
-          ● supported &nbsp; ◐ partial &nbsp; ○ not supported. UniLab trades GPU-resident simulation for a heterogeneous
-          runtime that scales across vendors and a broader algorithm set.
+          ● supported &nbsp; ◐ partial &nbsp; ○ not supported. Platform icons denote supported hardware/backend
+          targets; the amber outline indicates evaluation-only or limited support.
         </p>
       </div>
     </div>
