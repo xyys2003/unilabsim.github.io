@@ -1,6 +1,21 @@
 (() => {
   'use strict';
 
+  const projectLinks = {
+    paper: 'https://arxiv.org/abs/2605.30313',
+    github: 'https://github.com/unilabsim/UniLab',
+    docs: 'https://github.com/unilabsim/UniLab-doc',
+  };
+
+  // ---------- project links ----------
+  document.querySelectorAll('a[data-link]').forEach((a) => {
+    const href = projectLinks[a.dataset.link];
+    if (!href) return;
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
   // ---------- copy BibTeX ----------
   document.querySelectorAll('[data-copy-target]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -67,14 +82,4 @@
     sections.forEach((s) => io.observe(s));
   }
 
-  // ---------- disabled placeholder links ----------
-  // Visually distinguish # links so users know they aren't wired yet.
-  document.querySelectorAll('a[data-link][href="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
-      a.setAttribute('title', 'Link coming soon');
-      a.style.opacity = '0.6';
-      setTimeout(() => { a.style.opacity = ''; }, 600);
-    });
-  });
 })();
