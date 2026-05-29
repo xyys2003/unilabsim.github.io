@@ -895,6 +895,37 @@ iframe.iframe-slot {
   .bibtex-grid { grid-template-columns: 1fr; }
 }
 
+/* ---------- authors ---------- */
+#authors .section-eyebrow,
+#authors .section-title {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.authors__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-5);
+}
+.authors__logos img {
+  display: block;
+  height: 26px;
+  max-width: 138px;
+  object-fit: contain;
+}
+.authors__text {
+  margin-top: var(--space-5);
+  text-align: center;
+}
+.authors__text p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
 /* ---------- footer ---------- */
 .footer {
   background: var(--bg-deep);
