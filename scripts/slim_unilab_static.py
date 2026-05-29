@@ -14,7 +14,7 @@ from pathlib import Path
 STATIC = Path("/home/zhaoxiang/unilabsim.github.io/examples/static")
 
 UNILAB_KEYS = {
-    "g1_walk_flat_ppo",
+    # g1_walk_flat_ppo demo removed from the site in 57fc234 — keep it dropped.
     "g1_walk_flat_sac",
     "g1_walk_rough",
     "g1_sac_wbt_dance",
