@@ -18,7 +18,6 @@ MAPPING: dict[str, tuple[str, str]] = {
     "go2-handstand": ("unilab/go2_handstand", "MotrixSim — Go2 handstand"),
     "go2-joystick-rough": ("unilab/go2_joystick_rough", "MotrixSim — Go2 joystick (rough terrain)"),
     "go2w-rough-tiles": ("unilab/go2w_rough_tiles", "MotrixSim — Go2W tiles (rough)"),
-    "g1-walk-flat-ppo": ("unilab/g1_walk_flat_ppo", "MotrixSim — G1 walk (flat) · PPO"),
     "g1-walk-flat-sac": ("unilab/g1_walk_flat_sac", "MotrixSim — G1 walk (flat) · SAC"),
     "g1-walk-rough": ("unilab/g1_walk_rough", "MotrixSim — G1 walk (rough)"),
     "g1-sac-wbt-dance": ("unilab/g1_sac_wbt_dance", "MotrixSim — G1 dance (SAC WBT)"),
