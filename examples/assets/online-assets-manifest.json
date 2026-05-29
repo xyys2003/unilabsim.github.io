@@ -1,6 +1,8 @@
 {
   "directories": [
     "common",
+    "go2",
+    "go2/assets",
     "hfields",
     "motrix_allegro_inhand",
     "motrix_allegro_inhand/assets",
@@ -77,6 +79,82 @@
     {
       "path": "common/terrain.hfield",
       "size": 908
+    },
+    {
+      "path": "go2/assets/base_0.obj",
+      "size": 1330465
+    },
+    {
+      "path": "go2/assets/base_1.obj",
+      "size": 811791
+    },
+    {
+      "path": "go2/assets/base_2.obj",
+      "size": 294090
+    },
+    {
+      "path": "go2/assets/base_3.obj",
+      "size": 379093
+    },
+    {
+      "path": "go2/assets/base_4.obj",
+      "size": 7776234
+    },
+    {
+      "path": "go2/assets/calf_0.obj",
+      "size": 877174
+    },
+    {
+      "path": "go2/assets/calf_1.obj",
+      "size": 326865
+    },
+    {
+      "path": "go2/assets/calf_mirror_0.obj",
+      "size": 876538
+    },
+    {
+      "path": "go2/assets/calf_mirror_1.obj",
+      "size": 327261
+    },
+    {
+      "path": "go2/assets/foot.obj",
+      "size": 1144729
+    },
+    {
+      "path": "go2/assets/hip_0.obj",
+      "size": 2863864
+    },
+    {
+      "path": "go2/assets/hip_1.obj",
+      "size": 2767918
+    },
+    {
+      "path": "go2/assets/thigh_0.obj",
+      "size": 2841868
+    },
+    {
+      "path": "go2/assets/thigh_1.obj",
+      "size": 1491320
+    },
+    {
+      "path": "go2/assets/thigh_mirror_0.obj",
+      "size": 2817674
+    },
+    {
+      "path": "go2/assets/thigh_mirror_1.obj",
+      "size": 1482261
+    },
+    {
+      "path": "go2/go2_mjx.xml",
+      "size": 15138
+    },
+    {
+      "path": "go2/go2_policy.onnx",
+      "size": 772647
+    },
+    {
+      "path": "go2/scene_flat.xml",
+      "size": 1160
     },
     {
       "path": "hfields/go2_rough_terrain_hfield.png",

@@ -24,7 +24,10 @@ from pathlib import Path
 
 ASSETS = Path("/home/zhaoxiang/unilabsim.github.io/examples/assets")
 
-KEEP_DIRS = {"common", "hfields"}
+# common/hfields are referenced via `../common` / `../hfields`; `go2` holds the
+# shared Go2 base meshes that motrix_go2_arm_manip_loco references via
+# `../go2/assets/*.obj` (it isn't self-contained like the other presets).
+KEEP_DIRS = {"common", "hfields", "go2"}
 KEEP_FILES = {"online-assets-manifest.json"}
 # Anything starting with this prefix is kept.
 KEEP_PREFIX = "motrix_"
