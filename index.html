@@ -1025,22 +1025,49 @@
 
   <!-- ============================== BIBTEX ============================== -->
   <section class="section section--alt" id="bibtex">
-    <div class="container container--narrow">
+    <div class="container">
       <p class="section-eyebrow">Cite</p>
       <h2 class="section-title">BibTeX</h2>
-      <div class="bibtex">
-        <button class="bibtex__copy" type="button" data-copy-target="#bibtex-block" aria-label="Copy BibTeX">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-          <span class="bibtex__copy-text">Copy</span>
-        </button>
-<pre id="bibtex-block"><code>@misc{unilab2026,
-  title  = {UniLab: A Heterogeneous Training Framework for Embodied Reinforcement Learning},
-  author = {UniLab Contributors},
-  year   = {2026},
-  note   = {Project page: https://unilab.example/}
+      <div class="bibtex-grid">
+        <section class="bibtex" aria-labelledby="bibtex-unilab">
+          <div class="bibtex__head">
+            <h3 class="bibtex__group-title" id="bibtex-unilab">UniLab</h3>
+            <button class="bibtex__copy" type="button" data-copy-target="#bibtex-unilab-block" aria-label="Copy UniLab BibTeX">
+              <svg class="bibtex__copy-icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+              <span class="bibtex__copy-text">Copy</span>
+            </button>
+          </div>
+          <pre id="bibtex-unilab-block"><code>@article{jia2026unilab,
+  title         = {UniLab: A Heterogeneous Architecture for Robot RL Beyond GPU-Dominant Paradigms},
+  author        = {Yufei Jia and Zhanxiang Cao and Mingrui Yu and Heng Zhang and Shenyu Chen and Dixuan Jiang and Meng Li and Xiaofan Li and Yiyang Liu and Junzhe Wu and Zheng Li and XiLin Fang and Tingyu Cui and Shengcheng Fu and Haoyang Li and Anqi Wang and Zifan Wang and Dongjie Zhu and Chenyu Cao and Zhenbiao Huang and Ziang Zheng and Jie Lu and Xin Ma and Zhengyang Wei and Xiang Zhao and Tianyue Zhan and Ye He and Yuxiang Chen and Yizhou Jiang and Yue Li and Haizhou Ge and Yuhang Dong and Fan Jia and Ziheng Zhang and Meng Zhang and Xiwa Deng and Zhixing Chen and Hanyang Shao and Chenxin Dong and Yixuan Li and Yizhi Chen and Bokui Chen and Kaifeng Zhang and Hanqing Cui and Yusen Qin and Ruqi Huang and Lei Han and Tiancai Wang and Xiang Li and Yue Gao and Guyue Zhou},
+  journal       = {arXiv preprint arXiv:2605.30313},
+  year          = {2026}
 }</code></pre>
+        </section>
+
+        <section class="bibtex" aria-labelledby="bibtex-backends">
+          <div class="bibtex__head">
+            <h3 class="bibtex__group-title" id="bibtex-backends">Physics Backends</h3>
+            <button class="bibtex__copy" type="button" data-copy-target="#bibtex-backends-block" aria-label="Copy Physics Backends BibTeX">
+              <svg class="bibtex__copy-icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+              <span class="bibtex__copy-text">Copy</span>
+            </button>
+          </div>
+          <pre id="bibtex-backends-block"><code>@article{jia2026mujocouni,
+  title={MuJoCoUni: Persistent Batched Runtime Primitives for MuJoCo},
+  author={Jia, Yufei and Wu, Junzhe},
+  journal={arXiv preprint arXiv:2605.24922},
+  year={2026}
+}
+
+@software{motrixsim2026,
+  title  = {MotrixSim: A Physics Simulation Engine for Robotics and Embodied AI},
+  author = {{Motphys Team}},
+  year   = {2026},
+  url    = {https://motrixsim.readthedocs.io/},
+  note   = {Python binary package}
+}</code></pre>
+        </section>
       </div>
     </div>
   </section>
@@ -1082,6 +1109,13 @@
     <span>Built as a static page, hosted on a CDN.</span>
   </div>
 </footer>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="icon-copy" viewBox="0 0 24 24">
+    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+  </symbol>
+</svg>
 
 <script src="/scripts/hero.js" defer></script>
 <script src="/scripts/main.js" defer></script>

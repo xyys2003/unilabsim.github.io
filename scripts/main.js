@@ -6,7 +6,11 @@
     btn.addEventListener('click', async () => {
       const target = document.querySelector(btn.dataset.copyTarget);
       if (!target) return;
-      const text = target.textContent.trim();
+      const codeBlocks = Array.from(target.querySelectorAll('code'));
+      const text = (codeBlocks.length ? codeBlocks : [target])
+        .map((el) => el.textContent.trim())
+        .filter(Boolean)
+        .join('\n\n');
       try {
         await navigator.clipboard.writeText(text);
       } catch {

@@ -826,8 +826,13 @@ iframe.iframe-slot {
 }
 
 /* ---------- bibtex ---------- */
+.bibtex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
 .bibtex {
-  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -846,12 +851,23 @@ iframe.iframe-slot {
   word-break: break-word;
 }
 .bibtex code { font-family: inherit; color: var(--accent-blue); }
+.bibtex__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.bibtex__group-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
 .bibtex__copy {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 6px;
   padding: 6px 12px;
   font-size: 12px;
@@ -865,6 +881,19 @@ iframe.iframe-slot {
 }
 .bibtex__copy:hover { background: rgba(34,211,238,0.10); border-color: rgba(34,211,238,0.35); color: var(--accent-cyan); }
 .bibtex__copy.is-copied { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.40); color: var(--accent-mint); }
+.bibtex__copy-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 900px) {
+  .bibtex-grid { grid-template-columns: 1fr; }
+}
 
 /* ---------- footer ---------- */
 .footer {
