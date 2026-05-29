@@ -1,18 +1,20 @@
 // Click-to-play demo controller.
 //
-// Each demo card holds a slot <div data-motrix-key="unilab/<key>"> containing a
-// static preview <img>, a Play button, and a loading spinner. There is ONE live
-// motrixsim iframe (#motrix-roving, position: fixed) — nothing loads until the
-// user hits Play. On Play we snap the iframe over that card, point it at the
-// demo (URL hash → in-place scene switch, reusing the running RenderApp), show
-// the spinner over the preview, and reveal the live (user-controlled camera)
-// demo only once the iframe posts `motrixsim:ready`. The preview stays up the
-// whole time it loads. Only one wasm + GPU context is ever alive; clicking Play
-// on another card switches the single iframe over to it.
+// Each demo card holds a slot <div data-motrix-key="unilab/<key>"> with a static
+// preview <img>, a Play button, and a loading spinner. There is ONE live
+// motrixsim iframe (#motrix-roving) — nothing loads until the user hits Play.
+//
+// On Play we REPARENT that single iframe into the clicked card (it sits
+// position:absolute filling the slot) and point its src at the demo. Living
+// inside the card means the iframe scrolls *natively* with the page — no
+// position:fixed + per-scroll JS repositioning, so no scroll lag. Moving an
+// iframe in the DOM reloads it, which is exactly what we want per play (fresh
+// wasm context, one at a time); the preview + spinner cover the load, and the
+// live (user-controlled camera) demo is revealed only on `motrixsim:ready`.
+//
+// An IntersectionObserver pauses the demo when its card scrolls out of view.
 (function () {
     "use strict";
-
-    var FOLLOW_MARGIN = 120; // px around viewport before we pause an off-screen demo
 
     function init() {
         var iframe = document.getElementById("motrix-roving");
@@ -25,89 +27,62 @@
         }
         console.log("[motrix] click-to-play: " + slots.length + " demo(s)");
 
-        var current = null; // slot the iframe is assigned to
+        var current = null; // slot the iframe currently lives in
         var currentKey = null; // its data-motrix-key (= "unilab/<name>")
         var loadedKey = null; // last key the iframe reported ready for
-        var srcSet = false; // has the iframe ever been pointed at a demo?
-        var visible = false; // is the active slot on-screen?
-        var dirty = true;
 
         function setState(slot, state) {
             if (slot) slot.setAttribute("data-state", state);
         }
 
-        function position(slot) {
-            var r = slot.getBoundingClientRect();
-            iframe.style.top = r.top + "px";
-            iframe.style.left = r.left + "px";
-            iframe.style.width = r.width + "px";
-            iframe.style.height = r.height + "px";
-        }
-
-        function send(type, visibleFlag) {
+        function send(visible) {
             var win = iframe.contentWindow;
             if (win === null) return;
             try {
-                win.postMessage({ type: type, visible: visibleFlag }, "*");
+                win.postMessage({ type: "motrixsim:visibility", visible: visible }, "*");
             } catch (_) {
                 /* mid-navigation */
             }
         }
 
-        // Reflect the live state onto the active slot + iframe opacity. The
-        // preview <img> always stays in the DOM; the iframe (z-index above it)
-        // simply covers it once the new scene is actually drawing and on-screen.
+        // Reveal the iframe (over the preview) only once the new scene is drawing.
         function apply() {
             if (current === null) return;
             var ready = loadedKey === currentKey;
-            var show = ready && visible;
-            iframe.style.opacity = show ? "1" : "0";
-            iframe.style.pointerEvents = show ? "auto" : "none";
+            iframe.style.opacity = ready ? "1" : "0";
+            iframe.style.pointerEvents = ready ? "auto" : "none";
             setState(current, ready ? "playing" : "loading");
         }
 
-        // Snap the iframe to opacity 0 *without* the CSS fade. Used when handing
-        // the iframe to a new card so the outgoing demo never bleeds (fades) over
-        // the incoming card's slot for ~200ms.
-        function hardHide() {
-            var prev = iframe.style.transition;
-            iframe.style.transition = "none";
-            iframe.style.opacity = "0";
-            iframe.style.pointerEvents = "none";
-            void iframe.offsetWidth; // flush the instant change
-            iframe.style.transition = prev; // restore CSS fade for the next reveal
-        }
+        // Pause/resume the active demo as its card leaves/enters the viewport.
+        var observer = new IntersectionObserver(
+            function (entries) {
+                for (var i = 0; i < entries.length; i++) {
+                    if (entries[i].target === current) send(entries[i].isIntersecting);
+                }
+            },
+            { rootMargin: "120px" }
+        );
 
         function play(slot) {
             if (slot === current) return;
-            hardHide(); // hide the previous demo instantly before moving the iframe
-            if (current !== null) setState(current, "idle"); // hand the iframe away
+            if (current !== null) {
+                setState(current, "idle"); // the outgoing card falls back to its preview
+                observer.unobserve(current);
+            }
             current = slot;
             currentKey = slot.getAttribute("data-motrix-key");
-            visible = true;
+            loadedKey = null;
             setState(slot, "loading");
-            position(slot);
 
-            // First Play boots the iframe; later Plays do an in-place scene
-            // switch (URL hash → reuse the running RenderApp). The shell drains
-            // the outgoing loop's in-flight frame before relaunching, so the
-            // swap is safe. loadedKey still points at the previous demo until the
-            // new one reports ready — so the preview + spinner stay up meanwhile.
-            var hash = currentKey; // "unilab/<name>"
-            if (!srcSet) {
-                iframe.src = "./examples/?embed=1#" + hash;
-                srcSet = true;
-            } else {
-                var win = iframe.contentWindow;
-                try {
-                    if (win.location.hash.replace(/^#/, "") !== hash) {
-                        win.location.hash = "#" + hash;
-                    }
-                    send("motrixsim:visibility", true);
-                } catch (_) {
-                    iframe.src = "./examples/?embed=1#" + hash;
-                }
-            }
+            // Hide first, then move the iframe into this card and (re)load the
+            // demo. Reparenting reloads the iframe, so the previous demo can't
+            // bleed through; the preview + spinner stay up until ready.
+            iframe.style.opacity = "0";
+            iframe.style.pointerEvents = "none";
+            slot.appendChild(iframe);
+            iframe.src = "./examples/?embed=1#" + currentKey;
+            observer.observe(slot);
             apply();
         }
 
@@ -131,36 +106,6 @@
             console.log("[motrix] ready -> " + loadedKey);
             apply();
         });
-
-        // Keep the fixed iframe glued to the active card; pause it when the card
-        // scrolls out of view so an unseen demo doesn't burn the GPU.
-        function frame() {
-            if (dirty && current !== null) {
-                dirty = false;
-                var r = current.getBoundingClientRect();
-                var vh = window.innerHeight;
-                var onScreen = r.bottom > -FOLLOW_MARGIN && r.top < vh + FOLLOW_MARGIN;
-                if (onScreen) {
-                    position(current);
-                    if (!visible) {
-                        visible = true;
-                        send("motrixsim:visibility", true);
-                    }
-                } else if (visible) {
-                    visible = false;
-                    send("motrixsim:visibility", false);
-                }
-                apply();
-            }
-            requestAnimationFrame(frame);
-        }
-        function markDirty() {
-            dirty = true;
-        }
-        window.addEventListener("scroll", markDirty, { passive: true });
-        window.addEventListener("resize", markDirty);
-        document.addEventListener("scroll", markDirty, { passive: true });
-        requestAnimationFrame(frame);
     }
 
     if (document.readyState === "loading") {

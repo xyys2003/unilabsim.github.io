@@ -1165,17 +1165,17 @@
 <script src="/scripts/main.js" defer></script>
 <script src="/scripts/motrixsim_roving.js" defer></script>
 
-<!-- motrix-roving-iframe — src is set by motrixsim_roving.js so the
-     initial load goes straight to whatever card the user lands on,
-     not whichever card we happened to hardcode here. -->
+<!-- motrix-roving-iframe — the single live demo iframe. motrixsim_roving.js
+     reparents it into whichever card the user hits Play on, where it sits
+     position:absolute filling the slot and scrolls natively with the page (no
+     fixed-position scroll lag). src is set on Play. -->
 <iframe
   id="motrix-roving"
-  class="iframe-slot ratio-16x9"
-  title="MotrixSim demo (roving)"
+  title="MotrixSim demo"
   allow="autoplay; fullscreen"
   allowfullscreen
   sandbox="allow-scripts allow-same-origin allow-pointer-lock"
-  style="position: fixed; top: 0; left: 0; width: 0; height: 0; opacity: 0; pointer-events: none; z-index: 50; transition: opacity 200ms ease-out;"
+  style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; z-index: 2; background: #000; transition: opacity 200ms ease-out;"
 ></iframe>
 
 </body>
