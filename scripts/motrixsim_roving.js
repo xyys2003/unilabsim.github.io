@@ -66,8 +66,21 @@
             setState(current, ready ? "playing" : "loading");
         }
 
+        // Snap the iframe to opacity 0 *without* the CSS fade. Used when handing
+        // the iframe to a new card so the outgoing demo never bleeds (fades) over
+        // the incoming card's slot for ~200ms.
+        function hardHide() {
+            var prev = iframe.style.transition;
+            iframe.style.transition = "none";
+            iframe.style.opacity = "0";
+            iframe.style.pointerEvents = "none";
+            void iframe.offsetWidth; // flush the instant change
+            iframe.style.transition = prev; // restore CSS fade for the next reveal
+        }
+
         function play(slot) {
             if (slot === current) return;
+            hardHide(); // hide the previous demo instantly before moving the iframe
             if (current !== null) setState(current, "idle"); // hand the iframe away
             current = slot;
             currentKey = slot.getAttribute("data-motrix-key");
@@ -75,6 +88,11 @@
             setState(slot, "loading");
             position(slot);
 
+            // First Play boots the iframe; later Plays do an in-place scene
+            // switch (URL hash → reuse the running RenderApp). The shell drains
+            // the outgoing loop's in-flight frame before relaunching, so the
+            // swap is safe. loadedKey still points at the previous demo until the
+            // new one reports ready — so the preview + spinner stay up meanwhile.
             var hash = currentKey; // "unilab/<name>"
             if (!srcSet) {
                 iframe.src = "./examples/?embed=1#" + hash;
