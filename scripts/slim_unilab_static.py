@@ -31,7 +31,7 @@ UNILAB_KEYS = {
     "go2_arm_manip_loco",
     "allegro_inhand",
     "sharpa_inhand",
-    "g1_sac_wbt_transport",
+    "g1_box_tracking",
     "macos_go2_joystick_flat_ppo",
     "macos_g1_walk_flat_ppo",
 }

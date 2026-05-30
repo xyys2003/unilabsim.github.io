@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
   <link rel="stylesheet" href="/styles/main.css">
 <!-- motrix-prefetch:begin -->
-<script>window.__motrixPrefetch=["./examples/static/index-CuPkTSWY.js", "./examples/static/motrixsim_web_bg-sPmxagIr.wasm", "./examples/static/ort-wasm-simd-threaded.jsep-B7eiw-bo.mjs", "./examples/static/ort-wasm-simd-threaded.jsep-C887KxcQ.wasm", "./examples/static/render-app-Bf1Js7Rm.js", "./examples/static/run-CFw4Yu1E.js", "./examples/static/unilab_runner-_FYbLoHf.js"];</script>
+<script>window.__motrixPrefetch=["./examples/static/index-BpYGTuHy.js", "./examples/static/motrixsim_web_bg-sPmxagIr.wasm", "./examples/static/ort-wasm-simd-threaded.jsep-B7eiw-bo.mjs", "./examples/static/ort-wasm-simd-threaded.jsep-C887KxcQ.wasm", "./examples/static/render-app-DilJGS2j.js", "./examples/static/run-CFw4Yu1E.js", "./examples/static/unilab_runner-DrudM-2S.js"];</script>
 <!-- motrix-prefetch:end -->
 </head>
 <body>
@@ -712,24 +712,24 @@
           </p>
         </article>
 
-        <article class="task" data-task-id="g1-sac-wbt-transport">
+        <article class="task" data-task-id="g1-box-tracking">
           <header class="task__head">
-            <h4 class="task__title">G1 — Box transport (SAC WBT)</h4>
+            <h4 class="task__title">G1 — Box tracking</h4>
             <span class="task__badge task__badge--done">Done</span>
           </header>
           <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
-            <span class="meta-chip">SAC (torch)</span>
-            <span class="meta-chip">~40 min · matches MuJoCo</span>
+            <span class="meta-chip">Motion tracking</span>
+            <span class="meta-chip">Object: large box</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
               <figcaption class="sim__caption">MotrixSim</figcaption>
-              <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-sac-wbt-transport" data-motrix-key="unilab/g1_sac_wbt_transport" data-motrix-title="MotrixSim — G1 box transport (SAC WBT)"><img class="slot-preview" src="/assets/previews/g1_sac_wbt_transport.jpg" alt="MotrixSim — G1 box transport (SAC WBT) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 box transport (SAC WBT)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
+              <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-box-tracking" data-motrix-key="unilab/g1_box_tracking" data-motrix-title="MotrixSim — G1 box tracking"><img class="slot-preview" src="/assets/previews/g1_box_tracking.jpg" alt="MotrixSim — G1 box tracking preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 box tracking"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
           <p class="task__note">
-            No perceptible gap to MuJoCo at the 40-minute mark; the Motrix scene currently omits the box for evaluation.
+            G1 tracks a reference clip that picks up and carries a large box, observing the tracked object's pose alongside the body motion.
           </p>
         </article>
 

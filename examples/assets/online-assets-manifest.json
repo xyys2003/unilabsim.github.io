@@ -38,7 +38,6 @@
     "unilab_motrix_onnx_tasks/policies/motrix_g1_motion_tracking_dance",
     "unilab_motrix_onnx_tasks/policies/motrix_g1_motion_tracking_shuttle",
     "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_dance",
-    "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_transport",
     "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_flat_ppo",
     "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_flat_sac",
     "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_rough",
@@ -93,11 +92,7 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/motions/g1/sub3_largebox_003_boxconverted.npz",
-      "size": 1380702
-    },
-    {
-      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/sub3_largebox_003.npz",
-      "size": 601090
+      "size": 1377432
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/motions/g1/walk1_subject5_from_csv.npz",
@@ -966,14 +961,6 @@
     {
       "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_dance/README.md",
       "size": 322
-    },
-    {
-      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_transport/policy.onnx",
-      "size": 1013889
-    },
-    {
-      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_transport/README.md",
-      "size": 326
     },
     {
       "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_flat_ppo/policy.onnx",
