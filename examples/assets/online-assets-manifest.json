@@ -217,7 +217,7 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/scene.xml",
-      "size": 2215
+      "size": 2262
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/common/flat_ground.xml",
@@ -601,7 +601,7 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/scene_manip_loco_box.xml",
-      "size": 4281
+      "size": 4805
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_0.glb",
@@ -905,7 +905,7 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/scene.xml",
-      "size": 2235
+      "size": 2283
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/terrains/go2w_tile_stairs_5x5.xml",

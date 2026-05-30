@@ -1,5 +1,6 @@
 <mujoco model="sharpa_inhand_scene">
   <include file="right_sharpa_wave.xml" />
+  <include file="../common/materials.xml" />
 
   <statistic center="0 0 0.2" extent="1.0" />
   <option timestep="0.001" iterations="3" />
@@ -29,7 +30,7 @@
 
   <worldbody>
     <light pos="0 0 1.5" dir="0 0 -1" directional="true" />
-    <geom name="floor" pos="0 0 0" size="0 0 0.05" type="plane" material="groundplane" />
+    <geom name="floor" pos="0 0 0" size="0 0 0.05" type="plane" material="motphys-ground" />
 
     <body name="object" pos="-0.09559 -0.00517 0.61906" gravcomp="0">
       <freejoint name="object_joint" />
