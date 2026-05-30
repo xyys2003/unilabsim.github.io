@@ -1178,6 +1178,15 @@ iframe.iframe-slot {
   max-width: 138px;
   object-fit: contain;
 }
+/* most contributor marks are already white (their detail lives in the alpha or
+   greyscale channel — inverting them would flatten it into a blob). Only the
+   dark/colored marks are inverted to white so they read on the dark strip. */
+.authors__logos img.logo--invert { filter: brightness(0) invert(1); }
+/* Galbot is an unusually wide, short wordmark — keep its width in check. */
+.authors__logos img.logo--galbot { max-width: 120px; }
+/* dial down the wide wordmark marks (AMD, Sharpa, Dexmal, Motphys) so they
+   don't tower over the crest logos. */
+.authors__logos img.logo--sm { height: 20px; max-width: 115px; }
 .authors__text {
   margin-top: var(--space-5);
   text-align: center;
@@ -1188,6 +1197,17 @@ iframe.iframe-slot {
   line-height: 1.8;
   color: var(--text-muted);
 }
+.author-dagger {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+.authors__text p.authors__note {
+  margin-top: var(--space-4);
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.authors__note a { color: var(--text-soft); text-decoration: underline; }
+.authors__note a:hover { color: var(--accent-cyan); }
 /* ---------- footer ---------- */
 .footer {
   background: var(--bg-deep);
