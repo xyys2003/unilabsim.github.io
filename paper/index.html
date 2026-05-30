@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniLab: A Heterogeneous Architecture for Robot RL Beyond GPU-Dominant Paradigms</title>
+  <meta name="description" content="UniLab: a heterogeneous CPU-simulation / GPU-learning architecture for robot reinforcement learning.">
+  <meta property="og:title" content="UniLab: A Heterogeneous Architecture for Robot RL">
+  <meta property="og:image" content="assets/figures/teaser.png">
+  <script>
+    (function(){
+      var t = localStorage.getItem('unilab_theme_v1');
+      if (!t) t = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <!-- Top Controls -->
+  <div class="top-controls">
+    <a href="mujocouni.html" class="paper-switch">MuJoCoUni Paper</a>
+    <div class="lang-switch">
+      <button id="lang-en" class="active">English</button>
+      <button id="lang-zh">中文</button>
+    </div>
+    <button id="theme-toggle" class="theme-toggle">☾ Dark</button>
+  </div>
+
+  <!-- ============ ENGLISH ARTICLE ============ -->
+  <article id="article-en" class="lang-pane paper-body" lang="en">
+
+    <h1>UniLab: A Heterogeneous Architecture for Robot RL Beyond GPU-Dominant Paradigms</h1>
+
+    <div class="author-block">
+      <div class="authors">
+        Yufei Jia<sup>1*</sup>, Zhanxiang Cao<sup>2,3*</sup>, Mingrui Yu<sup>1*</sup>, Heng Zhang<sup>4*</sup>, Shenyu Chen<sup>5*</sup>, Dixuan Jiang<sup>6*</sup>,
+        Meng Li<sup>7</sup>, Xiaofan Li<sup>7</sup>, Yiyang Liu<sup>1</sup>, Junzhe Wu<sup>1</sup>, Zheng Li<sup>11</sup>, XiLin Fang<sup>8</sup>,
+        Ting-Yu Tsui<sup>1</sup>, Shengcheng Fu<sup>9,3</sup>, Haoyang Li<sup>2,3</sup>, Anqi Wang<sup>10</sup>, Zifan Wang<sup>11</sup>, Dongjie Zhu<sup>1</sup>,
+        Chenyu Cao<sup>12</sup>, Zhenbiao Huang<sup>13</sup>, Ziang Zheng<sup>1</sup>, Jie Lu<sup>14</sup>, Xin Ma<sup>15</sup>, Zhengyang Wei<sup>15</sup>,
+        Xiang Zhao<sup>4</sup>, Tianyue Zhan<sup>2,3</sup>, Ye He<sup>16</sup>, Yuxiang Chen<sup>17</sup>, Yizhou Jiang<sup>1</sup>, Yue Li<sup>10</sup>,
+        Haizhou Ge<sup>1</sup>, Yuhang Dong<sup>18</sup>, Fan Jia<sup>19</sup>, Ziheng Zhang<sup>19</sup>, Meng Zhang<sup>19</sup>, Xiwa Deng<sup>4</sup>,
+        Zhixing Chen<sup>1</sup>, Hanyang Shao<sup>10</sup>, Chenxin Dong<sup>19</sup>, Yixuan Li<sup>6</sup>, Yizhi Chen<sup>9,3</sup>,
+        Bokui Chen<sup>1</sup>, Kaifeng Zhang<sup>20</sup>, Hanqing Cui<sup>4</sup>, Yusen Qin<sup>21</sup>, Ruqi Huang<sup>1</sup>,
+        Lei Han<sup>10†</sup>, Tiancai Wang<sup>19†</sup>, Xiang Li<sup>1†</sup>, Yue Gao<sup>2,3†</sup>, Guyue Zhou<sup>1†</sup>
+      </div>
+      <div class="affiliations">
+        <sup>1</sup>THU, <sup>2</sup>SJTU, <sup>3</sup>SII, <sup>4</sup>Motphys, <sup>5</sup>HITSZ, <sup>6</sup>BIT, <sup>7</sup>NEU, <sup>8</sup>SUSTech, <sup>9</sup>TJU, <sup>10</sup>DISCOVER Robotics, <sup>11</sup>HKUST(GZ),
+        <sup>12</sup>Galbot, <sup>13</sup>NUS, <sup>14</sup>WTU, <sup>15</sup>HBUT, <sup>16</sup>AMD, <sup>17</sup>NJU, <sup>18</sup>ZJU, <sup>19</sup>Dexmal, <sup>20</sup>Sharpa, <sup>21</sup>D-Robotics
+      </div>
+      <div class="notes">* Core contributors. † Advising. Correspondence: Yufei Jia &lt;jyf23@mails.tsinghua.edu.cn&gt;</div>
+    </div>
+    <p class="keywords"><strong>Keywords:</strong> Robot Reinforcement Learning, Systems, Heterogeneous Training</p>
+
+    <div class="external-links">
+      <a href="https://unilabsim.github.io" target="_blank" rel="noopener">Project Page</a>
+      <a href="https://github.com/unilabsim/UniLab" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://paper2gal.com" target="_blank" rel="noopener" class="p2g-btn" onclick="var t=document.createElement('textarea');t.value='39fcf892-0a90-4279-a1ea-927a6414596a';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);this.querySelector('.p2g-status').textContent='UUID Copied!'">Paper2GAL <span class="p2g-status"></span></a>
+
+    </div>
+
+<!-- PLACEHOLDER_TOC_EN -->
+    <nav class="toc" aria-label="Table of Contents">
+      <div class="toc-title">Contents</div>
+      <ol>
+        <li class="toc-l2"><a href="#en-abstract">Abstract</a></li>
+        <li class="toc-l2"><a href="#en-section-1">1. Introduction</a></li>
+        <li class="toc-l2"><a href="#en-section-2">2. Related Work</a></li>
+        <li class="toc-l3"><a href="#en-section-2-1">2.1 GPU-Resident Robot Learning</a></li>
+        <li class="toc-l3"><a href="#en-section-2-2">2.2 Systems Lesson from GPU Simulation</a></li>
+        <li class="toc-l3"><a href="#en-section-2-3">2.3 CPU-Parallel Environment Execution</a></li>
+        <li class="toc-l3"><a href="#en-section-2-4">2.4 Replay-Based Robot-Control Acceleration</a></li>
+        <li class="toc-l2"><a href="#en-section-3">3. UniLab Architecture</a></li>
+        <li class="toc-l3"><a href="#en-section-3-1">3.1 Design Objective and Requirements</a></li>
+        <li class="toc-l3"><a href="#en-section-3-2">3.2 Execution Architecture</a></li>
+        <li class="toc-l3"><a href="#en-section-3-3">3.3 CPU Physics Backends and Task Interface</a></li>
+        <li class="toc-l2"><a href="#en-section-4">4. Experiments</a></li>
+        <li class="toc-l3"><a href="#en-section-4-1">4.1 Experimental Setup</a></li>
+        <li class="toc-l3"><a href="#en-section-4-2">4.2 CPU Simulation Throughput</a></li>
+        <li class="toc-l3"><a href="#en-section-4-3">4.3 End-to-End Efficiency</a></li>
+        <li class="toc-l3"><a href="#en-section-4-4">4.4 Dexterous In-Hand Rotation</a></li>
+        <li class="toc-l3"><a href="#en-section-4-5">4.5 Cross-Platform Evidence</a></li>
+        <li class="toc-l2"><a href="#en-section-5">5. Conclusion</a></li>
+        <li class="toc-l2"><a href="#en-section-6">6. Discussion</a></li>
+        <li class="toc-l2"><a href="#en-section-7">7. Limitations</a></li>
+        <li class="toc-l2"><a href="#en-acknowledgments">Acknowledgments</a></li>
+        <li class="toc-l2"><a href="#en-references">References</a></li>
+        <li class="toc-l2"><a href="#en-appendix-a">Appendix A. Off-Policy Replay Case Study</a></li>
+        <li class="toc-l3"><a href="#en-appendix-a-1">A.1 Baseline GPU-Cache SAC</a></li>
+        <li class="toc-l3"><a href="#en-appendix-a-2">A.2 Sample-Before-Transfer Pipeline</a></li>
+        <li class="toc-l3"><a href="#en-appendix-a-3">A.3 Trace-Based Attribution</a></li>
+        <li class="toc-l3"><a href="#en-appendix-a-4">A.4 Replay Path Ablation</a></li>
+        <li class="toc-l3"><a href="#en-appendix-a-5">A.5 Buffer &amp; Communication Overhead</a></li>
+        <li class="toc-l2"><a href="#en-appendix-b">Appendix B. Domain Randomization</a></li>
+        <li class="toc-l3"><a href="#en-appendix-b-1">B.1 Runtime Lifecycle</a></li>
+        <li class="toc-l3"><a href="#en-appendix-b-2">B.2 Backend Implementation</a></li>
+        <li class="toc-l3"><a href="#en-appendix-b-3">B.3 Randomization Families</a></li>
+        <li class="toc-l3"><a href="#en-appendix-b-4">B.4 Cross-Backend Implications</a></li>
+        <li class="toc-l2"><a href="#en-appendix-c">Appendix C. Task &amp; Algorithm Details</a></li>
+      </ol>
+    </nav>
+
+<!-- CONTENT_EN_START -->
+
+    <figure>
+      <img src="assets/figures/teaser.png" alt="UniLab teaser: representative robot-control tasks">
+      <figcaption><strong>Figure 1:</strong> Representative robot-control tasks in UniLab; "Uni" means unified cross-platform training. Teaser image rendered with MotrixSim.</figcaption>
+    </figure>
+
+    <h2 id="en-abstract"><a class="section-link" href="#en-abstract">#</a>Abstract</h2>
+    <p>
+      Simulation-based RL for contemporary robot control is increasingly organized around GPU-resident simulation: physics, rollout collection, and learning are placed on a single GPU-centric execution path. This paradigm has greatly improved training speed, but it has also encouraged a default assumption that efficient training requires physics to reside on the GPU. We revisit this assumption. Our view is that, in simulation-dominated robot control, the essential question is not which processor runs physics, but whether simulation throughput, policy learning, and runtime synchronization form an efficient end-to-end loop.
+    </p>
+    <p>
+      We present <strong>UniLab</strong>, a heterogeneous CPU-simulation / GPU-learning architecture that decouples CPU-parallel simulation from GPU policy updates through a unified runtime for data movement, buffering, and synchronization. UniLab is implemented as a complete and extensible training system using MuJoCoUni and MotrixSim CPU-batched physics backends, supporting PPO, FastSAC, FlashSAC, and APPO. On representative simulation-based robot control tasks, UniLab improves end-to-end training efficiency by $3\text{--}10\times$ under the same hardware configuration, while reducing dependence on the NVIDIA CUDA-based software stack and supporting cross-platform execution on the Apple macOS platform and the AMD ROCm and Intel XPU accelerator backends.
+    </p>
+    <p>
+      These results show that GPU simulation is an effective path to efficient training, but not a necessary one, broadening the practical system choices available for robot RL training. Project page: <a href="https://unilabsim.github.io">https://unilabsim.github.io</a>.
+    </p>
+
+    <h2 id="en-section-1"><a class="section-link" href="#en-section-1">#</a>1. Introduction</h2>
+    <p>
+      Training infrastructure has become a first-order factor in simulation-based robot RL: faster training reduces the wall-clock cost of a single experiment, shortens system and algorithm iteration cycles, and expands the range of tasks that can be studied under practical hardware budgets. The dominant answer in recent years has been clear: place physics simulation, rollout collection, and learning on a GPU-centric execution path; Isaac Gym, Isaac Lab, MuJoCo Playground, ManiSkill3, and Genesis show that large-scale GPU-resident environment parallelism can greatly accelerate robot control training. This success has shaped the current community default that efficient training should be organized around GPU-resident physics, tying high-throughput experimentation to a narrower set of GPU-resident software environments.
+    </p>
+    <p>
+      Robot RL training, however, is a closed-loop system coupling data generation, policy updates, and synchronization constraints, not a simulator benchmark alone. In simulation-dominated tasks, end-to-end efficiency depends on simulation throughput, learner utilization, collector&ndash;learner synchronization, data movement and buffering overhead, and whether hardware is allocated to the stage that actually limits wall-clock time: the learner may wait for rollouts, collectors may wait for new parameters, and data movement or buffering may erase parallel gains. Whether physics runs on the GPU is therefore one design choice within a broader systems organization problem.
+    </p>
+    <p>
+      High-throughput environment execution is also possible outside GPU-resident physics. General RL systems have long used CPU-side vectorized or batched environments, and robot RL has precedents for CPU-distributed or CPU-parallel simulation, including OpenAI's Rubik's-cube hand system and recent RaiSim-based locomotion work. Algorithmic data dependencies further shape this organization: PPO preserves the strongest rollout/update synchronization constraint; APPO allows collection and learning to overlap while remaining close to the on-policy setting; and off-policy methods such as FastSAC and FlashSAC further relax the dependence of each update on trajectories from the latest policy. This ordering lets us study algorithms as synchronization regimes: PPO tests whether CPU simulation can sustain strictly synchronized training, APPO tests collector&ndash;learner overlap once synchronization is relaxed, and FastSAC/FlashSAC test the replay-based producer&ndash;consumer path. This motivates the systems question studied here: can CPU-side batched rigid-body simulation, GPU-side policy learning, and the runtime path between them form an efficient end-to-end training loop?
+    </p>
+    <p>
+      This paper asks whether efficient simulation-based robot control training must rely on GPU-resident simulation. Our thesis is that simulation-dominated robot control training requires high-throughput, well-coordinated simulation-learning execution, rather than GPU-resident simulation itself. We focus on representative robot control tasks in simulation, leaving real-world RL and vision-dominated settings outside the scope of this paper.
+    </p>
+    <p>
+      We present <strong>UniLab</strong>, a heterogeneous CPU-simulation / GPU-learning training architecture. CPU-side MuJoCoUni and MotrixSim backends perform batched rigid-body simulation and data generation, GPU resources perform policy and value learning, and a unified runtime coordinates data movement, buffering, and synchronization. UniLab is a training-system organization rather than a new policy optimization algorithm; it is implemented as a complete and extensible training system with unified training and evaluation entrypoints and explicit task/backend interfaces, while supporting PPO, FastSAC, FlashSAC, and APPO in one framework.
+    </p>
+    <p>
+      Across representative simulated robot-control benchmarks, UniLab improves end-to-end training efficiency by $3\text{--}10\times$ on the same single-GPU/single-CPU workstation, while reducing dependence on the NVIDIA CUDA-based software stack and supporting execution on Apple macOS, AMD ROCm, and Intel XPU backends. Our contributions are threefold:
+    </p>
+    <ul class="contributions">
+      <li><strong>Systems framing.</strong> We recast efficient robot RL training as a systems organization problem for the simulation-learning closed loop, rather than a consequence of GPU-resident physics alone.</li>
+      <li><strong>Heterogeneous training architecture.</strong> We present UniLab, which connects CPU-batched physics backends, a GPU learner, data buffering, and parameter synchronization through a unified runtime, while supporting PPO, FastSAC, FlashSAC, and APPO in one framework.</li>
+      <li><strong>End-to-end evidence.</strong> We show $3\text{--}10\times$ wall-clock gains across robot embodiments, control workloads, and practical algorithms, together with execution evidence on macOS, ROCm, and XPU backends.</li>
+    </ul>
+
+    <h2 id="en-section-2"><a class="section-link" href="#en-section-2">#</a>2. Related Work</h2>
+
+    <h3 id="en-section-2-1"><a class="section-link" href="#en-section-2-1">#</a>2.1 GPU-Resident Robot Learning</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="table-caption"><strong>Table 1:</strong> Representative robot RL training systems.</caption>
+        <thead>
+          <tr><th>System</th><th>Physics</th><th>Batch</th><th>Coupling</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>IsaacGym</code></td><td>PhysX</td><td>GPU-C</td><td>GPU-sync</td></tr>
+          <tr><td><code>IsaacLab</code></td><td>PhysX</td><td>GPU-C</td><td>GPU-sync</td></tr>
+          <tr><td><code>Genesis</code></td><td>Taichi</td><td>GPU-C/M/R</td><td>GPU-sync</td></tr>
+          <tr><td><code>MJP</code></td><td>MJX</td><td>GPU-C</td><td>GPU-sync</td></tr>
+          <tr><td><code>MjLab</code></td><td>MJWarp</td><td>GPU-C</td><td>GPU-sync</td></tr>
+          <tr><td><strong>UniLab</strong></td><td>MJU/Mtx</td><td>CPU</td><td>H-async/sync</td></tr>
+        </tbody>
+      </table>
+      <p class="table-caption" style="font-size:0.82em"><em>Note.</em> GPU-C/M/R: GPU batched physics on CUDA/Metal/ROCm. GPU-sync: synchronized GPU simulation&ndash;learning; H-async/sync: CPU simulation with GPU learning. MJU/Mtx/MJP: MuJoCoUni/MotrixSim/MuJoCo_playground.</p>
+    </div>
+    <p>The dominant systems path for efficient robot RL training has been to place physics simulation, rollout collection, and learning on a GPU-centric execution path. MuJoCo provides a widely used foundation for robot control simulation, while Isaac Gym, Isaac Lab, MuJoCo Playground, ManiSkill3, and Genesis have made large-scale GPU-resident environment parallelism a standard practice for robot learning.</p>
+
+    <h3 id="en-section-2-2"><a class="section-link" href="#en-section-2-2">#</a>2.2 Systems Lesson from GPU Simulation</h3>
+    <p>The central lesson from GPU-resident systems is the integration of fast physics execution with tightly coupled rollout collection and learner updates. For on-policy methods such as PPO, this organization fits synchronized batched rollout/update cycles and has proven effective across robot-control workloads. We adopt this systems lesson but separate the training-system principle from one hardware path: efficient training requires low-overhead data generation, learning, and synchronization, while GPU kernels are most effective for regular, dense, and statically shaped execution; dynamic active contact sets, sparse interactions, collision handling, contact solving, closed-chain or other constraint handling, and contact-rich manipulation all stress this execution model.</p>
+
+    <h3 id="en-section-2-3"><a class="section-link" href="#en-section-2-3">#</a>2.3 CPU-Parallel Environment Execution</h3>
+    <p>High-throughput environment execution also has a history outside GPU-resident physics. In general RL, EnvPool, RLlib, Tianshou, and PufferLib use CPU-side vectorized, batched, or parallel rollout collection as core system components. Robot RL also has CPU-distributed or CPU-parallel precedents, including OpenAI's Rubik's-cube hand system and recent RaiSim-based locomotion work. These examples show that CPU-side environment parallelism is viable; UniLab asks whether, under the same hardware setting, modern CPU-batched simulation and a GPU learner can form an efficient end-to-end training path through a low-overhead runtime rather than only at extreme worker-cluster scale.</p>
+
+    <h3 id="en-section-2-4"><a class="section-link" href="#en-section-2-4">#</a>2.4 Replay-Based Robot-Control Acceleration</h3>
+    <p>Algorithmic data dependencies further shape the system organization. PPO is the practical default in many large-scale robot-training workloads, but its on-policy updates preserve strong synchronization between rollout generation and learner updates. Replay-based methods such as SAC and TD3 can reuse past experience and relax this dependence, while FastTD3, FastSAC, and FlashSAC show that this direction can accelerate high-dimensional robot control. UniLab studies the complementary systems question: when data dependencies are relaxed, how can CPU simulation and GPU learning be coordinated to improve end-to-end wall-clock efficiency?</p>
+
+    <h2 id="en-section-3"><a class="section-link" href="#en-section-3">#</a>3. UniLab Architecture</h2>
+    <p>This section describes UniLab as an end-to-end training loop that combines CPU-side batched rigid-body simulation, GPU-side policy and value learning, and a unified runtime for coordinating the data path between them.</p>
+    <figure>
+      <img src="assets/figures/UniLab-System-Architecture.png" alt="UniLab system architecture" loading="lazy">
+      <figcaption><strong>Figure 2:</strong> UniLab system architecture. The figure shows the data, scheduling, and parameter-synchronization paths between CPU-side batched physics backends, the unified runtime, and the GPU learner.</figcaption>
+    </figure>
+
+    <h3 id="en-section-3-1"><a class="section-link" href="#en-section-3-1">#</a>3.1 Design Objective and Requirements</h3>
+    <p>The design objective is to improve the efficiency of the full simulation-learning loop without requiring GPU-resident simulation. UniLab follows hardware roles: CPUs generate large-scale simulation data, GPUs perform dense learning updates, and the runtime minimizes coordination cost. This objective induces three requirements:</p>
+    <p><strong>CPU-side simulation throughput.</strong> CPU-side batched rigid-body simulation must sustain enough throughput to continuously generate data for the workloads studied here.</p>
+    <p><strong>Non-blocking GPU learning.</strong> The GPU learner should consume buffered experience rather than idling behind rollout generation.</p>
+    <p><strong>Controlled runtime overhead.</strong> Data movement, buffering, and parameter synchronization must remain low-overhead so that the heterogeneous split does not degenerate into blocking handoffs.</p>
+
+    <h3 id="en-section-3-2"><a class="section-link" href="#en-section-3-2">#</a>3.2 Execution Architecture</h3>
+    <p>The system organization consists of: <strong>CPU workers</strong> that generate trajectories or transitions, a <strong>GPU learner</strong> that performs policy and value updates, and a <strong>unified runtime</strong> that coordinates data movement, buffering, scheduling, and parameter synchronization.</p>
+    <p><strong>Collection&ndash;update timing and overlap.</strong> UniLab supports both synchronized and loosely coupled collection&ndash;update timing. Standard PPO uses a synchronized rollout/update cycle. APPO follows an asynchronous on-policy formulation: the collector writes fixed-horizon rollouts into a shared ring buffer while continuing on the CPU; the learner drains available rollouts and performs V-trace correction and PPO-style updates on the GPU. CPU collection and GPU learning therefore overlap in wall-clock time. FastSAC and FlashSAC use replay-based timing: collectors insert transition batches into a shared replay buffer, while the learner performs multiple updates from device batches.</p>
+    <p><strong>Runtime abstraction.</strong> The unified runtime lets synchronized and loosely coupled execution share one system stack, connecting robot assets, task configurations, simulation backends, and learning algorithms through explicit interfaces.</p>
+
+    <h3 id="en-section-3-3"><a class="section-link" href="#en-section-3-3">#</a>3.3 CPU Physics Backends and Task Interface</h3>
+    <p><strong>Batched CPU physics.</strong> UniLab realizes CPU-side throughput through backend-native batched environment execution: CPU workers advance environments at batch granularity and generate trajectories or transitions for the downstream learner.</p>
+    <p><strong>Backend contract.</strong> The current system connects two practical CPU-side simulation backends under a shared runtime contract. MuJoCoUni provides a CPU-batched MuJoCo runtime backend; the MotrixSim backend maps the same task and runtime contract onto the MotrixSim physics and rendering stack.</p>
+    <p><strong>Task and randomization interface.</strong> This contract covers task state, actions, observation-related data, reset and interval randomization hooks, terrain context, and playback capabilities. This design separates physics semantics from training throughput; the same learner binding can also target macOS, ROCm, and XPU.</p>
+
+    <h2 id="en-section-4"><a class="section-link" href="#en-section-4">#</a>4. Experiments</h2>
+    <p>We evaluate three questions: whether CPU simulation provides enough throughput, whether heterogeneous CPU-simulation / GPU-learning improves end-to-end wall-clock efficiency, and whether the result is robust across task families and algorithms.</p>
+
+    <h3 id="en-section-4-1"><a class="section-link" href="#en-section-4-1">#</a>4.1 Experimental Setup</h3>
+    <p>Controlled comparisons use the same default Linux hardware: one NVIDIA RTX 4090 GPU, one AMD Ryzen 9 9950X3D CPU, and 64 GB of 4800 MT/s memory. The task set spans locomotion, motion tracking, manipulation, and manipulation-locomotion across quadruped, wheeled-quadruped, humanoid, and dexterous-hand embodiments. Algorithms are organized by synchronization constraints: PPO (strictly synchronized), APPO (near-on-policy with overlap), and FastSAC/FlashSAC (replay-based producer&ndash;consumer).</p>
+
+    <h3 id="en-section-4-2"><a class="section-link" href="#en-section-4-2">#</a>4.2 Can CPU Simulation Provide Enough Throughput?</h3>
+    <p>In common robot-RL training settings, CPU physics does not necessarily provide lower throughput than GPU-based simulation; its relative advantage is more pronounced in workloads with complex contact and dexterous manipulation. Batched CPU simulation provides the simulator-side capacity required by the heterogeneous execution model.</p>
+    <figure>
+      <img src="assets/figures/Physics_step_over_backend.png" alt="CPU simulation throughput" loading="lazy">
+      <figcaption><strong>Figure 3:</strong> CPU simulation throughput across representative robot control scenes. The figure establishes the simulator-side capacity that underlies the end-to-end training results.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="table-caption"><strong>Table 2:</strong> CPU env-step throughput ($10^3$ steps/s) by task and chip.</caption>
+        <thead>
+          <tr>
+            <th rowspan="2">Chip</th>
+            <th colspan="2" style="text-align:center">Go2</th>
+            <th colspan="2" style="text-align:center">G1</th>
+            <th colspan="2" style="text-align:center">Hand</th>
+          </tr>
+          <tr>
+            <th>MJ</th><th>Motrix</th>
+            <th>MJ</th><th>Motrix</th>
+            <th>MJ</th><th>Motrix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>A18 Pro</td><td>55.7</td><td>122.9</td><td>28.4</td><td>18.1</td><td>183.9</td><td>134.1</td></tr>
+          <tr><td>M5 Max</td><td>288.0</td><td>797.8</td><td>178.8</td><td>127.7</td><td>1118.4</td><td>982.9</td></tr>
+          <tr><td>R9-8945HX</td><td>246.2</td><td>704.2</td><td>154.6</td><td>113.6</td><td>434.1</td><td>542.2</td></tr>
+          <tr><td>TR-9980X</td><td>915.9</td><td>2662.7</td><td>517.9</td><td>410.4</td><td>1991.5</td><td>2622.6</td></tr>
+          <tr><td>i7-11800H</td><td>82.1</td><td>162.0</td><td>34.7</td><td>23.8</td><td>176.8</td><td>151.6</td></tr>
+          <tr><td>Xeon 8558</td><td>1002.4</td><td>847.2</td><td>424.6</td><td>379.5</td><td>2566.3</td><td>397.7</td></tr>
+        </tbody>
+      </table>
+      <p class="table-caption" style="font-size:0.82em"><em>Note.</em> Values are $10^3$ env steps/s; MJ = MuJoCoUni backend.</p>
+    </div>
+
+    <h3 id="en-section-4-3"><a class="section-link" href="#en-section-4-3">#</a>4.3 Can CPU-Sim / GPU-Learn Improve End-to-End Efficiency?</h3>
+    <p>Given sufficient CPU-side throughput for strictly synchronized PPO, the next question is whether heterogeneous organization translates into end-to-end gains as data dependencies become looser. Once the runtime decouples the learner from the collector, these more loosely coupled settings obtain $3\text{--}10\times$ improvements in end-to-end training efficiency across multiple robot control tasks.</p>
+    <figure>
+      <img src="assets/figures/training_efficiency.png" alt="End-to-end training efficiency" loading="lazy">
+      <figcaption><strong>Figure 4:</strong> End-to-end training efficiency on representative robot control tasks. Representative speedups: $3.3\times$ on G1 Flip, $8.4\times$ on G1 Walk Flat, and $11.0\times$ on G1 Motion Tracking.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/figures/training_cycle_ablation.png" alt="Training-cycle placement ablation" loading="lazy">
+      <figcaption><strong>Figure 5:</strong> Training-cycle placement ablation. Holosoma is the FastSAC codebase used here, and MjWarp is its MuJoCo Warp backend. The figure compares where simulation collection and learning are placed during one learner cycle.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/figures/deployment.png" alt="To-real experiment overview" loading="lazy">
+      <figcaption><strong>Figure 6:</strong> To-real experiment overview across six real-robot tasks.</figcaption>
+    </figure>
+
+    <h3 id="en-section-4-4"><a class="section-link" href="#en-section-4-4">#</a>4.4 Dexterous In-Hand Rotation as a Systems Stress Test</h3>
+    <p>SharpaWaveHand in-hand rotation adds contact-rich evidence beyond locomotion and motion tracking. In this task, the CPU MuJoCo version trains better, and UniLab reaches stronger HORA teacher policies within a shorter wall-clock budget. The task uses a 22-DOF tactile hand to rotate a randomized free object and shows that UniLab supports dense simulation, stable learning, and different synchronization constraints in dexterous teacher training.</p>
+
+    <h3 id="en-section-4-5"><a class="section-link" href="#en-section-4-5">#</a>4.5 Cross-Platform Evidence</h3>
+    <p>Finally, we report Apple macOS, AMD ROCm, and Intel XPU results to show practical trainability outside a single CUDA-centric setup, without claiming absolute throughput parity with the main Linux/CUDA workstation. Cross-platform execution is a practical consequence of the UniLab interface design.</p>
+    <figure>
+      <img src="assets/figures/platform_reward.png" alt="Cross-platform training" loading="lazy">
+      <figcaption><strong>Figure 7:</strong> Cross-platform training overview on representative devices. The figure shows training curves and final performance on different platforms.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="table-caption"><strong>Table 3:</strong> Wall-clock training time (min.).</caption>
+        <thead>
+          <tr><th>Device</th><th>FastSAC / G1 WBT</th><th>FastSAC / G1 Walk</th><th>FlashSAC / Go2 Joy.</th><th>PPO / G1 Flip</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>RTX 4090 (Baseline)</td><td>58.8</td><td>18.3</td><td>6.0</td><td>109.0</td></tr>
+          <tr><td>RTX 4090 + AMD 9950X3D</td><td>18.5</td><td>3.0</td><td>1.1</td><td>16.4</td></tr>
+          <tr><td>AMD 8060S + AMD AI MAX 395</td><td>33.6</td><td>9.4</td><td>4.2</td><td>19.6</td></tr>
+          <tr><td>M5 Max</td><td>75.0</td><td>18.8</td><td>4.5</td><td>16.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="en-section-5"><a class="section-link" href="#en-section-5">#</a>5. Conclusion</h2>
+    <p>This paper presented UniLab, a heterogeneous CPU-simulation / GPU-learning architecture for robot RL. By coordinating data movement, buffering, and synchronization through a unified runtime, UniLab improves end-to-end training efficiency by $3\text{--}10\times$ across multiple robot embodiments, control workloads, and practical algorithms, while reducing dependence on the NVIDIA CUDA-based software stack and supporting Apple macOS, AMD ROCm, and Intel XPU backends. These results show that efficient training depends on high-throughput, well-coordinated simulation-learning execution, rather than requiring physics to reside on the GPU; UniLab therefore provides a systems counterexample showing that the design space for efficient training is broader than the current GPU-centric default suggests.</p>
+
+    <h2 id="en-section-6"><a class="section-link" href="#en-section-6">#</a>6. Discussion</h2>
+    <p>Our claim is not that GPU-resident simulation is obsolete. GPU simulation may remain preferable when simulator throughput is no longer the bottleneck or when larger accelerator-rich configurations are a better fit. UniLab broadens the design space for simulation-dominated robot control.</p>
+    <p>The speed of a GPU-centric stack comes from two coupled designs: simulation, rollout collection, and learning share a low-overhead execution path, while the physics backend is organized as GPU-friendly parallel computation. The former is a training-system organization principle; the latter is one hardware path for realizing it. This path is effective for regular, dense, and statically shaped computation, but dynamic contacts, sparse interactions, collision handling, and constraint solving can increase backend engineering pressure. Thus, this paper does not challenge the value of GPU simulators; it challenges the necessity claim that efficient robot RL training must use GPU-resident physics.</p>
+
+    <h2 id="en-section-7"><a class="section-link" href="#en-section-7">#</a>7. Limitations</h2>
+    <p>The main limitations follow from three assumptions. First, UniLab is most advantageous when training is simulation-dominated and simulation can be meaningfully decoupled from learning; on strictly synchronized pipelines or vision-based workloads, CPU/GPU decoupling may yield smaller gains. Second, our claim concerns end-to-end training efficiency in a controlled single-CPU/single-GPU setting, not absolute peak throughput at extreme scale. Third, the current implementation focuses on rigid-body robot control rather than deformable objects, soft bodies, or fluids. Future work should extend the same runtime analysis to vision-dominated tasks, larger systems, and non-rigid physics.</p>
+
+    <h2 id="en-acknowledgments"><a class="section-link" href="#en-acknowledgments">#</a>Acknowledgments</h2>
+    <p>We thank Apple and AMD for providing hardware platforms for development and evaluation, and for assisting with platform adaptation. We also thank early users of UniLab and the students in Tsinghua University's Spring 2026 Deep Reinforcement Learning course for their use and feedback.</p>
+
+    <h2 id="en-references"><a class="section-link" href="#en-references">#</a>References</h2>
+    <details>
+      <summary>Click to expand references (33 entries)</summary>
+      <div class="details-content">
+        <ol class="references">
+          <li id="en-ref-1">V. Makoviychuk, L. Wawrzyniak, Y. Guo, M. Lu, K. Storey, M. Macklin, D. Hoeller, N. Rudin, A. Allshire, A. Handa, et al. Isaac Gym: High performance GPU-based physics simulation for robot learning. <em>arXiv preprint arXiv:2108.10470</em>, 2021.</li>
+          <li id="en-ref-2">M. Mittal, P. Roth, J. Tigue, A. Richard, O. Zhang, P. Du, A. Serrano-Mu&ntilde;oz, X. Yao, R. Zurbr&uuml;gg, N. Rudin, et al. Isaac Lab: A GPU-accelerated simulation framework for multi-modal robot learning. <em>arXiv preprint arXiv:2511.04831</em>, 2025.</li>
+          <li id="en-ref-3">K. Zakka, B. Tabanpour, Q. Liao, M. Haiderbhai, S. Holt, J. Y. Luo, A. Allshire, E. Frey, K. Sreenath, L. A. Kahrs, et al. MuJoCo Playground. <em>arXiv preprint arXiv:2502.08844</em>, 2025.</li>
+          <li id="en-ref-4">S. Tao, F. Xiang, A. Shukla, Y. Qin, X. Hinrichsen, X. Yuan, C. Bao, X. Lin, Y. Liu, T. Chan, et al. ManiSkill3: GPU parallelized robotics simulation and rendering for generalizable embodied AI. <em>Robotics: Science and Systems</em>, 2025.</li>
+          <li id="en-ref-5">Genesis Authors. Genesis: A generative and universal physics engine for robotics and beyond, December 2024.</li>
+          <li id="en-ref-6">J. Weng, M. Lin, S. Huang, B. Liu, D. Makoviichuk, V. Makoviychuk, Z. Liu, Y. Song, T. Luo, Y. Jiang, et al. EnvPool: A highly parallel reinforcement learning environment execution engine. <em>NeurIPS</em>, 35:22409&ndash;22421, 2022.</li>
+          <li id="en-ref-7">Z. Wu, E. Liang, M. Luo, S. Mika, J. E. Gonzalez, and I. Stoica. RLlib Flow: Distributed reinforcement learning is a dataflow problem. <em>NeurIPS</em>, 2021.</li>
+          <li id="en-ref-8">J. Weng, H. Chen, D. Yan, K. You, A. Duburcq, M. Zhang, Y. Su, H. Su, and J. Zhu. Tianshou: A highly modularized deep reinforcement learning library. <em>JMLR</em>, 23(267):1&ndash;6, 2022.</li>
+          <li id="en-ref-9">J. Suarez. PufferLib 2.0: Reinforcement learning at 1M steps/s. <em>Reinforcement Learning Journal</em>, 6:1378&ndash;1388, 2025.</li>
+          <li id="en-ref-10">I. Akkaya, M. Andrychowicz, M. Chociej, M. Litwin, B. McGrew, A. Petron, A. Paino, M. Plappert, G. Powell, R. Ribas, et al. Solving Rubik's cube with a robot hand. <em>arXiv preprint arXiv:1910.07113</em>, 2019.</li>
+          <li id="en-ref-11">Y. Kim, H. Oh, J. Lee, J. Choi, G. Ji, M. Jung, D. Youm, and J. Hwangbo. Not only rewards but also constraints: Applications on legged robot locomotion. <em>IEEE Transactions on Robotics</em>, 40:2984&ndash;3003, 2024.</li>
+          <li id="en-ref-12">O. Pearce. Exploring utilization options of heterogeneous architectures for multi-physics simulations. <em>Parallel Computing</em>, 87:35&ndash;45, 2019.</li>
+          <li id="en-ref-13">J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov. Proximal policy optimization algorithms. <em>arXiv preprint arXiv:1707.06347</em>, 2017.</li>
+          <li id="en-ref-14">T. Haarnoja, A. Zhou, P. Abbeel, and S. Levine. Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor. <em>ICML</em>, pages 1861&ndash;1870, 2018.</li>
+          <li id="en-ref-15">Y. Jia and J. Wu. MuJoCoUni: Persistent batched runtime primitives for MuJoCo. <em>arXiv preprint arXiv:2605.24922</em>, 2026.</li>
+          <li id="en-ref-16">Motphys Team. MotrixSim: A physics simulation engine for robotics and embodied AI, 2026.</li>
+          <li id="en-ref-17">C. D. Freeman, E. Frey, A. Raichuk, S. Girgin, I. Mordatch, and O. Bachem. Brax &ndash; a differentiable physics engine for large scale rigid body simulation. <em>arXiv preprint arXiv:2106.13281</em>, 2021.</li>
+          <li id="en-ref-18">J. Liang, V. Makoviychuk, A. Handa, N. Chentanez, M. Macklin, and D. Fox. GPU-accelerated robotic simulation for distributed reinforcement learning. <em>CoRL</em>, pages 270&ndash;282, 2018.</li>
+          <li id="en-ref-19">E. Todorov, T. Erez, and Y. Tassa. MuJoCo: A physics engine for model-based control. <em>IROS</em>, pages 5026&ndash;5033, 2012.</li>
+          <li id="en-ref-20">J. Hwangbo, J. Lee, A. Dosovitskiy, D. Bellicoso, V. Tsounis, V. Koltun, and M. Hutter. Learning agile and dynamic motor skills for legged robots. <em>Science Robotics</em>, 4(26):eaau5872, 2019.</li>
+          <li id="en-ref-21">G. B. Margolis and P. Agrawal. Walk these ways: Tuning robot control for generalization with multiplicity of behavior. <em>CoRL</em>, pages 22&ndash;31, 2023.</li>
+          <li id="en-ref-22">G. B. Margolis, G. Yang, K. Paigwar, T. Chen, and P. Agrawal. Rapid locomotion via reinforcement learning. <em>IJRR</em>, 43(4):572&ndash;587, 2024.</li>
+          <li id="en-ref-23">Z. Wang, Y. Jia, L. Shi, H. Wang, H. Zhao, X. Li, J. Zhou, J. Ma, and G. Zhou. Arm-constrained curriculum learning for loco-manipulation of a wheel-legged robot. <em>IROS</em>, pages 10770&ndash;10776, 2024.</li>
+          <li id="en-ref-24">T. He, J. Gao, W. Xiao, Y. Zhang, Z. Wang, J. Wang, Z. Luo, G. He, N. Sobanbab, C. Pan, et al. ASAP: Aligning simulation and real-world physics for learning agile humanoid whole-body skills. <em>arXiv preprint arXiv:2502.01143</em>, 2025.</li>
+          <li id="en-ref-25">Z. Cao, L. Yan, Y. Zhang, S. Chen, J. Ma, T. Zhan, S. Fu, Y. Jia, C. Lu, and Y. Gao. HiWET: Hierarchical world-frame end-effector tracking for long-horizon humanoid loco-manipulation. <em>arXiv preprint arXiv:2602.06341</em>, 2026.</li>
+          <li id="en-ref-26">S. Bharthulwar, S. Tao, and H. Su. Staggered environment resets improve massively parallel on-policy reinforcement learning. <em>NeurIPS</em>, 38:133342&ndash;133375, 2026.</li>
+          <li id="en-ref-27">A. A. Shahid, Y. Narang, V. Petrone, E. Ferrentino, A. Handa, D. Fox, M. Pavone, and L. Roveda. Scaling population-based reinforcement learning with GPU accelerated simulation. <em>arXiv preprint</em>, 2024.</li>
+          <li id="en-ref-28">S. Fujimoto, H. Hoof, and D. Meger. Addressing function approximation error in actor-critic methods. <em>ICML</em>, pages 1587&ndash;1596, 2018.</li>
+          <li id="en-ref-29">Y. Seo, C. Sferrazza, H. Geng, M. Nauman, Z.-H. Yin, and P. Abbeel. FastTD3: Simple, fast, and capable reinforcement learning for humanoid control. <em>arXiv preprint arXiv:2505.22642</em>, 2025.</li>
+          <li id="en-ref-30">Y. Seo, C. Sferrazza, J. Chen, G. Shi, R. Duan, and P. Abbeel. Learning sim-to-real humanoid locomotion in 15 minutes. <em>arXiv preprint arXiv:2512.01996</em>, 2025.</li>
+          <li id="en-ref-31">D. Kim, Y. Lee, M. Park, K. Kim, I. Nahendra, T. Seno, S. Min, D. Palenicek, F. Vogt, D. Kragic, et al. FlashSAC: Fast and stable off-policy reinforcement learning for high-dimensional robot control. <em>arXiv preprint arXiv:2604.04539</em>, 2026.</li>
+          <li id="en-ref-32">M. Luo, J. Yao, R. Liaw, E. Liang, and I. Stoica. IMPACT: Importance weighted asynchronous architectures with clipped target networks. <em>arXiv preprint arXiv:1912.00167</em>, 2019.</li>
+          <li id="en-ref-33">Google DeepMind. MuJoCo Warp (MJWarp), 2026.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ===== APPENDIX ===== -->
+
+    <h2 id="en-appendix-a"><a class="section-link" href="#en-appendix-a">#</a>Appendix A. Off-Policy Replay Path Case Study</h2>
+
+    <p>This section complements the system-attribution analysis with a detailed case study of the SAC replay-based execution path. Unless otherwise stated, all timeline statistics are computed from Perfetto traces collected on an A100 machine: one NVIDIA A100 80 GB PCIe GPU with driver 560.35.05 and CUDA 12.6, two Intel Xeon Gold 5320 CPUs with 104 logical CPU threads, and 188 GiB system memory.</p>
+
+    <h3 id="en-appendix-a-1"><a class="section-link" href="#en-appendix-a-1">#</a>A.1 Baseline GPU-Cache SAC Path</h3>
+    <p>We use SAC-A to denote the straightforward SAC baseline. It corresponds to the GPU-cache replay path before the sample-before-transfer pipeline. This baseline is already a heterogeneous design: a CPU collector process runs a CPU actor synchronized from learner weights, advances the batched environment, and writes transitions into shared CPU replay storage. The learner holds SAC actor and critic networks on the accelerator and periodically publishes updated actor weights back to the collector.</p>
+    <p>The remaining cost lies in the replay boundary. In the CUDA path, the learner maintains a device-side replay cache. When the learner samples, newly appended replay rows are lazily synchronized into this GPU cache, random indices are moved to the device, and the sampled batch is gathered from the cached replay tensors. Thus, replay-cache maintenance and random replay access are part of the learner's hot update path.</p>
+
+    <h3 id="en-appendix-a-2"><a class="section-link" href="#en-appendix-a-2">#</a>A.2 Sample-Before-Transfer Replay Pipeline</h3>
+    <p>UniLab moves the replay boundary from the replay buffer to the sampled batch. The collector still performs CPU actor inference, environment stepping, and replay insertion. Once the learner requests the next training batch, the collector samples rows from a replay snapshot on the CPU and packs them into one of two shared pack slots. On CUDA, these pack slots are registered as pinned host-memory sources for asynchronous H2D transfer. A learner-side background H2D submit thread then transfers the packed batch into the cold GPU batch slot while the learner consumes the current hot slot.</p>
+
+    <figure>
+      <img src="assets/figures/sac_old_new_timeline.png" alt="SAC timeline comparison" loading="lazy">
+      <figcaption><strong>Figure A.1:</strong> Baseline SAC-A and optimized SAC learner-cycle timelines on A100. The optimized double-buffer path reduces cycle time from 211 ms to 136 ms, collector stall from 103 ms to below 1 ms, and resume gap from 12.3 ms to 2.9 ms.</figcaption>
+    </figure>
+
+    <h3 id="en-appendix-a-3"><a class="section-link" href="#en-appendix-a-3">#</a>A.3 Trace-Based Attribution</h3>
+    <p>We analyze A100 Perfetto traces for the baseline GPU-cache SAC path and the UniLab double-buffer path. These traces provide mechanism and timing evidence: they show where replay sampling, H2D transfer, learner updates, and weight publication occur.</p>
+
+    <figure>
+      <img src="assets/figures/system_attribution_4panel.png" alt="System attribution 4-panel summary" loading="lazy">
+      <figcaption><strong>Figure A.2:</strong> System-attribution summary for the optimized SAC trace. Panel A reports batching efficiency. Panels B&ndash;D summarize runtime components, simulation-learning overlap, and collector-side CPU actor-inference cost.</figcaption>
+    </figure>
+
+    <p>In the traced 500-iteration window, the double-buffer path reduces training time from 107.50 s to 70.58 s, a 34.34% reduction in wall-clock time. After dropping the first five cycles, the mean learner cycle decreases from 211.31 ms to 136.10 ms. With 2048 environment steps per learner cycle, this corresponds to an increase from 9.69k to 15.05k environment steps per second.</p>
+    <p>The clearest change is on the replay hot path. In the baseline trace, <code>learner/replay_sample</code> takes 3.64 ms on average and includes lazy replay synchronization. In the UniLab trace, learner-side replay consumption is reduced to 0.23 ms on average. Replay preparation still exists, but it is moved out of the learner hot path: CPU packing takes 6.30 ms, and GPU H2D transfer takes 3.13 ms, while 99.50% of collector-active time overlaps with learner updates.</p>
+
+    <h3 id="en-appendix-a-4"><a class="section-link" href="#en-appendix-a-4">#</a>A.4 Ablating the Path from GPU-Cache SAC to Sample-Before-Transfer</h3>
+    <p>We run a SAC replay-path ablation on the same A100 machine. The four variants preserve SAC's objective and update equations; only the replay boundary changes. The variants form a controlled migration chain: C (GPU-cache compatibility control) &rarr; B (modern framework, GPU-cache) &rarr; A (sampled-batch transfer, synchronous) &rarr; Baseline (pinned double-buffer).</p>
+
+    <figure>
+      <img src="assets/figures/c_to_baseline_ablation_2x2.png" alt="C-to-baseline ablation" loading="lazy">
+      <figcaption><strong>Figure A.3:</strong> C-to-baseline ablation for the SAC replay path. Wall-clock E2E bars are three-seed means with sample-standard-deviation error bars. Panel C reports learner-side replay-sample and boundary-wait statistics; Panel D reports peak CUDA reserved memory and the GPU-cache component.</figcaption>
+    </figure>
+
+    <p>Moving from B to A removes the GPU-cache component and reduces peak CUDA reserved memory from 2362 MB to 692 MB. Moving from A to the baseline keeps the low-memory CPU-resident replay design and changes the transfer mechanism: pinned shared pack slots, one-tick asynchronous H2D, and hot/cold GPU slots reduce learner-side replay consumption from 10.19 ms to 0.35 ms. Relative to C, the final baseline reduces wall time from 101.23 s to 85.04 s while also removing the GPU-cache footprint.</p>
+
+    <h3 id="en-appendix-a-5"><a class="section-link" href="#en-appendix-a-5">#</a>A.5 Buffer and Communication Overhead</h3>
+
+    <figure>
+      <img src="assets/figures/paper_buffer_communication_overhead.png" alt="SAC buffer and communication overhead" loading="lazy">
+      <figcaption><strong>Figure A.4:</strong> SAC buffer and communication overhead. Panel A groups counted data-movement, weight-synchronization, and boundary-wait overhead by share of the mean learner cycle. Panel B reports an auxiliary replay-placement benchmark.</figcaption>
+    </figure>
+
+    <p>In the optimized trace, the counted data-movement, synchronization, and boundary-wait overhead total is 15.82 ms per cycle, or 11.62% of the 136.10 ms mean learner cycle. Data movement is the largest counted component at 10.07 ms per cycle, weight synchronization contributes 4.79 ms, and residual boundary waiting contributes 0.96 ms.</p>
+
+    <h2 id="en-appendix-b"><a class="section-link" href="#en-appendix-b">#</a>Appendix B. Domain Randomization Backends and Lifecycle</h2>
+
+    <p>Domain randomization in UniLab is implemented as a task/backend contract rather than as an algorithm-level feature. A task-owned <code>DomainRandomizationProvider</code> samples the quantities that are meaningful for the workload, while the simulator backend advertises which physical overrides it can apply. The runtime mediator, <code>DomainRandomizationManager</code>, validates this contract, applies cold-start model variants before backend materialization, injects reset payloads into sparse environment resets, and schedules interval perturbations before physics stepping.</p>
+
+    <h3 id="en-appendix-b-1"><a class="section-link" href="#en-appendix-b-1">#</a>B.1 Runtime Lifecycle</h3>
+    <p>The important systems detail is that reset-time randomization is <em>sparse</em>: only the environments listed in <code>env_ids</code> receive a new state and a new randomization payload. Interval randomization is different: it is checked once per vectorized environment step, before the backend advances physics.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="table-caption"><strong>Table A.1:</strong> Domain-randomization lifecycle used by the current UniLab runtime.</caption>
+        <thead>
+          <tr><th>Lifecycle</th><th>Trigger</th><th>Owner</th><th>Randomized State</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Backend initialization</td><td>DR init hook before backend <code>materialize()</code></td><td>Task provider builds init plan; backend materializes variants</td><td>Persistent model or geometry variants (e.g., object-scale via <code>GeomSizeOverride</code>)</td></tr>
+          <tr><td>Sparse reset</td><td>Environment creation and later reset of terminated <code>env_ids</code></td><td>Task provider samples reset state; backend applies supported fields</td><td>Pose, velocity, commands, mass, COM, gravity, friction, actuator gains</td></tr>
+          <tr><td>Scheduled interval</td><td>Each vectorized <code>step</code></td><td>Task provider builds interval plan; backend stages perturbation</td><td>Push forces and body-force perturbations</td></tr>
+          <tr><td>Observation construction</td><td>Every task observation update</td><td>Task code</td><td>Actor observation noise, history/bias terms</td></tr>
+          <tr><td>Evaluation and playback</td><td>Same environment contract as training</td><td>Training/evaluation entrypoint</td><td>Shared contract; deterministic runs disable relevant switches</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="en-appendix-b-2"><a class="section-link" href="#en-appendix-b-2">#</a>B.2 Backend Implementation</h3>
+    <p><strong>MuJoCoUni.</strong> MuJoCoUni implements reset-time randomization through <code>BatchEnvPool.reset(env_ids, initial_state, randomization=None)</code> which receives both the new physics state and an optional dictionary of model-field patches. Each payload has leading dimension <code>len(env_ids)</code>, so reset cost scales with the number of environments that actually terminate. Fields that affect MuJoCo derived constants are patched before the reset/forward path and refreshed with <code>mj_setConst</code>.</p>
+    <p><strong>MotrixSim.</strong> MotrixSim implements the same task/backend contract with MotrixSim-native override APIs. During <code>set_state</code>, the backend resets the selected data slice, clears staged body forces, applies init-time geometry-size overrides, applies supported reset randomization, writes the new DOF state, and runs forward kinematics. Friction, gravity, and actuator-gain randomization are conditional capabilities: they are enabled only when the loaded MotrixSim model exposes the corresponding override methods.</p>
+
+    <h3 id="en-appendix-b-3"><a class="section-link" href="#en-appendix-b-3">#</a>B.3 Supported Randomization Families</h3>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="table-caption"><strong>Table A.2:</strong> Supported domain-randomization families and backend-specific limits.</caption>
+        <thead>
+          <tr><th>Family</th><th>Lifecycle</th><th>MuJoCoUni</th><th>MotrixSim</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Model/geometry variants</td><td>Init</td><td>Precompiled MjModel variants with per-env assignments</td><td>Per-env geometry-size overrides</td></tr>
+          <tr><td>Initial state &amp; task conditions</td><td>Reset</td><td>Backend receives sampled qpos/qvel</td><td>Same contract after DOF layout conversion</td></tr>
+          <tr><td>Base/body mass</td><td>Reset</td><td>base_mass_delta and full body_mass</td><td>Base-link mass delta and full link-mass override</td></tr>
+          <tr><td>Gravity</td><td>Reset</td><td>gravity payload</td><td>Conditional gravity override</td></tr>
+          <tr><td>Contact friction</td><td>Reset</td><td>Full geom_friction payload</td><td>Conditional collision-geom friction overrides</td></tr>
+          <tr><td>Actuator gains</td><td>Reset</td><td>kp and kd payloads</td><td>Conditional per-actuator Kp/damping overrides</td></tr>
+          <tr><td>External perturbations</td><td>Interval</td><td>Push and body-force via xfrc_applied</td><td>Push forces through link external force</td></tr>
+          <tr><td>Observation noise</td><td>Obs step</td><td>Task-side NumPy noise</td><td>Same task-side path</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="en-appendix-b-4"><a class="section-link" href="#en-appendix-b-4">#</a>B.4 Implications for Cross-Backend Experiments</h3>
+    <p>The shared contract lets a task express randomization once, but the effective randomization set is still backend-dependent. A randomization item should be interpreted as active only when the task configuration enables it and the selected backend advertises support for the corresponding field. MuJoCoUni exposes a wider reset-field surface for inertial fields, whereas MotrixSim can match many common locomotion and manipulation settings through link, geom, gravity, actuator, and external-force override APIs when the loaded model supports them.</p>
+
+    <h2 id="en-appendix-c"><a class="section-link" href="#en-appendix-c">#</a>Appendix C. Task and Algorithm Details</h2>
+    <p class="placeholder">Detailed per-task specifications (observation space, action space, reward weights, domain randomization) and per-algorithm hyperparameter tables are provided in the full paper PDF. This appendix covers locomotion, motion tracking, manipulation-locomotion, and dexterous-hand task families, as well as PPO, APPO, and SAC algorithm configurations.</p>
+
+    <figure>
+      <img src="assets/figures/ppo_task_grid.png" alt="PPO task grid" loading="lazy">
+      <figcaption><strong>Figure C.1:</strong> PPO training curves across representative tasks.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/figures/appo_task_grid.png" alt="APPO task grid" loading="lazy">
+      <figcaption><strong>Figure C.2:</strong> APPO training curves across representative tasks.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/figures/sac_task_grid.png" alt="SAC task grid" loading="lazy">
+      <figcaption><strong>Figure C.3:</strong> SAC training curves across representative tasks.</figcaption>
+    </figure>
+
+  </article>
+
+  <!-- ============ CHINESE ARTICLE ============ -->
+  <article id="article-zh" class="lang-pane paper-body" lang="zh-CN" hidden>
+
+    <h1>UniLab: 面向机器人强化学习的异构训练架构——超越GPU主导范式</h1>
+
+    <div class="author-block">
+      <div class="authors">
+        Yufei Jia<sup>1*</sup>, Zhanxiang Cao<sup>2,3*</sup>, Mingrui Yu<sup>1*</sup>, Heng Zhang<sup>4*</sup>, Shenyu Chen<sup>5*</sup>, Dixuan Jiang<sup>6*</sup>,
+        Meng Li<sup>7</sup>, Xiaofan Li<sup>7</sup>, Yiyang Liu<sup>1</sup>, Junzhe Wu<sup>1</sup>, Zheng Li<sup>11</sup>, XiLin Fang<sup>8</sup>,
+        Ting-Yu Tsui<sup>1</sup>, Shengcheng Fu<sup>9,3</sup>, Haoyang Li<sup>2,3</sup>, Anqi Wang<sup>10</sup>, Zifan Wang<sup>11</sup>, Dongjie Zhu<sup>1</sup>,
+        Chenyu Cao<sup>12</sup>, Zhenbiao Huang<sup>13</sup>, Ziang Zheng<sup>1</sup>, Jie Lu<sup>14</sup>, Xin Ma<sup>15</sup>, Zhengyang Wei<sup>15</sup>,
+        Xiang Zhao<sup>4</sup>, Tianyue Zhan<sup>2,3</sup>, Ye He<sup>16</sup>, Yuxiang Chen<sup>17</sup>, Yizhou Jiang<sup>1</sup>, Yue Li<sup>10</sup>,
+        Haizhou Ge<sup>1</sup>, Yuhang Dong<sup>18</sup>, Fan Jia<sup>19</sup>, Ziheng Zhang<sup>19</sup>, Meng Zhang<sup>19</sup>, Xiwa Deng<sup>4</sup>,
+        Zhixing Chen<sup>1</sup>, Hanyang Shao<sup>10</sup>, Chenxin Dong<sup>19</sup>, Yixuan Li<sup>6</sup>, Yizhi Chen<sup>9,3</sup>,
+        Bokui Chen<sup>1</sup>, Kaifeng Zhang<sup>20</sup>, Hanqing Cui<sup>4</sup>, Yusen Qin<sup>21</sup>, Ruqi Huang<sup>1</sup>,
+        Lei Han<sup>10†</sup>, Tiancai Wang<sup>19†</sup>, Xiang Li<sup>1†</sup>, Yue Gao<sup>2,3†</sup>, Guyue Zhou<sup>1†</sup>
+      </div>
+      <div class="affiliations">
+        <sup>1</sup>清华大学, <sup>2</sup>上海交通大学, <sup>3</sup>上海智能技术研究院, <sup>4</sup>Motphys, <sup>5</sup>哈尔滨工业大学(深圳), <sup>6</sup>北京理工大学, <sup>7</sup>东北大学, <sup>8</sup>南方科技大学, <sup>9</sup>天津大学, <sup>10</sup>DISCOVER Robotics, <sup>11</sup>香港科技大学(广州),
+        <sup>12</sup>Galbot, <sup>13</sup>新加坡国立大学, <sup>14</sup>武汉理工大学, <sup>15</sup>湖北工业大学, <sup>16</sup>AMD, <sup>17</sup>南京大学, <sup>18</sup>浙江大学, <sup>19</sup>Dexmal, <sup>20</sup>Sharpa, <sup>21</sup>地平线
+      </div>
+      <div class="notes">* 核心贡献者 † 指导 通讯作者: Yufei Jia &lt;jyf23@mails.tsinghua.edu.cn&gt;</div>
+    </div>
+    <p class="keywords"><strong>关键词：</strong>机器人强化学习、系统、异构训练</p>
+
+    <div class="external-links">
+      <a href="https://unilabsim.github.io" target="_blank" rel="noopener">项目主页</a>
+      <a href="https://github.com/unilabsim/UniLab" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://paper2gal.com" target="_blank" rel="noopener" class="p2g-btn" onclick="var t=document.createElement('textarea');t.value='537e0fa9-d60a-4aff-bf15-c8a51a0f6cd0';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);this.querySelector('.p2g-status').textContent='UUID 已复制！'">Paper2GAL <span class="p2g-status"></span></a>
+
+    </div>
+
+<!-- PLACEHOLDER_TOC_ZH -->
+    <nav class="toc" aria-label="目录">
+      <div class="toc-title">目录</div>
+      <ol>
+        <li class="toc-l2"><a href="#zh-abstract">摘要</a></li>
+        <li class="toc-l2"><a href="#zh-section-1">1. 引言</a></li>
+        <li class="toc-l2"><a href="#zh-section-2">2. 相关工作</a></li>
+        <li class="toc-l3"><a href="#zh-section-2-1">2.1 GPU驻留机器人学习</a></li>
+        <li class="toc-l3"><a href="#zh-section-2-2">2.2 GPU仿真的系统经验</a></li>
+        <li class="toc-l3"><a href="#zh-section-2-3">2.3 CPU并行环境执行</a></li>
+        <li class="toc-l3"><a href="#zh-section-2-4">2.4 基于回放的机器人控制加速</a></li>
+        <li class="toc-l2"><a href="#zh-section-3">3. UniLab 架构</a></li>
+        <li class="toc-l3"><a href="#zh-section-3-1">3.1 设计目标与需求</a></li>
+        <li class="toc-l3"><a href="#zh-section-3-2">3.2 执行架构</a></li>
+        <li class="toc-l3"><a href="#zh-section-3-3">3.3 CPU物理后端与任务接口</a></li>
+        <li class="toc-l2"><a href="#zh-section-4">4. 实验</a></li>
+        <li class="toc-l3"><a href="#zh-section-4-1">4.1 实验设置</a></li>
+        <li class="toc-l3"><a href="#zh-section-4-2">4.2 CPU仿真吞吐</a></li>
+        <li class="toc-l3"><a href="#zh-section-4-3">4.3 端到端效率</a></li>
+        <li class="toc-l3"><a href="#zh-section-4-4">4.4 灵巧手内旋转</a></li>
+        <li class="toc-l3"><a href="#zh-section-4-5">4.5 跨平台验证</a></li>
+        <li class="toc-l2"><a href="#zh-section-5">5. 结论</a></li>
+        <li class="toc-l2"><a href="#zh-section-6">6. 讨论</a></li>
+        <li class="toc-l2"><a href="#zh-section-7">7. 局限性</a></li>
+        <li class="toc-l2"><a href="#zh-acknowledgments">致谢</a></li>
+        <li class="toc-l2"><a href="#zh-references">参考文献</a></li>
+      </ol>
+    </nav>
+
+<!-- CONTENT_ZH_START -->
+
+    <figure>
+      <img src="assets/figures/teaser.png" alt="UniLab 代表性机器人控制任务">
+      <figcaption><strong>图 1：</strong>UniLab 中的代表性机器人控制任务；"Uni"意为统一的跨平台训练。预览图由 MotrixSim 渲染。</figcaption>
+    </figure>
+
+    <h2 id="zh-abstract"><a class="section-link" href="#zh-abstract">#</a>摘要</h2>
+    <p>
+      当代机器人控制中的 simulation-based RL 训练越来越围绕 GPU 驻留仿真组织：物理仿真、rollout 采集和学习被放在同一条 GPU-centric 执行路径上。这一范式显著提升了训练速度，也逐渐形成一种默认认知：高效训练需要将物理仿真驻留在 GPU 上。本文重新审视这一认知。我们的观点是，在 simulation-dominated 的机器人控制训练中，本质问题不是物理仿真位于哪种处理器上，而是仿真吞吐、策略学习和运行时同步能否组成高效的端到端闭环。
+    </p>
+    <p>
+      我们提出 <strong>UniLab</strong>，一种 CPU 仿真 / GPU 学习的异构训练架构，通过统一运行时解耦 CPU 并行仿真与 GPU 策略更新，并协调数据移动、缓冲与同步。UniLab 被实现为完整且可扩展的训练系统，接入 MuJoCoUni 和 MotrixSim CPU 批量物理后端，支持 PPO、FastSAC、FlashSAC 和 APPO。在代表性的 simulation-based 机器人控制任务上，UniLab 在相同硬件配置下实现了 $3\text{--}10\times$ 的端到端训练效率提升，同时减少对 NVIDIA CUDA 软件栈的依赖，并支持 Apple macOS 平台以及 AMD ROCm 和 Intel XPU 加速后端上的跨平台执行。
+    </p>
+    <p>
+      结果表明，GPU 仿真是高效训练的一条有效路径，但不是必要条件，从而拓宽了机器人 RL 训练可选择的实际系统路径。项目主页：<a href="https://unilabsim.github.io">https://unilabsim.github.io</a>。
+    </p>
+
+    <h2 id="zh-section-1"><a class="section-link" href="#zh-section-1">#</a>1. 引言</h2>
+    <p>
+      训练基础设施已经成为 simulation-based 机器人 RL 研究效率的一阶因素：更快训练降低单次实验的 wall-clock 成本，缩短系统与算法迭代周期，并扩大现实硬件预算下可探索的任务范围。近年的主流答案非常清晰：将物理仿真、rollout 采集和学习尽量放在 GPU-centric 执行路径上；Isaac Gym、Isaac Lab、MuJoCo Playground、ManiSkill3 和 Genesis 等系统表明，大规模 GPU 驻留环境并行能够显著加速机器人控制训练。这一成功塑造了当前社区默认认知：高效训练应围绕 GPU 驻留物理组织，并由此更紧密地绑定到较窄的一组 GPU 驻留软件环境。
+    </p>
+    <p>
+      但机器人 RL 训练是由数据生成、策略更新和同步约束组成的闭环系统，而不只是 simulator benchmark。在 simulation-dominated 任务中，端到端效率取决于仿真吞吐、learner 利用率、collector/learner 同步、数据移动与缓冲开销，以及硬件是否分配给真正限制 wall-clock 的环节。因此，physics 是否在 GPU 上只是更大系统组织问题中的一个设计选择。
+    </p>
+    <p>
+      GPU 驻留物理之外也存在高吞吐环境执行路径。通用 RL 系统已经广泛使用 CPU 侧向量化或批量化环境执行，机器人 RL 中也存在 CPU 分布式或 CPU 并行仿真的先例。算法数据依赖进一步影响这种组织方式：PPO 的 on-policy 更新保留最强的 rollout/update 同步约束；APPO 在 on-policy 附近允许采样与学习重叠；FastSAC 和 FlashSAC 等 off-policy 方法进一步放松每次更新对最新策略轨迹的依赖。本文关注的系统问题是：CPU 侧批量刚体仿真、GPU 侧策略学习和二者之间的运行时协调能否组成高效的端到端训练路径。
+    </p>
+    <p>
+      本文直接研究这一问题：在 simulation-based 机器人控制训练中，高效训练是否必须依赖 GPU 驻留仿真？我们的论点是，在 simulation-dominated 机器人控制训练中，关键需求是高吞吐且协调良好的 simulation-learning 执行，而不是 GPU 驻留仿真本身。
+    </p>
+    <p>
+      我们提出 <strong>UniLab</strong>，一种 CPU 仿真 / GPU 学习的异构训练架构。CPU 侧通过 MuJoCoUni 和 MotrixSim 后端执行并行批量刚体仿真与数据生成，GPU 侧负责策略和价值学习，统一运行时协调数据移动、缓冲和同步。UniLab 是一种训练系统组织方式，而不是新的策略优化算法；其实现是完整且可扩展的训练系统，同一框架支持 PPO、FastSAC、FlashSAC 和 APPO。
+    </p>
+    <p>
+      在代表性机器人控制仿真基准上，UniLab 在相同单 GPU/单 CPU 工作站上实现了 $3\text{--}10\times$ 的端到端训练效率提升，同时减少对 NVIDIA CUDA 软件栈的依赖并支持 Apple macOS、AMD ROCm 和 Intel XPU 后端。本文贡献有三点：
+    </p>
+    <ul class="contributions">
+      <li><strong>系统视角。</strong>我们将高效机器人 RL 训练重新表述为 simulation-learning 闭环的系统组织问题，而不是 GPU 驻留物理的必然结果。</li>
+      <li><strong>异构训练架构。</strong>我们提出 UniLab，通过统一运行时连接 CPU 批量物理后端、GPU learner、数据缓冲和参数同步，并在同一框架中支持 PPO、FastSAC、FlashSAC 和 APPO。</li>
+      <li><strong>端到端证据。</strong>我们在多类机器人本体、控制负载和实用算法上展示 $3\text{--}10\times$ wall-clock 收益，并给出跨 macOS、ROCm 和 XPU 的执行证据。</li>
+    </ul>
+
+    <h2 id="zh-section-2"><a class="section-link" href="#zh-section-2">#</a>2. 相关工作</h2>
+
+    <h3 id="zh-section-2-1"><a class="section-link" href="#zh-section-2-1">#</a>2.1 GPU驻留机器人学习</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="table-caption"><strong>表 1：</strong>代表性机器人 RL 训练系统。</caption>
+        <thead>
+          <tr><th>系统</th><th>物理引擎</th><th>批量执行</th><th>耦合方式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>IsaacGym</code></td><td>PhysX</td><td>GPU-C</td><td>GPU-sync</td></tr>
+          <tr><td><code>IsaacLab</code></td><td>PhysX</td><td>GPU-C</td><td>GPU-sync</td></tr>
+          <tr><td><code>Genesis</code></td><td>Taichi</td><td>GPU-C/M/R</td><td>GPU-sync</td></tr>
+          <tr><td><code>MJP</code></td><td>MJX</td><td>GPU-C</td><td>GPU-sync</td></tr>
+          <tr><td><code>MjLab</code></td><td>MJWarp</td><td>GPU-C</td><td>GPU-sync</td></tr>
+          <tr><td><strong>UniLab</strong></td><td>MJU/Mtx</td><td>CPU</td><td>H-async/sync</td></tr>
+        </tbody>
+      </table>
+      <p class="table-caption" style="font-size:0.82em"><em>注：</em>GPU-C/M/R: 基于 CUDA/Metal/ROCm 的 GPU 批量物理。GPU-sync: 同步 GPU 仿真-学习；H-async/sync: CPU 仿真 + GPU 学习。</p>
+    </div>
+    <p>近年来，高效机器人 RL 训练的主流系统路径是将物理仿真、rollout 采集和学习放在 GPU-centric 执行路径上。MuJoCo 提供了广泛使用的控制仿真基础，而 Isaac Gym、Isaac Lab、MuJoCo Playground、ManiSkill3 和 Genesis 等 GPU 加速栈使大规模环境并行成为常规实践。</p>
+
+    <h3 id="zh-section-2-2"><a class="section-link" href="#zh-section-2-2">#</a>2.2 GPU仿真的系统经验</h3>
+    <p>GPU 驻留系统的核心经验是把快速物理执行与紧耦合的 rollout 采集和 learner 更新组织在一起。对于 PPO 等 on-policy 方法，这种组织方式很好地匹配同步批量 rollout/update 循环。本文继承这一系统经验，但将训练系统组织原则与具体硬件路径分开：高效训练需要低开销的数据生成、学习和同步，而 GPU kernel 更擅长规则、密集和静态形状的执行；动态接触集合、稀疏交互、碰撞检测、接触求解和约束处理会给这种执行模型带来压力。</p>
+
+    <h3 id="zh-section-2-3"><a class="section-link" href="#zh-section-2-3">#</a>2.3 CPU并行环境执行</h3>
+    <p>GPU 驻留物理之外也存在高吞吐环境执行路径。在通用 RL 中，EnvPool、RLlib、Tianshou 和 PufferLib 等系统已经将 CPU 侧向量化、批量化或并行 rollout 采集作为核心组件。机器人 RL 中也有 CPU 分布式或 CPU 并行仿真的先例。这些工作说明 CPU 环境并行一直可行；UniLab 进一步检验的是，在相同硬件设置下，现代 CPU 批量仿真与 GPU learner 是否能通过低开销运行时形成高效端到端训练路径。</p>
+
+    <h3 id="zh-section-2-4"><a class="section-link" href="#zh-section-2-4">#</a>2.4 基于回放的机器人控制加速</h3>
+    <p>算法的数据依赖进一步影响系统组织。PPO 是许多大规模机器人训练工作负载中的实用默认选项，但其 on-policy 更新保留 rollout 生成与 learner 更新之间的强同步约束。SAC 和 TD3 等 replay-based 方法能够复用过去经验，从算法层面放松每次更新对最新策略轨迹的依赖；FastTD3、FastSAC 和 FlashSAC 进一步展示了这种方向在高维机器人控制中的有效性。UniLab 研究与之互补的系统问题：当数据依赖被放松时，CPU 仿真与 GPU 学习如何通过运行时协调获得端到端 wall-clock 收益。</p>
+
+    <h2 id="zh-section-3"><a class="section-link" href="#zh-section-3">#</a>3. UniLab 架构</h2>
+    <p>本节给出 UniLab 的系统设计。该架构将 CPU 侧批量刚体仿真、GPU 侧策略/价值学习和统一运行时的数据路径协调作为一个端到端训练闭环来组织。</p>
+    <figure>
+      <img src="assets/figures/UniLab-System-Architecture.png" alt="UniLab 系统架构" loading="lazy">
+      <figcaption><strong>图 2：</strong>UniLab 系统架构。该图展示 CPU 侧批量物理仿真后端、统一运行时和 GPU learner 之间的数据、调度和参数同步路径。</figcaption>
+    </figure>
+
+    <h3 id="zh-section-3-1"><a class="section-link" href="#zh-section-3-1">#</a>3.1 设计目标与需求</h3>
+    <p>设计目标是在不依赖 GPU 驻留仿真的情况下提升完整 simulation-learning 循环的效率。UniLab 按硬件特性组织系统：CPU 生成大规模仿真数据，GPU 执行密集学习更新，运行时降低两侧协调成本。这一目标产生三个要求：</p>
+    <p><strong>CPU 侧仿真吞吐。</strong>CPU 侧批量刚体仿真必须提供足够吞吐，持续生成本文工作负载所需的数据。</p>
+    <p><strong>非阻塞 GPU 学习。</strong>GPU learner 应通过缓冲数据持续消费经验，而不是长期等待 rollout 生成。</p>
+    <p><strong>可控运行时开销。</strong>数据移动、缓冲和参数同步的开销必须足够低，避免异构拆分退化成阻塞式 handoff。</p>
+
+    <h3 id="zh-section-3-2"><a class="section-link" href="#zh-section-3-2">#</a>3.2 执行架构</h3>
+    <p>系统组织由三部分组成：<strong>CPU workers</strong> 生成 trajectories 或 transitions，<strong>GPU learner</strong> 执行策略与价值更新，<strong>统一运行时</strong>协调数据移动、缓冲、调度与参数同步。</p>
+    <p><strong>采集-更新时序与重叠。</strong>UniLab 在同一架构下支持同步和松耦合的采样-更新时序。标准 PPO 采用同步 rollout/update 循环；APPO 实现遵循异步 on-policy 形式，collector 将固定时长 rollout 写入共享 ring buffer，同时继续推进下一个 rollout；learner 消费可用 rollout 并在 GPU 上执行 V-trace correction 和 PPO-style 更新。FastSAC 和 FlashSAC 使用 replay-based 时序：collector 将 transition batch 写入共享 replay buffer，learner 从 device batch 执行多次更新。</p>
+    <p><strong>运行时抽象。</strong>统一运行时使同步和松耦合执行共享同一系统栈，并通过显式接口连接机器人资产、任务配置、仿真后端和学习算法。</p>
+
+    <h3 id="zh-section-3-3"><a class="section-link" href="#zh-section-3-3">#</a>3.3 CPU物理后端与任务接口</h3>
+    <p><strong>批量 CPU 物理。</strong>UniLab 通过后端原生的批量环境执行实现 CPU 侧吞吐；CPU workers 以 batch 粒度并行推进环境并生成 trajectories 或 transitions。</p>
+    <p><strong>后端契约。</strong>当前系统在共享运行时契约下接入 MuJoCoUni 和 MotrixSim 两个实用 CPU 侧仿真后端。</p>
+    <p><strong>任务与随机化接口。</strong>该契约覆盖任务状态、动作、观测相关数据、reset 与 interval 随机化 hooks、地形上下文和回放能力。该设计将物理语义与训练吞吐分离；同一 learner binding 也可映射到 macOS、ROCm 和 XPU。</p>
+
+    <h2 id="zh-section-4"><a class="section-link" href="#zh-section-4">#</a>4. 实验</h2>
+    <p>本节评估三个问题：CPU 仿真是否提供足够吞吐，CPU 仿真 / GPU 学习是否提升端到端 wall-clock 效率，以及结果是否跨任务家族和算法保持稳健。</p>
+
+    <h3 id="zh-section-4-1"><a class="section-link" href="#zh-section-4-1">#</a>4.1 实验设置</h3>
+    <p>默认比较使用主 Linux 平台上的相同硬件配置：一块 NVIDIA RTX 4090 GPU、一颗 AMD Ryzen 9 9950X3D CPU，以及 64GB 4800 MT/s 内存。任务覆盖 locomotion、motion tracking、manipulation 和 manipulation-locomotion，以及四足、轮足、人形和灵巧手本体。算法按同步约束组织：PPO（严格同步）、APPO（可重叠的 near-on-policy）、FastSAC/FlashSAC（replay-based producer-consumer）。</p>
+
+    <h3 id="zh-section-4-2"><a class="section-link" href="#zh-section-4-2">#</a>4.2 CPU仿真吞吐能否满足机器人RL需求？</h3>
+    <p>在常见机器人 RL 训练设置下，CPU 物理并不必然低于 GPU 仿真吞吐；在复杂接触和灵巧手操作等负载中，CPU 批量仿真的相对优势更为明显。批量 CPU simulation 能够提供异构执行所需的 simulator-side capacity。</p>
+    <figure>
+      <img src="assets/figures/Physics_step_over_backend.png" alt="CPU 仿真吞吐" loading="lazy">
+      <figcaption><strong>图 3：</strong>代表性机器人控制场景中的 CPU 仿真吞吐。</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="table-caption"><strong>表 2：</strong>CPU 环境步进吞吐（$10^3$ 步/秒），按任务和芯片分类。</caption>
+        <thead>
+          <tr>
+            <th rowspan="2">芯片</th>
+            <th colspan="2" style="text-align:center">Go2</th>
+            <th colspan="2" style="text-align:center">G1</th>
+            <th colspan="2" style="text-align:center">灵巧手</th>
+          </tr>
+          <tr>
+            <th>MJ</th><th>Motrix</th>
+            <th>MJ</th><th>Motrix</th>
+            <th>MJ</th><th>Motrix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>A18 Pro</td><td>55.7</td><td>122.9</td><td>28.4</td><td>18.1</td><td>183.9</td><td>134.1</td></tr>
+          <tr><td>M5 Max</td><td>288.0</td><td>797.8</td><td>178.8</td><td>127.7</td><td>1118.4</td><td>982.9</td></tr>
+          <tr><td>R9-8945HX</td><td>246.2</td><td>704.2</td><td>154.6</td><td>113.6</td><td>434.1</td><td>542.2</td></tr>
+          <tr><td>TR-9980X</td><td>915.9</td><td>2662.7</td><td>517.9</td><td>410.4</td><td>1991.5</td><td>2622.6</td></tr>
+          <tr><td>i7-11800H</td><td>82.1</td><td>162.0</td><td>34.7</td><td>23.8</td><td>176.8</td><td>151.6</td></tr>
+          <tr><td>Xeon 8558</td><td>1002.4</td><td>847.2</td><td>424.6</td><td>379.5</td><td>2566.3</td><td>397.7</td></tr>
+        </tbody>
+      </table>
+      <p class="table-caption" style="font-size:0.82em"><em>注：</em>数值单位为 $10^3$ 环境步/秒；MJ = MuJoCoUni 后端。</p>
+    </div>
+
+    <h3 id="zh-section-4-3"><a class="section-link" href="#zh-section-4-3">#</a>4.3 CPU仿真/GPU学习能否提升端到端效率？</h3>
+    <p>在 CPU 侧吞吐足以支撑严格同步 PPO 后，关键问题转向异构组织能否在更松耦合的数据依赖中转化为端到端收益。通过运行时解耦 learner 和 collector 后，这些较松耦合设置在多个机器人控制任务上取得了 $3\text{--}10\times$ 的端到端训练效率提升。</p>
+    <figure>
+      <img src="assets/figures/training_efficiency.png" alt="端到端训练效率" loading="lazy">
+      <figcaption><strong>图 4：</strong>代表性机器人控制任务上的端到端训练效率。代表性加速比：G1 Flip 为 $3.3\times$，G1 Walk Flat 为 $8.4\times$，G1 Motion Tracking 为 $11.0\times$。</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/figures/training_cycle_ablation.png" alt="训练周期放置消融" loading="lazy">
+      <figcaption><strong>图 5：</strong>训练周期放置消融。Holosoma 是本文所用 FastSAC 代码库，MjWarp 是其 MuJoCo Warp 后端。该图比较一个 learner cycle 内 simulation collection 和 learning 的执行位置。</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/figures/deployment.png" alt="真机实验概览" loading="lazy">
+      <figcaption><strong>图 6：</strong>六个机器人真机任务概览。</figcaption>
+    </figure>
+
+    <h3 id="zh-section-4-4"><a class="section-link" href="#zh-section-4-4">#</a>4.4 灵巧手内旋转作为系统压力测试</h3>
+    <p>SharpaWaveHand 手内旋转补充了 locomotion 和 motion tracking 之外的接触密集证据。在该任务上，CPU MuJoCo 版本训练效果更好，UniLab 也能在更短 wall-clock 下得到更强的 HORA teacher。该任务使用 22-DOF 触觉手旋转随机自由物体，展示 UniLab 在灵巧手 teacher 训练中对高密度仿真、稳定学习和不同同步约束的支持。</p>
+
+    <h3 id="zh-section-4-5"><a class="section-link" href="#zh-section-4-5">#</a>4.5 跨平台验证</h3>
+    <p>最后，我们报告 Apple macOS、AMD ROCm 和 Intel XPU 结果，以证明该异构组织方式在单一 CUDA-centric 设置之外仍具备实用可训练性。跨平台执行是 UniLab 接口设计带来的实际结果。</p>
+    <figure>
+      <img src="assets/figures/platform_reward.png" alt="跨平台训练" loading="lazy">
+      <figcaption><strong>图 7：</strong>代表性设备上的跨平台训练概览。</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="table-caption"><strong>表 3：</strong>Wall-clock 训练时间（分钟）。</caption>
+        <thead>
+          <tr><th>设备</th><th>FastSAC / G1 WBT</th><th>FastSAC / G1 Walk</th><th>FlashSAC / Go2 Joy.</th><th>PPO / G1 Flip</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>RTX 4090（基线）</td><td>58.8</td><td>18.3</td><td>6.0</td><td>109.0</td></tr>
+          <tr><td>RTX 4090 + AMD 9950X3D</td><td>18.5</td><td>3.0</td><td>1.1</td><td>16.4</td></tr>
+          <tr><td>AMD 8060S + AMD AI MAX 395</td><td>33.6</td><td>9.4</td><td>4.2</td><td>19.6</td></tr>
+          <tr><td>M5 Max</td><td>75.0</td><td>18.8</td><td>4.5</td><td>16.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="zh-section-5"><a class="section-link" href="#zh-section-5">#</a>5. 结论</h2>
+    <p>本文提出 UniLab，一种 CPU 仿真 / GPU 学习的异构机器人 RL 训练架构。通过统一运行时协调数据移动、缓冲和同步，UniLab 在多类机器人本体、控制负载和实用算法上实现了 $3\text{--}10\times$ 的端到端训练效率提升，同时减少对 NVIDIA CUDA 软件栈的依赖并支持 Apple macOS、AMD ROCm 和 Intel XPU 后端。结果表明，高效训练依赖高吞吐且协调良好的 simulation-learning 执行，而不必要求物理驻留在 GPU 上；因此，UniLab 构成了一个系统性反例，说明高效训练的设计空间比当前 GPU-centric 默认实践所暗示的更宽。</p>
+
+    <h2 id="zh-section-6"><a class="section-link" href="#zh-section-6">#</a>6. 讨论</h2>
+    <p>本文并不主张 GPU 驻留仿真已经过时；当 simulator 吞吐不再是主导瓶颈，或更大的加速器密集配置更合适时，GPU 仿真仍可能更优。UniLab 只是扩展了 simulation-dominated 机器人控制的设计空间。</p>
+    <p>GPU-centric 栈的速度来自两个相互配合的设计：simulation、rollout 采集和学习共享低开销执行路径，同时物理后端被组织成适合 GPU 的大规模并行计算。前者是训练系统组织原则，后者只是实现它的一条硬件路径。因此，本文挑战的不是 GPU simulator 的价值，而是"高效机器人 RL 训练必须采用 GPU 驻留物理"这一必要性判断。</p>
+
+    <h2 id="zh-section-7"><a class="section-link" href="#zh-section-7">#</a>7. 局限性</h2>
+    <p>当前工作的局限主要来自三个假设。第一，UniLab 最适合 simulation-dominated、且仿真与学习可有效解耦的训练；在严格同步流程或视觉主导的任务中，CPU/GPU 解耦可能无法隐藏主要开销。第二，本文评估的是受控单 CPU/单 GPU 设置下的端到端训练效率，而不是极端并行规模下的绝对峰值吞吐。第三，当前实现主要覆盖刚体机器人控制，不涉及可变形物体、软体或流体。未来工作应把同一运行时分析扩展到视觉主导任务、更大规模系统和非刚体物理。</p>
+
+    <h2 id="zh-acknowledgments"><a class="section-link" href="#zh-acknowledgments">#</a>致谢</h2>
+    <p>感谢 Apple 和 AMD 提供用于开发和评测的硬件平台，并协助平台适配。感谢 UniLab 早期用户以及清华大学 2026 年春季学期深度强化学习课程同学的使用和反馈。</p>
+
+    <h2 id="zh-references"><a class="section-link" href="#zh-references">#</a>参考文献</h2>
+    <details>
+      <summary>点击展开参考文献（33 条）</summary>
+      <div class="details-content">
+        <ol class="references">
+          <li id="zh-ref-1">V. Makoviychuk, L. Wawrzyniak, Y. Guo, M. Lu, K. Storey, M. Macklin, D. Hoeller, N. Rudin, A. Allshire, A. Handa, et al. Isaac Gym: High performance GPU-based physics simulation for robot learning. <em>arXiv preprint arXiv:2108.10470</em>, 2021.</li>
+          <li id="zh-ref-2">M. Mittal, P. Roth, J. Tigue, A. Richard, O. Zhang, P. Du, A. Serrano-Mu&ntilde;oz, X. Yao, R. Zurbr&uuml;gg, N. Rudin, et al. Isaac Lab: A GPU-accelerated simulation framework for multi-modal robot learning. <em>arXiv preprint arXiv:2511.04831</em>, 2025.</li>
+          <li id="zh-ref-3">K. Zakka, B. Tabanpour, Q. Liao, M. Haiderbhai, S. Holt, J. Y. Luo, A. Allshire, E. Frey, K. Sreenath, L. A. Kahrs, et al. MuJoCo Playground. <em>arXiv preprint arXiv:2502.08844</em>, 2025.</li>
+          <li id="zh-ref-4">S. Tao, F. Xiang, A. Shukla, Y. Qin, X. Hinrichsen, X. Yuan, C. Bao, X. Lin, Y. Liu, T. Chan, et al. ManiSkill3: GPU parallelized robotics simulation and rendering for generalizable embodied AI. <em>Robotics: Science and Systems</em>, 2025.</li>
+          <li id="zh-ref-5">Genesis Authors. Genesis: A generative and universal physics engine for robotics and beyond, December 2024.</li>
+          <li id="zh-ref-6">J. Weng, M. Lin, S. Huang, B. Liu, D. Makoviichuk, V. Makoviychuk, Z. Liu, Y. Song, T. Luo, Y. Jiang, et al. EnvPool: A highly parallel reinforcement learning environment execution engine. <em>NeurIPS</em>, 35:22409&ndash;22421, 2022.</li>
+          <li id="zh-ref-7">Z. Wu, E. Liang, M. Luo, S. Mika, J. E. Gonzalez, and I. Stoica. RLlib Flow: Distributed reinforcement learning is a dataflow problem. <em>NeurIPS</em>, 2021.</li>
+          <li id="zh-ref-8">J. Weng, H. Chen, D. Yan, K. You, A. Duburcq, M. Zhang, Y. Su, H. Su, and J. Zhu. Tianshou: A highly modularized deep reinforcement learning library. <em>JMLR</em>, 23(267):1&ndash;6, 2022.</li>
+          <li id="zh-ref-9">J. Suarez. PufferLib 2.0: Reinforcement learning at 1M steps/s. <em>Reinforcement Learning Journal</em>, 6:1378&ndash;1388, 2025.</li>
+          <li id="zh-ref-10">I. Akkaya, M. Andrychowicz, M. Chociej, M. Litwin, B. McGrew, A. Petron, A. Paino, M. Plappert, G. Powell, R. Ribas, et al. Solving Rubik's cube with a robot hand. <em>arXiv preprint arXiv:1910.07113</em>, 2019.</li>
+          <li id="zh-ref-11">Y. Kim, H. Oh, J. Lee, J. Choi, G. Ji, M. Jung, D. Youm, and J. Hwangbo. Not only rewards but also constraints: Applications on legged robot locomotion. <em>IEEE Transactions on Robotics</em>, 40:2984&ndash;3003, 2024.</li>
+          <li id="zh-ref-12">O. Pearce. Exploring utilization options of heterogeneous architectures for multi-physics simulations. <em>Parallel Computing</em>, 87:35&ndash;45, 2019.</li>
+          <li id="zh-ref-13">J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov. Proximal policy optimization algorithms. <em>arXiv preprint arXiv:1707.06347</em>, 2017.</li>
+          <li id="zh-ref-14">T. Haarnoja, A. Zhou, P. Abbeel, and S. Levine. Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor. <em>ICML</em>, pages 1861&ndash;1870, 2018.</li>
+          <li id="zh-ref-15">Y. Jia and J. Wu. MuJoCoUni: Persistent batched runtime primitives for MuJoCo. <em>arXiv preprint arXiv:2605.24922</em>, 2026.</li>
+          <li id="zh-ref-16">Motphys Team. MotrixSim: A physics simulation engine for robotics and embodied AI, 2026.</li>
+          <li id="zh-ref-17">C. D. Freeman, E. Frey, A. Raichuk, S. Girgin, I. Mordatch, and O. Bachem. Brax &ndash; a differentiable physics engine for large scale rigid body simulation. <em>arXiv preprint arXiv:2106.13281</em>, 2021.</li>
+          <li id="zh-ref-18">J. Liang, V. Makoviychuk, A. Handa, N. Chentanez, M. Macklin, and D. Fox. GPU-accelerated robotic simulation for distributed reinforcement learning. <em>CoRL</em>, pages 270&ndash;282, 2018.</li>
+          <li id="zh-ref-19">E. Todorov, T. Erez, and Y. Tassa. MuJoCo: A physics engine for model-based control. <em>IROS</em>, pages 5026&ndash;5033, 2012.</li>
+          <li id="zh-ref-20">J. Hwangbo, J. Lee, A. Dosovitskiy, D. Bellicoso, V. Tsounis, V. Koltun, and M. Hutter. Learning agile and dynamic motor skills for legged robots. <em>Science Robotics</em>, 4(26):eaau5872, 2019.</li>
+          <li id="zh-ref-21">G. B. Margolis and P. Agrawal. Walk these ways: Tuning robot control for generalization with multiplicity of behavior. <em>CoRL</em>, pages 22&ndash;31, 2023.</li>
+          <li id="zh-ref-22">G. B. Margolis, G. Yang, K. Paigwar, T. Chen, and P. Agrawal. Rapid locomotion via reinforcement learning. <em>IJRR</em>, 43(4):572&ndash;587, 2024.</li>
+          <li id="zh-ref-23">Z. Wang, Y. Jia, L. Shi, H. Wang, H. Zhao, X. Li, J. Zhou, J. Ma, and G. Zhou. Arm-constrained curriculum learning for loco-manipulation of a wheel-legged robot. <em>IROS</em>, pages 10770&ndash;10776, 2024.</li>
+          <li id="zh-ref-24">T. He, J. Gao, W. Xiao, Y. Zhang, Z. Wang, J. Wang, Z. Luo, G. He, N. Sobanbab, C. Pan, et al. ASAP: Aligning simulation and real-world physics for learning agile humanoid whole-body skills. <em>arXiv preprint arXiv:2502.01143</em>, 2025.</li>
+          <li id="zh-ref-25">Z. Cao, L. Yan, Y. Zhang, S. Chen, J. Ma, T. Zhan, S. Fu, Y. Jia, C. Lu, and Y. Gao. HiWET: Hierarchical world-frame end-effector tracking for long-horizon humanoid loco-manipulation. <em>arXiv preprint arXiv:2602.06341</em>, 2026.</li>
+          <li id="zh-ref-26">S. Bharthulwar, S. Tao, and H. Su. Staggered environment resets improve massively parallel on-policy reinforcement learning. <em>NeurIPS</em>, 38:133342&ndash;133375, 2026.</li>
+          <li id="zh-ref-27">A. A. Shahid, Y. Narang, V. Petrone, E. Ferrentino, A. Handa, D. Fox, M. Pavone, and L. Roveda. Scaling population-based reinforcement learning with GPU accelerated simulation. <em>arXiv preprint</em>, 2024.</li>
+          <li id="zh-ref-28">S. Fujimoto, H. Hoof, and D. Meger. Addressing function approximation error in actor-critic methods. <em>ICML</em>, pages 1587&ndash;1596, 2018.</li>
+          <li id="zh-ref-29">Y. Seo, C. Sferrazza, H. Geng, M. Nauman, Z.-H. Yin, and P. Abbeel. FastTD3: Simple, fast, and capable reinforcement learning for humanoid control. <em>arXiv preprint arXiv:2505.22642</em>, 2025.</li>
+          <li id="zh-ref-30">Y. Seo, C. Sferrazza, J. Chen, G. Shi, R. Duan, and P. Abbeel. Learning sim-to-real humanoid locomotion in 15 minutes. <em>arXiv preprint arXiv:2512.01996</em>, 2025.</li>
+          <li id="zh-ref-31">D. Kim, Y. Lee, M. Park, K. Kim, I. Nahendra, T. Seno, S. Min, D. Palenicek, F. Vogt, D. Kragic, et al. FlashSAC: Fast and stable off-policy reinforcement learning for high-dimensional robot control. <em>arXiv preprint arXiv:2604.04539</em>, 2026.</li>
+          <li id="zh-ref-32">M. Luo, J. Yao, R. Liaw, E. Liang, and I. Stoica. IMPACT: Importance weighted asynchronous architectures with clipped target networks. <em>arXiv preprint arXiv:1912.00167</em>, 2019.</li>
+          <li id="zh-ref-33">Google DeepMind. MuJoCo Warp (MJWarp), 2026.</li>
+        </ol>
+      </div>
+    </details>
+
+  </article>
+
+  <footer class="site-footer">
+    <p>UniLab &copy; 2026 | <a href="https://unilabsim.github.io">Project Page</a></p>
+  </footer>
+
+</main>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<script src="script.js"></script>
+</body>
+</html>

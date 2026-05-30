@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuJoCoUni Paper</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#f8fafc;--paper:#fff;--ink:#111827;--muted:#4b5563;--line:#d9e2ec;--accent:#0f766e}
+:root[data-theme="dark"]{--bg:#0b1120;--paper:#111827;--ink:#e5e7eb;--muted:#a7b0c0;--line:#2d3748;--accent:#5eead4}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.72 Georgia,serif}
+.page{max-width:960px;margin:0 auto;padding:40px 24px 80px;background:var(--paper);min-height:100vh}
+.controls{position:sticky;top:12px;z-index:20;display:flex;align-items:center;justify-content:flex-end;padding:8px 14px;margin:0 0 16px;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,0.08);border-radius:10px}
+:root[data-theme="dark"] .controls{background:rgba(22,27,34,0.92);border-color:rgba(255,255,255,0.08)}
+.controls button{border:none;background:transparent;padding:6px 16px;border-radius:6px;cursor:pointer;font:500 14px/1 system-ui,sans-serif;color:var(--muted);transition:all 0.2s}
+.controls button.active{background:var(--ink);color:var(--paper)}
+.controls button:hover:not(.active){color:var(--ink)}
+.paper-switch-btn{margin-right:auto;border:1px solid var(--line);border-radius:6px;padding:6px 14px;font:600 13px/1 system-ui,sans-serif;color:var(--ink);text-decoration:none;transition:all 0.2s}
+.paper-switch-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);text-decoration:none}
+.lang-group{display:flex;gap:2px;background:var(--bg);border-radius:7px;padding:2px}
+.controls button.active{background:var(--ink);color:var(--paper)}
+.lang-pane[hidden]{display:none!important}
+h1{font:800 38px/1.15 system-ui,sans-serif;margin:0 0 6px;text-align:center}
+h1 .sub{display:block;font-size:18px;font-weight:600;color:var(--muted);margin-top:6px}
+.authors{text-align:center;color:var(--muted);font:400 16px/1.6 system-ui,sans-serif;margin:8px 0}
+.links{display:flex;gap:8px;justify-content:center;margin:12px 0 24px}
+.links a{padding:6px 14px;border:1px solid var(--line);border-radius:6px;font:600 13px/1 system-ui,sans-serif;color:var(--ink);text-decoration:none}
+.abstract{margin:20px 0;padding:16px 20px;border-left:4px solid var(--accent);background:var(--bg);border-radius:0 6px 6px 0;font-size:.95em}
+.abstract-title{font:800 14px/1 system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+h2{font:800 24px/1.25 system-ui,sans-serif;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font:700 18px/1.3 system-ui,sans-serif;margin:24px 0 10px}
+code{font-family:"Fira Code",Consolas,monospace;font-size:.88em;padding:1px 5px;border-radius:3px;background:var(--bg)}
+figure{margin:20px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+figcaption{font:400 13px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:8px}
+.fig-row{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.fig-row figure{margin:0;flex:1;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:.9em;margin:16px 0}
+thead{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+thead th{padding:8px 10px;text-align:left;font:700 .93em system-ui,sans-serif;background:var(--bg)}
+tbody td{padding:6px 10px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+caption{font:400 13px/1.5 system-ui,sans-serif;color:var(--muted);caption-side:bottom;text-align:center;padding:8px 0 0}
+details{margin:24px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+summary{cursor:pointer;padding:12px 16px;font:700 1em system-ui,sans-serif;color:var(--accent)}
+.ref-list{list-style:none;padding:0;margin:12px 16px}
+.ref-list li{margin:8px 0;font-size:.88em;line-height:1.5}
+.ref-list .ref-id{font-weight:700;color:var(--accent);margin-right:4px}
+@media(max-width:720px){body{font-size:16px}h1{font-size:28px}.fig-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="page">
+
+<div class="controls">
+  <a href="index.html" class="paper-switch-btn">UniLab Paper</a>
+  <div class="lang-group">
+    <button id="lang-en" class="active">English</button>
+    <button id="lang-zh">中文</button>
+  </div>
+  <button id="theme-toggle">☾ Dark</button>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<article id="article-en" class="lang-pane" lang="en">
+
+<h1>MuJoCoUni<span class="sub">Persistent Batched Runtime Primitives for MuJoCo</span></h1>
+<p class="authors">Yufei Jia*, Junzhe Wu &mdash; Tsinghua University</p>
+<div class="links">
+  <a href="https://github.com/unilabsim/mujoco_uni" target="_blank">GitHub</a>
+  <a href="https://github.com/unilabsim/mujoco_uni_bench" target="_blank">Benchmarks</a>
+</div>
+
+<div class="abstract">
+  <div class="abstract-title">Abstract</div>
+  <p>We present MuJoCoUni, a downstream MuJoCo distribution for online robot learning and batched physics evaluation. Alongside the open-loop batched trajectory generation already provided by upstream <code>mujoco.rollout</code>, MuJoCoUni supplies runtime primitives for stateful environment execution. Its core object, <code>BatchEnvPool</code>, is a C++/pybind11 executor that owns per-environment <code>mjModel</code> copies, per-thread <code>mjData</code> workers, and an internal thread pool. It provides final-state-only short stepping, sparse reset, reset-lifecycle domain randomization, batched sensor forward evaluation without advancing dynamics, and batched Jacobian and height-field queries. The implementation is confined to the Python binding layer; MuJoCo's solver, contact model, integrator, and core source tree retain upstream semantics. This report describes the <code>BatchEnvPool</code> API, implementation boundary, relationship to <code>rollout</code>, and the validation and benchmark scripts shipped with <code>mujoco-uni</code> (<code>pip install mujoco-uni</code>).</p>
+</div>
+
+<h2 id="en-sec-1">1. Introduction</h2>
+<p>Robot-learning systems increasingly place the physics simulator inside the training loop. The runtime sends batched controls, advances a short time window, reads sensors and task state, and resets only terminated environments. MuJoCo already provides mature XML/MJB assets, sensors, contact solving, and debugging tools; when these fine-grained operations run at high frequency, interface overhead, object lifetime, and output shape directly affect training efficiency.</p>
+<p>GPU-resident simulators and GPU-oriented MuJoCo backends are important paths for efficient training. When a task also needs upstream CPU MuJoCo behavior for models, sensors, contact or constraint handling, or debugging, a CPU-side batched runtime provides a complementary route.</p>
+<p>Upstream MuJoCo already provides batched stepping through the official <code>mujoco.rollout</code> interface. It uses a C++ thread pool to run open-loop <code>mj_step</code> from many initial states and returns full state and sensor trajectories. Importantly, the persistence in <code>rollout</code> is limited to optional thread-pool reuse; environment models, data, state updates, reset semantics, and randomization lifecycles remain external to the call.</p>
+<p>Online robot RL also needs an environment-runtime interface. The runtime should preserve environments and model variants across calls, return only the final state after short stepping windows, and apply sparse reset with domain randomization for terminated environments. Observation and control computation further need batched sensor forward passes, site Jacobians, and local terrain-height queries without advancing dynamics.</p>
+<p>MuJoCoUni is a lightweight downstream distribution of MuJoCo with additions concentrated in the Python binding layer. Its core object, <code>BatchEnvPool</code>, creates per-environment <code>mjModel</code> copies, per-thread <code>mjData</code> workers, and an internal thread pool. It exposes <code>step</code>, <code>forward</code>, <code>reset</code>, <code>compute_site_jacobians</code>, and <code>sample_hfield_height</code>; MuJoCo's physics kernel and solver are unchanged.</p>
+<p>The contribution of this report is engineering-oriented. We describe the complementary relationship between MuJoCoUni and upstream <code>rollout</code>, present the persistent environment pool and reset/forward/query primitives, and summarize the repository scripts for numerical parity, field-patching tests, and micro-benchmarks.</p>
+
+<h2 id="en-sec-2">2. Related Work</h2>
+
+<h3 id="en-sec-2-1">2.1 Upstream MuJoCo Batching</h3>
+<p>The closest interface to MuJoCoUni is MuJoCo's upstream <code>mujoco.rollout</code> module. <code>rollout</code> generates open-loop trajectories from a batch of initial states and control sequences, supports single-threaded or thread-pool execution, and returns state and sensor arrays with shape <code>nbatch &times; nstep &times; dim</code>. The center of the <code>rollout</code> abstraction is "generate a full trajectory from input tensors"; the center of the MuJoCoUni abstraction is "maintain a repeatedly interactive environment pool."</p>
+<p><code>rollout</code> fits full-trajectory tasks such as planning, system identification, and trajectory optimization. <code>BatchEnvPool</code> is complementary when tasks need per-environment models to persist across calls, short steps to return only final states, sparse reset-time patches, or batched current-state queries.</p>
+
+<h3 id="en-sec-2-2">2.2 Vectorized Environment Runtimes</h3>
+<p>Vectorized environment runtimes organize many environments behind one interface and are a common engineering layer in RL systems. EnvPool demonstrates the value of moving environment execution into a high-performance C++ runtime, and robot benchmarks such as ManiSkill expose batched task interfaces. MotrixSim shows a systems route that combines CPU-parallel simulation with reinforcement-learning algorithms for robot policy training. MuJoCoUni occupies a lower-level position: it extends the MuJoCo binding layer for systems that need the standard <code>mjModel</code> workflow, persistent model pools, reset-time domain randomization, and batched physics queries.</p>
+
+<h3 id="en-sec-2-3">2.3 GPU-Resident Physics</h3>
+<p>Brax implements a vectorizable and differentiable physics kernel in JAX; MJX maps a subset of MuJoCo to JAX; Isaac Gym and Isaac Lab provide NVIDIA GPU-resident simulation through PhysX; Genesis and MuJoCo Warp also target GPU-side physics execution. These systems can provide high throughput at large parallel scales, but GPU paths typically require models, contact and constraint handling, and data layout to fit an accelerator-friendly execution model.</p>
+<p>MuJoCoUni takes a complementary route. It preserves MuJoCo CPU physics semantics and concentrates batched execution plus common robot-task queries in the C++ binding layer. It is not a replacement claim against GPU-resident simulation; it is a CPU-batched backend for MuJoCo workloads where feature coverage matters more than accelerator residency.</p>
+
+<h3 id="en-sec-2-4">2.4 Domain Randomization</h3>
+<p>Domain randomization is a basic technique for sim-to-real training and robust policy search. Standard MuJoCo Python workflows typically copy or mutate <code>mjModel</code> fields and call <code>mj_setConst</code> when required. MuJoCoUni moves common field patches into <code>BatchEnvPool.reset</code>, so sparse reset can handle both state reset and per-environment randomization.</p>
+
+<h3 id="en-sec-2-5">2.5 Evolutionary and Optimization Workloads</h3>
+<p>Evolutionary computing, neuroevolution, and model search also rely on large numbers of physics evaluations. MuJoCoUni's persistent model pools, model-variant initialization, and final-state return semantics fit workloads that evaluate many candidate bodies or controllers in parallel.</p>
+
+<h2 id="en-sec-3">3. System Design and API</h2>
+
+<figure>
+  <img src="mujocouni/fig_architecture.png" alt="MuJoCoUni architecture" loading="lazy">
+  <figcaption><strong>Architecture.</strong> BatchEnvPool maintains persistent model and worker resources behind the Python interface and executes batched operations through standard MuJoCo calls without modifying the physics kernel.</figcaption>
+</figure>
+
+<h3 id="en-sec-3-1">3.1 Design Boundary</h3>
+<p>MuJoCoUni has a narrow design boundary: it adds a batched runtime inside the MuJoCo Python package without changing the physics kernel. Throughput improvements come from object lifetime, thread scheduling, and batched interfaces rather than from reducing the MuJoCo physics feature set. The core additions are <code>batch_env.cc</code> and <code>batch_env.py</code>.</p>
+
+<h3 id="en-sec-3-2">3.2 Pool Construction</h3>
+<p><code>BatchEnvPool(model, *, nbatch, nthread=None)</code> accepts either one <code>MjModel</code> or a compatible model sequence. The constructor creates one model copy per environment with <code>mj_copyModel</code> and one <code>mjData</code> per worker thread. When <code>nthread &gt; 0</code>, an internal thread pool assigns chunks of environment indices to workers.</p>
+<p>This supports parameter-level randomization through reset-time field patches and geometry-level randomization through precompiled <code>MjModel</code> variants (link lengths, mesh scales, collision geometry).</p>
+
+<h3 id="en-sec-3-3">3.3 Execution Primitives</h3>
+
+<table>
+  <thead><tr><th>Primitive</th><th>Input</th><th>Output / Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>step</code></td><td>(N, nstate), nstep, control</td><td>Final state (N, nstate); optional sensordata</td></tr>
+    <tr><td><code>forward</code></td><td>(N, nstate)</td><td>Sensordata (N, nsensordata) without advancing dynamics</td></tr>
+    <tr><td><code>reset</code></td><td>env_ids, states, randomization</td><td>Reset state/sensors for selected environments</td></tr>
+    <tr><td><code>compute_site_jacobians</code></td><td>state, site ids</td><td>Batched translational/rotational Jacobians</td></tr>
+    <tr><td><code>sample_hfield_height</code></td><td>state, geom id, XY offsets</td><td>Batched terrain heights or clearances</td></tr>
+  </tbody>
+  <caption><strong>Table 1:</strong> Core BatchEnvPool primitives. N = nbatch.</caption>
+</table>
+
+<p><strong>Batched stepping.</strong> <code>step(initial_state, nstep, control=None)</code> runs <code>mj_step</code> for <code>nstep</code> steps on every environment. Controls are (N, nstep, ncontrol). With <code>return_sensor=True</code>, final-step sensordata is also returned.</p>
+<p><strong>Forward evaluation.</strong> <code>forward(initial_state)</code> runs one <code>mj_forward</code> over all environments and returns sensors without advancing dynamics.</p>
+<p><strong>Sparse reset.</strong> <code>reset(env_ids, initial_state, randomization=None)</code> acts only on selected environments. Cost scales with the number of terminated environments.</p>
+<p><strong>Site Jacobians.</strong> <code>compute_site_jacobians</code> computes <code>jacp</code> and/or <code>jacr</code> for one or more sites. Output shape: (N, K, 3, nv).</p>
+<p><strong>Height-field sampling.</strong> <code>sample_hfield_height</code> bilinearly samples a MuJoCo hfield geom. Output is terrain height or clearance.</p>
+
+<h3 id="en-sec-3-4">3.4 Reset-Time Domain Randomization</h3>
+<p>The reset randomization payload is a dictionary from field name to float64 arrays. Fields requiring refresh trigger <code>mj_setConst</code> after patching.</p>
+
+<table>
+  <thead><tr><th>Field</th><th>mj_setConst</th><th>Use case</th></tr></thead>
+  <tbody>
+    <tr><td><code>body_mass</code></td><td>yes</td><td>Body mass and payload randomization</td></tr>
+    <tr><td><code>body_ipos</code></td><td>yes</td><td>Inertial-frame COM offsets</td></tr>
+    <tr><td><code>body_iquat</code></td><td>yes</td><td>Inertial-frame orientation perturbations</td></tr>
+    <tr><td><code>body_inertia</code></td><td>yes</td><td>Inertia tensor randomization</td></tr>
+    <tr><td><code>dof_armature</code></td><td>yes</td><td>Joint armature perturbations</td></tr>
+    <tr><td><code>gravity</code></td><td>no</td><td>Per-env gravity vectors</td></tr>
+    <tr><td><code>geom_friction</code></td><td>no</td><td>Contact friction randomization</td></tr>
+    <tr><td><code>kp</code>, <code>kd</code></td><td>no</td><td>Position-actuator gain randomization</td></tr>
+  </tbody>
+  <caption><strong>Table 2:</strong> Supported reset-lifecycle model patches in BatchEnvPool.</caption>
+</table>
+
+<h2 id="en-sec-4">4. Validation and Benchmarks</h2>
+<p>This section reports MuJoCoUni benchmarks on four MuJoCo models using the <code>discardvisual</code> compiler option. All data collected on Intel i9-14900HX, Ubuntu 20.04, MuJoCoUni 3.8.0, Python 3.13, NumPy 2.4, 16 simulation threads.</p>
+
+<h3 id="en-sec-4-1">4.1 Step and Forward Throughput</h3>
+<p>Four models tested: Unitree Go1 (18 DoF), Wonik Allegro (16 DoF), Franka Panda (9 DoF), CMU Humanoid (56 DoF). Throughput saturates around 256&ndash;512 environments. At saturation, Allegro reaches ~1.8M steps/s, Go1 ~1.2M, Franka ~410k, Humanoid ~290k.</p>
+
+<div class="fig-row">
+  <figure>
+    <img src="mujocouni/fig_model_gallery.png" alt="Benchmark robot models" loading="lazy">
+    <figcaption><strong>Figure 1a:</strong> Four robot models used in benchmarks.</figcaption>
+  </figure>
+  <figure>
+    <img src="mujocouni/fig_step_forward.png" alt="Step and forward throughput" loading="lazy">
+    <figcaption><strong>Figure 1b:</strong> Step and forward throughput.</figcaption>
+  </figure>
+</div>
+
+<h3 id="en-sec-4-2">4.2 Model-Variant Overhead</h3>
+<p>When each environment owns a distinct <code>mjModel</code> copy, cache locality decreases slightly. At saturation (256&ndash;512 environments) the gap closes and throughput is essentially identical.</p>
+<figure>
+  <img src="mujocouni/fig_multimodel.png" alt="Multi-model overhead" loading="lazy" style="max-width:60%">
+  <figcaption><strong>Figure 2:</strong> Step throughput: single shared model vs. per-environment model variants.</figcaption>
+</figure>
+
+<h3 id="en-sec-4-3">4.3 Reset Performance</h3>
+<p>At 4096 environments, the C++ path completes a full reset in 3.5 ms vs. 53 ms for a Python loop &mdash; a ~15&times; speedup. The C++ path scales linearly with reset fraction.</p>
+<figure>
+  <img src="mujocouni/fig_reset.png" alt="Reset latency" loading="lazy" style="max-width:80%">
+  <figcaption><strong>Figure 3:</strong> Reset latency on Go1. Left: full reset across environment counts. Right: partial reset at 4096 environments.</figcaption>
+</figure>
+
+<h3 id="en-sec-4-4">4.4 Batched Jacobian Performance</h3>
+<p>The C++ pool computes Jacobians for 4096 environments in 0.53 ms vs. 11.9 ms for a Python loop &mdash; a ~22&times; speedup.</p>
+<figure>
+  <img src="mujocouni/fig_jacobian.png" alt="Jacobian performance" loading="lazy" style="max-width:50%">
+  <figcaption><strong>Figure 4:</strong> Site-Jacobian computation time on Franka Panda.</figcaption>
+</figure>
+
+<h3 id="en-sec-4-5">4.5 Height-Field Sampling Performance</h3>
+<p>At 4096 environments, the C++ path takes 0.52 ms vs. 290 ms for a Python loop &mdash; a ~555&times; speedup.</p>
+<div class="fig-row">
+  <figure>
+    <img src="mujocouni/fig_terrain_gallery.png" alt="Terrain heightfield" loading="lazy">
+    <figcaption><strong>Figure 5a:</strong> Stairs height-field terrain.</figcaption>
+  </figure>
+  <figure>
+    <img src="mujocouni/fig_hfield.png" alt="Hfield sampling time" loading="lazy">
+    <figcaption><strong>Figure 5b:</strong> Height-field sampling time.</figcaption>
+  </figure>
+</div>
+
+<h2 id="en-sec-5">5. Applications</h2>
+<h3>5.1 Robot Reinforcement Learning</h3>
+<p>Robot RL is the primary target workload. <code>BatchEnvPool</code> gathers short-horizon stepping, sensor reads, sparse reset, reset-time domain randomization, and current-state queries into one MuJoCo-side object. Downstream systems can consume final states through synchronous batch sampling, asynchronous collection, or offline data generation.</p>
+<h3>5.2 Sim-to-Real Domain Randomization</h3>
+<p>MuJoCoUni places common MuJoCo field patches and required <code>mj_setConst</code> refreshes inside <code>reset</code>; geometry-level changes are represented by precompiled model variants at construction time.</p>
+<h3>5.3 Terrain-Aware Locomotion</h3>
+<p><code>sample_hfield_height</code> samples MuJoCo hfield data in batch, supports yaw/world/body alignment, and returns either terrain height or frame clearance.</p>
+<h3>5.4 Manipulation and Kinematic Control</h3>
+<p><code>compute_site_jacobians</code> runs the minimal kinematic prefix over the full pool and calls <code>mj_jacSite</code> in batch, supporting operational-space control, reward computation, constraint checks, and IK auxiliary objectives.</p>
+<h3>5.5 Batch Optimization</h3>
+<p>MuJoCoUni's persistent model pools, model-variant initialization, and final-state-only <code>step</code> fit evaluation loops whose objective depends on final state, terminal events, or aggregated rewards.</p>
+
+<h2 id="en-sec-6">6. Discussion</h2>
+<h3>6.1 Runtime Boundary and Tradeoffs</h3>
+<p>Per-environment model copies increase memory use, geometry-level randomization requires precompiled compatible models, and reset-time field patching covers the currently registered field set. The corresponding benefits are clear object ownership, lower-frequency Python interaction, and simulator-side interfaces embeddable in different systems.</p>
+<h3>6.2 System Context</h3>
+<p>GPU-resident simulation and CUDA stacks (Isaac Gym, Isaac Lab, MuJoCo Playground, Genesis) demonstrate large-scale GPU-parallel training efficiency. CPU MuJoCo preserves mature XML/MJB assets, sensors, debugging, and visualization workflows. For workloads needing full MuJoCo feature coverage, cross-platform deployment, or reuse of existing assets, MuJoCoUni provides a concrete CPU-batched engineering path.</p>
+<h3>6.3 Availability</h3>
+<p>MuJoCoUni is released as the open-source <code>mujoco-uni</code> Python package with unit tests and parity checks. The benchmark code is at <a href="https://github.com/unilabsim/mujoco_uni_bench">github.com/unilabsim/mujoco_uni_bench</a>.</p>
+
+<details>
+  <summary>References (12)</summary>
+  <ol class="ref-list">
+    <li><span class="ref-id">[1]</span> Emanuel Todorov, Tom Erez, and Yuval Tassa. MuJoCo: A physics engine for model-based control. <em>IROS</em>, 2012.</li>
+    <li><span class="ref-id">[2]</span> Jiayi Weng et al. EnvPool: A highly parallel reinforcement learning environment execution engine. <em>NeurIPS</em>, 2022.</li>
+    <li><span class="ref-id">[3]</span> Stone Tao et al. ManiSkill3: GPU parallelized robotics simulation and rendering for generalizable embodied AI. <em>RSS</em>, 2025.</li>
+    <li><span class="ref-id">[4]</span> Yufei Jia et al. GS-Playground: A high-throughput photorealistic simulator for vision-informed robot learning. <em>arXiv:2604.25459</em>, 2026.</li>
+    <li><span class="ref-id">[5]</span> C. Daniel Freeman et al. Brax &mdash; A differentiable physics engine for large scale rigid body simulation. <em>arXiv:2106.13281</em>, 2021.</li>
+    <li><span class="ref-id">[6]</span> MuJoCo XLA Authors. MuJoCo XLA (MJX), 2024.</li>
+    <li><span class="ref-id">[7]</span> Viktor Makoviychuk et al. Isaac Gym: High performance GPU-based physics simulation for robot learning. <em>arXiv:2108.10470</em>, 2021.</li>
+    <li><span class="ref-id">[8]</span> Mayank Mittal et al. Isaac Lab: A GPU-accelerated simulation framework for multi-modal robot learning. <em>arXiv:2511.04831</em>, 2025.</li>
+    <li><span class="ref-id">[9]</span> Genesis Authors. Genesis: A generative and universal physics engine for robotics and beyond, 2024.</li>
+    <li><span class="ref-id">[10]</span> Google DeepMind and NVIDIA. MuJoCo Warp: GPU-optimized MuJoCo, 2025.</li>
+    <li><span class="ref-id">[11]</span> Rustam Eynaliyev and Houcen Liu. Combining GPU and CPU for accelerating evolutionary computing workloads. <em>arXiv:2502.11129</em>, 2025.</li>
+    <li><span class="ref-id">[12]</span> Kevin Zakka et al. MuJoCo Playground. <em>arXiv:2502.08844</em>, 2025.</li>
+  </ol>
+</details>
+
+</article>
+
+<!-- ==================== CHINESE ==================== -->
+<article id="article-zh" class="lang-pane" lang="zh-CN" hidden>
+
+<h1>MuJoCoUni<span class="sub">面向在线机器人学习和批量物理评估的 MuJoCo 下游发行版</span></h1>
+<p class="authors">贾宇飞*, 吴骏哲 &mdash; 清华大学</p>
+<div class="links">
+  <a href="https://github.com/unilabsim/mujoco_uni" target="_blank">GitHub</a>
+  <a href="https://github.com/unilabsim/mujoco_uni_bench" target="_blank">Benchmarks</a>
+</div>
+
+<div class="abstract">
+  <div class="abstract-title">摘要</div>
+  <p>我们介绍 MuJoCoUni，一个面向在线机器人学习和批量物理评估的 MuJoCo 下游发行版。在上游 <code>mujoco.rollout</code> 已提供开环批量轨迹生成的基础上，MuJoCoUni 补充面向有状态环境运行时的接口。核心对象 <code>BatchEnvPool</code> 是一个 C++/pybind11 执行器，拥有每环境 <code>mjModel</code> 副本、每线程 <code>mjData</code> worker 和内部线程池。它提供终态返回的短步进、稀疏重置、reset 生命周期域随机化、无动力学推进的批量传感器前向计算，以及批量 Jacobian 和高度场查询。实现仅位于 Python 绑定层；MuJoCo 的求解器、接触模型、积分器和核心源码树保持上游语义。该包可通过 <code>pip install mujoco-uni</code> 安装。</p>
+</div>
+
+<h2 id="zh-sec-1">1. 引言</h2>
+<p>机器人学习系统越来越把物理仿真器放在训练内环中。运行时会发送批量控制量、推进短时间窗、读取传感器和任务状态，并只重置已终止环境。MuJoCo 已经提供成熟的 XML/MJB 资产、传感器、接触求解器和调试工具；当这些小粒度操作高频发生时，接口开销、对象生命周期和返回数据形状会直接影响训练效率。</p>
+<p>GPU-resident 仿真器和 MuJoCo 的 GPU-oriented 后端是高效训练的重要路径。但当任务既需要高并行吞吐，又需要沿用上游 CPU MuJoCo 的模型、传感器、接触/约束行为或调试工具链时，CPU 侧批量运行时是一条互补路线。</p>
+<p>上游 MuJoCo 已经通过官方 <code>mujoco.rollout</code> 接口提供批量 step。该接口使用 C++ 线程池对多个初始状态执行开环 <code>mj_step</code>，并返回完整的状态和传感器轨迹。重要的是，<code>rollout</code> 的持久性仅涉及可选复用线程池；环境模型、数据、状态更新、reset 语义和随机化生命周期仍由调用者在每次调用外部管理。</p>
+<p>在线机器人 RL 还需要环境运行时接口。运行时需要跨调用保留环境和模型变体，短步进后只返回下一次控制所需的终态，并对终止环境执行稀疏 reset 与域随机化。观测和控制计算还需要不推进动力学的批量传感器前向、site Jacobian 和局部地形高度查询。</p>
+<p>MuJoCoUni 是 MuJoCo 的轻量级下游发行版，新增内容集中在 Python 绑定层。核心对象 <code>BatchEnvPool</code> 创建每环境 <code>mjModel</code> 副本、每线程 <code>mjData</code> worker 和内部线程池。它暴露 <code>step</code>、<code>forward</code>、<code>reset</code>、<code>compute_site_jacobians</code> 和 <code>sample_hfield_height</code>；MuJoCo 的物理内核和求解器保持不变。</p>
+<p>本报告的贡献是工程性的。我们描述 MuJoCoUni 与上游 <code>rollout</code> 的互补关系，给出持久环境池和 reset/forward/query 原语的实现方式，并总结仓库中的一致性检查、字段 patch 测试和 micro-benchmark 脚本。</p>
+
+<h2 id="zh-sec-2">2. 相关工作</h2>
+
+<h3 id="zh-sec-2-1">2.1 上游 MuJoCo 批量接口</h3>
+<p>MuJoCoUni 最接近的接口是上游 MuJoCo 的 <code>mujoco.rollout</code> 模块。<code>rollout</code> 从一批初始状态和控制序列生成开环轨迹，返回 <code>nbatch &times; nstep &times; dim</code> 的状态和传感器数组。其抽象中心是"从输入张量生成完整轨迹"；MuJoCoUni 的抽象中心是"维护一个可重复交互的环境池"。</p>
+<p><code>rollout</code> 适合规划、系统辨识和轨迹优化等完整轨迹任务。当任务需要跨调用保留每环境模型、只返回短步进终态、稀疏 reset patch 或批量当前状态查询时，<code>BatchEnvPool</code> 提供互补原语。</p>
+
+<h3 id="zh-sec-2-2">2.2 向量化环境运行时</h3>
+<p>向量化环境运行时把大量环境组织成一个统一接口，是强化学习系统中的常见工程层。EnvPool 展示了把环境执行下沉到高性能 C++ 运行时的价值；ManiSkill 等机器人基准也提供批量任务接口。MotrixSim 展示了 CPU 并行仿真结合强化学习算法训练机器人策略的系统路线。MuJoCoUni 的位置更底层：它不是完整任务框架，而是 MuJoCo 绑定层扩展。</p>
+
+<h3 id="zh-sec-2-3">2.3 GPU-Resident 物理</h3>
+<p>Brax、MJX、Isaac Gym、Isaac Lab、Genesis 和 MuJoCo Warp 都面向大规模 GPU 侧物理执行。这些系统可以提供很高吞吐，但通常要求模型、接触/约束处理和数据布局适配 accelerator-friendly 的执行模型。</p>
+<p>MuJoCoUni 采取互补路线：保留 MuJoCo CPU 物理语义，并把批量执行与常用机器人任务查询集中到 C++ 绑定层。它不是对 GPU-resident 路线的替代声明，而是面向 feature coverage 比 accelerator residency 更重要的工作负载。</p>
+
+<h3 id="zh-sec-2-4">2.4 域随机化</h3>
+<p>域随机化是 sim-to-real 训练和鲁棒策略搜索中的基础技术。MuJoCoUni 将常见字段 patch 放进 <code>BatchEnvPool.reset</code>，使稀疏 reset 可以同时处理状态重置和每环境随机化。</p>
+
+<h3 id="zh-sec-2-5">2.5 进化与优化工作负载</h3>
+<p>进化计算、神经进化和模型搜索也依赖大量物理评估。MuJoCoUni 的持久化模型池、model-variant 初始化和终态返回模式适合并行评估大量候选体或控制器。</p>
+
+<h2 id="zh-sec-3">3. 系统设计与 API</h2>
+
+<figure>
+  <img src="mujocouni/fig_architecture.png" alt="MuJoCoUni 架构" loading="lazy">
+  <figcaption><strong>架构图：</strong>BatchEnvPool 在 Python 接口后持久化模型与 worker 资源，并通过标准 MuJoCo 调用执行批量操作，而不修改物理内核。</figcaption>
+</figure>
+
+<h3 id="zh-sec-3-1">3.1 设计边界</h3>
+<p>MuJoCoUni 的设计边界很窄：只在 MuJoCo Python 包中新增一个批量运行时，不改变物理内核。吞吐优化来自对象生命周期、线程调度和批量接口，而不是缩减 MuJoCo 物理特性集合。</p>
+
+<h3 id="zh-sec-3-2">3.2 Pool 构造</h3>
+<p><code>BatchEnvPool(model, *, nbatch, nthread=None)</code> 接受一个 <code>MjModel</code> 或长度为 1/nbatch 的兼容模型序列。构造函数使用 <code>mj_copyModel</code> 创建每环境模型副本，并为每个工作线程创建一个 <code>mjData</code>。这种构造方式同时支持 reset 时字段 patch 的参数级随机化，以及通过预编译模型变体表达的几何级随机化。</p>
+
+<h3 id="zh-sec-3-3">3.3 执行原语</h3>
+
+<table>
+  <thead><tr><th>原语</th><th>输入</th><th>输出/用途</th></tr></thead>
+  <tbody>
+    <tr><td><code>step</code></td><td>(N, nstate), nstep, 控制</td><td>终态 (N, nstate)；可选 sensordata</td></tr>
+    <tr><td><code>forward</code></td><td>(N, nstate)</td><td>Sensordata (N, nsensordata)，不推进动力学</td></tr>
+    <tr><td><code>reset</code></td><td>env_ids, 状态, 随机化</td><td>只重置选中环境的状态和传感器</td></tr>
+    <tr><td><code>compute_site_jacobians</code></td><td>状态, site ids</td><td>批量平动/转动 Jacobian</td></tr>
+    <tr><td><code>sample_hfield_height</code></td><td>状态, geom id, XY 偏移</td><td>批量地形高度或间隙</td></tr>
+  </tbody>
+  <caption><strong>表 1：</strong>核心 BatchEnvPool 原语。N = nbatch。</caption>
+</table>
+
+<p><strong>批量步进：</strong><code>step(initial_state, nstep, control=None)</code> 在所有环境上执行 <code>nstep</code> 次 <code>mj_step</code>。</p>
+<p><strong>前向评估：</strong><code>forward(initial_state)</code> 对所有环境运行一次 <code>mj_forward</code> 并返回传感器。</p>
+<p><strong>稀疏重置：</strong><code>reset(env_ids, initial_state, randomization=None)</code> 只作用于给定环境子集。</p>
+<p><strong>Site Jacobian：</strong><code>compute_site_jacobians</code> 对一个或多个 site 计算 <code>jacp</code> 和/或 <code>jacr</code>。</p>
+<p><strong>高度场采样：</strong><code>sample_hfield_height</code> 对 MuJoCo hfield geom 执行双线性采样。</p>
+
+<h3 id="zh-sec-3-4">3.4 Reset 域随机化</h3>
+<p>Reset 随机化 payload 是一个从字段名到 <code>float64</code> 数组的字典。需要刷新的字段会在 patch 后对目标环境调用 <code>mj_setConst</code>。</p>
+
+<table>
+  <thead><tr><th>字段</th><th>mj_setConst</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td><code>body_mass</code></td><td>是</td><td>质量和负载随机化</td></tr>
+    <tr><td><code>body_ipos</code></td><td>是</td><td>惯性系质心偏移</td></tr>
+    <tr><td><code>body_iquat</code></td><td>是</td><td>惯性系方向扰动</td></tr>
+    <tr><td><code>body_inertia</code></td><td>是</td><td>惯性张量随机化</td></tr>
+    <tr><td><code>dof_armature</code></td><td>是</td><td>关节电枢扰动</td></tr>
+    <tr><td><code>gravity</code></td><td>否</td><td>每环境重力向量</td></tr>
+    <tr><td><code>geom_friction</code></td><td>否</td><td>接触摩擦随机化</td></tr>
+    <tr><td><code>kp</code>, <code>kd</code></td><td>否</td><td>位置执行器增益随机化</td></tr>
+  </tbody>
+  <caption><strong>表 2：</strong>BatchEnvPool 支持的 reset 模型字段 patch。</caption>
+</table>
+
+<h2 id="zh-sec-4">4. 验证与基准测试</h2>
+<p>本节报告 MuJoCoUni 在四个 MuJoCo 模型上的性能基准；所有模型使用 <code>discardvisual</code> 编译选项。硬件：Intel i9-14900HX，Ubuntu 20.04，16 仿真线程。</p>
+
+<h3 id="zh-sec-4-1">4.1 Step 和 Forward 吞吐</h3>
+<p>四个模型：Unitree Go1 (18 DoF)、Wonik Allegro (16 DoF)、Franka Panda (9 DoF)、Humanoid (56 DoF)。饱和时 Allegro 达约 1.8M steps/s，Go1 约 1.2M，Franka 约 410k，Humanoid 约 290k。</p>
+<div class="fig-row">
+  <figure>
+    <img src="mujocouni/fig_model_gallery.png" alt="基准机器人模型" loading="lazy">
+    <figcaption><strong>图 1a：</strong>吞吐率基准使用的四个机器人模型。</figcaption>
+  </figure>
+  <figure>
+    <img src="mujocouni/fig_step_forward.png" alt="Step/Forward 吞吐" loading="lazy">
+    <figcaption><strong>图 1b：</strong>Step 和 Forward 吞吐率。</figcaption>
+  </figure>
+</div>
+
+<h3 id="zh-sec-4-2">4.2 多模型开销</h3>
+<p>每环境独立模型副本对缓存局部性有轻微影响，但在饱和区间 (256&ndash;512) 差距消失，吞吐基本一致。</p>
+<figure>
+  <img src="mujocouni/fig_multimodel.png" alt="多模型开销" loading="lazy" style="max-width:60%">
+  <figcaption><strong>图 2：</strong>单一共享模型 vs. 每环境独立模型的 step 吞吐对比。</figcaption>
+</figure>
+
+<h3 id="zh-sec-4-3">4.3 Reset 性能</h3>
+<p>4096 环境下，C++ 路径完成全量 reset 仅需 3.5 ms，Python 循环需 53 ms，加速约 15 倍。</p>
+<figure>
+  <img src="mujocouni/fig_reset.png" alt="Reset 延迟" loading="lazy" style="max-width:80%">
+  <figcaption><strong>图 3：</strong>Go1 上的 reset 延迟。左：全量 reset；右：部分 reset (4096 环境)。</figcaption>
+</figure>
+
+<h3 id="zh-sec-4-4">4.4 批量 Jacobian 性能</h3>
+<p>C++ 池在 4096 环境上计算 Jacobian 仅需 0.53 ms，Python 循环需 11.9 ms，加速约 22 倍。</p>
+<figure>
+  <img src="mujocouni/fig_jacobian.png" alt="Jacobian 性能" loading="lazy" style="max-width:50%">
+  <figcaption><strong>图 4：</strong>Franka Panda 上的 site Jacobian 计算耗时。</figcaption>
+</figure>
+
+<h3 id="zh-sec-4-5">4.5 高度场采样性能</h3>
+<p>4096 环境下，C++ 路径耗时 0.52 ms，Python 循环需 290 ms，加速约 555 倍。</p>
+<div class="fig-row">
+  <figure>
+    <img src="mujocouni/fig_terrain_gallery.png" alt="地形高度场" loading="lazy">
+    <figcaption><strong>图 5a：</strong>阶梯高度场地形。</figcaption>
+  </figure>
+  <figure>
+    <img src="mujocouni/fig_hfield.png" alt="高度场采样耗时" loading="lazy">
+    <figcaption><strong>图 5b：</strong>高度场采样耗时。</figcaption>
+  </figure>
+</div>
+
+<h2 id="zh-sec-5">5. 应用</h2>
+<h3>5.1 机器人强化学习</h3>
+<p>机器人 RL 是 MuJoCoUni 的主要目标工作负载。<code>BatchEnvPool</code> 将短 horizon step、传感器读取、稀疏 reset、域随机化和当前状态查询收束到同一个 MuJoCo 侧对象中。</p>
+<h3>5.2 Sim-to-Real 域随机化</h3>
+<p>MuJoCoUni 将常见 MuJoCo 字段 patch 和必要的 <code>mj_setConst</code> 刷新放在 <code>reset</code> 中；几何级变化则通过构造时的预编译模型序列表达。</p>
+<h3>5.3 地形感知运动</h3>
+<p><code>sample_hfield_height</code> 直接从 MuJoCo hfield 数据中批量采样，支持 yaw/world/body 对齐，并返回地形高度或 frame clearance。</p>
+<h3>5.4 操作与运动学控制</h3>
+<p><code>compute_site_jacobians</code> 在整个 pool 上执行最小运动学前缀并批量调用 <code>mj_jacSite</code>，可用于操作空间控制、奖励计算和约束检查。</p>
+<h3>5.5 批量优化</h3>
+<p>MuJoCoUni 的持久化模型池、model-variant 初始化和终态返回模式适合目标函数依赖最终状态、终端事件或聚合 reward 的评估循环。</p>
+
+<h2 id="zh-sec-6">6. 讨论</h2>
+<h3>6.1 运行时边界与权衡</h3>
+<p>每环境模型副本增加内存占用，几何级随机化需要预编译兼容模型，reset 字段 patch 只覆盖当前注册的字段集合。对应收益是清晰的对象所有权、较低的 Python 交互频率，以及可嵌入不同系统的仿真侧接口。</p>
+<h3>6.2 系统背景</h3>
+<p>GPU-resident 仿真和 CUDA 软件栈展示了大规模 GPU 并行环境的训练效率。CPU MuJoCo 提供跨平台运行，保留成熟的资产、传感器、调试和可视化工作流。对需要 MuJoCo 完整能力覆盖、跨平台部署或复用现有资产的工作负载，MuJoCoUni 提供了一条具体的 CPU-batched 工程路径。</p>
+<h3>6.3 可用性</h3>
+<p>MuJoCoUni 以开源 <code>mujoco-uni</code> 包发布，附带单元测试和数值一致性检查。基准代码在 <a href="https://github.com/unilabsim/mujoco_uni_bench">github.com/unilabsim/mujoco_uni_bench</a>。</p>
+
+<details>
+  <summary>参考文献 (12)</summary>
+  <ol class="ref-list">
+    <li><span class="ref-id">[1]</span> Emanuel Todorov, Tom Erez, Yuval Tassa. MuJoCo: A physics engine for model-based control. <em>IROS</em>, 2012.</li>
+    <li><span class="ref-id">[2]</span> Jiayi Weng et al. EnvPool. <em>NeurIPS</em>, 2022.</li>
+    <li><span class="ref-id">[3]</span> Stone Tao et al. ManiSkill3. <em>RSS</em>, 2025.</li>
+    <li><span class="ref-id">[4]</span> Yufei Jia et al. GS-Playground. <em>arXiv:2604.25459</em>, 2026.</li>
+    <li><span class="ref-id">[5]</span> C. D. Freeman et al. Brax. <em>arXiv:2106.13281</em>, 2021.</li>
+    <li><span class="ref-id">[6]</span> MuJoCo XLA (MJX), 2024.</li>
+    <li><span class="ref-id">[7]</span> V. Makoviychuk et al. Isaac Gym. <em>arXiv:2108.10470</em>, 2021.</li>
+    <li><span class="ref-id">[8]</span> M. Mittal et al. Isaac Lab. <em>arXiv:2511.04831</em>, 2025.</li>
+    <li><span class="ref-id">[9]</span> Genesis Authors. Genesis, 2024.</li>
+    <li><span class="ref-id">[10]</span> Google DeepMind &amp; NVIDIA. MuJoCo Warp, 2025.</li>
+    <li><span class="ref-id">[11]</span> R. Eynaliyev, H. Liu. <em>arXiv:2502.11129</em>, 2025.</li>
+    <li><span class="ref-id">[12]</span> K. Zakka et al. MuJoCo Playground. <em>arXiv:2502.08844</em>, 2025.</li>
+  </ol>
+</details>
+
+</article>
+
+</main>
+
+<script>
+(function(){
+  var en=document.getElementById('article-en'),zh=document.getElementById('article-zh');
+  var btnEn=document.getElementById('lang-en'),btnZh=document.getElementById('lang-zh');
+  var themeBtn=document.getElementById('theme-toggle');
+  function setLang(l){
+    en.hidden=(l!=='en');zh.hidden=(l!=='zh');
+    btnEn.classList.toggle('active',l==='en');
+    btnZh.classList.toggle('active',l==='zh');
+    try{localStorage.setItem('mcu_lang',l)}catch(e){}
+  }
+  btnEn.onclick=function(){setLang('en')};
+  btnZh.onclick=function(){setLang('zh')};
+  try{var s=localStorage.getItem('mcu_lang');if(s==='zh')setLang('zh')}catch(e){}
+
+  function setTheme(t){
+    document.documentElement.setAttribute('data-theme',t);
+    themeBtn.textContent=(t==='dark'?'☀ Light':'☾ Dark');
+    try{localStorage.setItem('mcu_theme',t)}catch(e){}
+  }
+  themeBtn.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')};
+  try{var st=localStorage.getItem('mcu_theme');if(st)setTheme(st)}catch(e){}
+})();
+</script>
+</body>
+</html>
