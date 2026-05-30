@@ -154,32 +154,39 @@
       }
     });
 
-    // Warm the demo-shared wasm + JS into the HTTP cache as soon as the page
-    // loads (during idle, so it doesn't compete with first paint) — by the
-    // time the user scrolls down and hits Play, the ~54 MB of wasm is already
-    // cached instead of a cold pull. The hashed file list is injected by
-    // scripts/inject_prefetch.py (window.__motrixPrefetch).
-    (function prefetchShared() {
+    // Warm the demo-shared wasm + JS as soon as the page loads (during idle, so
+    // it doesn't compete with first paint) — by the time the user hits Play the
+    // ~54 MB of wasm is already in the page cache instead of a cold pull. The
+    // hashed file list is injected by scripts/inject_prefetch.py
+    // (window.__motrixPrefetch).
+    //
+    // We use `rel=preload` / `modulepreload`, NOT `rel=prefetch`: prefetch only
+    // populates Chromium's *next-navigation* speculative cache, which is never
+    // consulted for a same-page subresource fetch — and the demo now runs inline
+    // (no iframe navigation on Play), so a prefetched file would be re-downloaded
+    // in full. preload/modulepreload warm the *current* page's cache, which the
+    // module import (`.js`/`.mjs`) and the wasm `fetch()`/`instantiateStreaming`
+    // reuse directly. Everything is same-origin, so no crossOrigin (an
+    // anonymous, credentials-omitted preload wouldn't match the same-origin,
+    // credentials-included load and would be ignored).
+    (function warmShared() {
       var targets = window.__motrixPrefetch;
       if (!targets || !targets.length) return;
       function warm() {
         targets.forEach(function (href) {
           var link = document.createElement("link");
-          link.rel = "prefetch";
+          if (/\.wasm$/.test(href)) {
+            // Loaded via fetch()/WebAssembly.instantiateStreaming.
+            link.rel = "preload";
+            link.as = "fetch";
+          } else {
+            // ES modules (entry .js chunks + the ort .mjs loader).
+            link.rel = "modulepreload";
+          }
           link.href = href;
-          // The wasm runtimes (motrixsim core + onnxruntime) are loaded
-          // via fetch()/instantiateStreaming, so mark them as `fetch`
-          // destination. Everything prefetched is same-origin (served
-          // from this site), so DON'T set crossOrigin — an anonymous
-          // (credentials-omitted) prefetch would not match the demo's
-          // same-origin (credentials-included) fetch and the cached
-          // entry would be ignored, re-downloading ~24 MB.
-          if (/\.wasm$/.test(href)) link.as = "fetch";
           document.head.appendChild(link);
         });
-        console.log(
-          "[motrix] prefetching " + targets.length + " shared file(s)",
-        );
+        console.log("[motrix] warming " + targets.length + " shared file(s)");
       }
       if ("requestIdleCallback" in window)
         requestIdleCallback(warm, { timeout: 2000 });
