@@ -110,8 +110,14 @@
                     var link = document.createElement("link");
                     link.rel = "prefetch";
                     link.href = href;
+                    // The wasm runtimes (motrixsim core + onnxruntime) are loaded
+                    // via fetch()/instantiateStreaming, so mark them as `fetch`
+                    // destination. Everything prefetched is same-origin (served
+                    // from this site), so DON'T set crossOrigin — an anonymous
+                    // (credentials-omitted) prefetch would not match the demo's
+                    // same-origin (credentials-included) fetch and the cached
+                    // entry would be ignored, re-downloading ~24 MB.
                     if (/\.wasm$/.test(href)) link.as = "fetch";
-                    link.crossOrigin = "anonymous";
                     document.head.appendChild(link);
                 });
                 console.log("[motrix] prefetching " + targets.length + " shared file(s)");

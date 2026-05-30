@@ -1,4 +1,4 @@
-let _f, Yy;
+let _f, Yy, Xy;
 let __tla = (async ()=>{
     var Eg = Object.defineProperty;
     var o = (e, t)=>Eg(e, "name", {
@@ -111,8 +111,8 @@ let __tla = (async ()=>{
         }, Object.defineProperty(Ie, "logLevel", {
             enumerable: !0
         });
-    }), we, Mg = q(()=>{
-        Ud(), we = Ie;
+    }), ye, Mg = q(()=>{
+        Ud(), ye = Ie;
     }), Pd, qd, Dg = q(()=>{
         Pd = o((e, t)=>{
             let r = typeof document < "u" ? document.createElement("canvas") : new OffscreenCanvas(1, 1);
@@ -760,7 +760,7 @@ let __tla = (async ()=>{
         TRACE_FUNC_BEGIN: o(()=>tt, "TRACE_FUNC_BEGIN"),
         TRACE_FUNC_END: o(()=>Qe, "TRACE_FUNC_END"),
         Tensor: o(()=>Ke, "Tensor"),
-        env: o(()=>we, "env"),
+        env: o(()=>ye, "env"),
         registerBackend: o(()=>Ut, "registerBackend")
     });
     var qe = q(()=>{
@@ -2604,7 +2604,7 @@ let __tla = (async ()=>{
                     format: h ? "NHWC" : "NCHW"
                 });
             },
-            935138: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e, ct)=>{
+            935138: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we, ct)=>{
                 t.ac("ConvTranspose", u, {
                     format: L ? "NHWC" : "NCHW",
                     autoPad: p,
@@ -2624,11 +2624,11 @@ let __tla = (async ()=>{
                     ],
                     wIsConst: o(()=>!!(S(), W)[G >>> 0], "wIsConst"),
                     outputPadding: ne ? Array.from((S(), B).subarray(Number(ne) >>> 0, Number(ce) >>> 0)) : [],
-                    outputShape: ge ? Array.from((S(), B).subarray(Number(ge) >>> 0, Number(_e) >>> 0)) : [],
+                    outputShape: ge ? Array.from((S(), B).subarray(Number(ge) >>> 0, Number(we) >>> 0)) : [],
                     activation: Te(ct)
                 });
             },
-            935571: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e)=>{
+            935571: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we)=>{
                 t.ac("ConvTranspose", u, {
                     format: N ? "NHWC" : "NCHW",
                     autoPad: p,
@@ -2640,10 +2640,10 @@ let __tla = (async ()=>{
                     wIsConst: o(()=>!!(S(), W)[L >>> 0], "wIsConst"),
                     outputPadding: G ? Array.from((S(), B).subarray(Number(G) >>> 0, Number(ne) >>> 0)) : [],
                     outputShape: ce ? Array.from((S(), B).subarray(Number(ce) >>> 0, Number(ge) >>> 0)) : [],
-                    activation: Te(_e)
+                    activation: Te(we)
                 });
             },
-            936232: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e, ct)=>{
+            936232: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we, ct)=>{
                 t.ac("ConvTranspose", u, {
                     format: L ? "NHWC" : "NCHW",
                     autoPad: p,
@@ -2663,11 +2663,11 @@ let __tla = (async ()=>{
                     ],
                     wIsConst: o(()=>!!(S(), W)[G >>> 0], "wIsConst"),
                     outputPadding: ne ? Array.from((S(), B).subarray(Number(ne) >>> 0, Number(ce) >>> 0)) : [],
-                    outputShape: ge ? Array.from((S(), B).subarray(Number(ge) >>> 0, Number(_e) >>> 0)) : [],
+                    outputShape: ge ? Array.from((S(), B).subarray(Number(ge) >>> 0, Number(we) >>> 0)) : [],
                     activation: Te(ct)
                 });
             },
-            936665: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e)=>{
+            936665: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we)=>{
                 t.ac("ConvTranspose", u, {
                     format: N ? "NHWC" : "NCHW",
                     autoPad: p,
@@ -2679,7 +2679,7 @@ let __tla = (async ()=>{
                     wIsConst: o(()=>!!(S(), W)[L >>> 0], "wIsConst"),
                     outputPadding: G ? Array.from((S(), B).subarray(Number(G) >>> 0, Number(ne) >>> 0)) : [],
                     outputShape: ce ? Array.from((S(), B).subarray(Number(ce) >>> 0, Number(ge) >>> 0)) : [],
-                    activation: Te(_e)
+                    activation: Te(we)
                 });
             },
             937326: (u, p)=>{
@@ -2687,9 +2687,9 @@ let __tla = (async ()=>{
                     format: p ? "NHWC" : "NCHW"
                 });
             },
-            937417: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e)=>{
+            937417: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we)=>{
                 t.ac("AveragePool", u, {
-                    format: _e ? "NHWC" : "NCHW",
+                    format: we ? "NHWC" : "NCHW",
                     auto_pad: p,
                     ceil_mode: g,
                     count_include_pad: h,
@@ -2705,9 +2705,9 @@ let __tla = (async ()=>{
                     format: p ? "NHWC" : "NCHW"
                 });
             },
-            937987: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e)=>{
+            937987: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we)=>{
                 t.ac("AveragePool", u, {
-                    format: _e ? "NHWC" : "NCHW",
+                    format: we ? "NHWC" : "NCHW",
                     auto_pad: p,
                     ceil_mode: g,
                     count_include_pad: h,
@@ -2723,9 +2723,9 @@ let __tla = (async ()=>{
                     format: p ? "NHWC" : "NCHW"
                 });
             },
-            938553: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e)=>{
+            938553: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we)=>{
                 t.ac("MaxPool", u, {
-                    format: _e ? "NHWC" : "NCHW",
+                    format: we ? "NHWC" : "NCHW",
                     auto_pad: p,
                     ceil_mode: g,
                     count_include_pad: h,
@@ -2741,9 +2741,9 @@ let __tla = (async ()=>{
                     format: p ? "NHWC" : "NCHW"
                 });
             },
-            939115: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e)=>{
+            939115: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we)=>{
                 t.ac("MaxPool", u, {
-                    format: _e ? "NHWC" : "NCHW",
+                    format: we ? "NHWC" : "NCHW",
                     auto_pad: p,
                     ceil_mode: g,
                     count_include_pad: h,
@@ -2935,7 +2935,7 @@ let __tla = (async ()=>{
             943047: (u)=>{
                 t.ac("FastGelu", u, void 0);
             },
-            943103: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e, ct, gi)=>{
+            943103: (u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we, ct, gi)=>{
                 t.ac("Conv", u, {
                     format: ce ? "NHWC" : "NCHW",
                     auto_pad: p,
@@ -2945,7 +2945,7 @@ let __tla = (async ()=>{
                     pads: N ? Array.from((S(), B).subarray(Number(N) >>> 0, Number(L) >>> 0)) : [],
                     strides: G ? Array.from((S(), B).subarray(Number(G) >>> 0, Number(ne) >>> 0)) : [],
                     w_is_const: o(()=>!!(S(), W)[Number(ge) >>> 0], "w_is_const"),
-                    activation: Te(_e),
+                    activation: Te(we),
                     activation_params: ct ? Array.from((S(), H).subarray(Number(ct) >>> 0, Number(gi) >>> 0)) : []
                 });
             },
@@ -3197,8 +3197,8 @@ let __tla = (async ()=>{
             var ge = oe();
             try {
                 Is(u, p, g, h, b, I, C, N, L, G, ne, ce);
-            } catch (_e) {
-                if (se(ge), _e !== _e + 0) throw _e;
+            } catch (we) {
+                if (se(ge), we !== we + 0) throw we;
                 le(1, 0);
             }
         }
@@ -3347,8 +3347,8 @@ let __tla = (async ()=>{
             var ge = oe();
             try {
                 return js(u, p, g, h, b, I, C, N, L, G, ne, ce);
-            } catch (_e) {
-                if (se(ge), _e !== _e + 0) throw _e;
+            } catch (we) {
+                if (se(ge), we !== we + 0) throw we;
                 le(1, 0);
             }
         }
@@ -3363,10 +3363,10 @@ let __tla = (async ()=>{
             }
         }
         o($g, "uf");
-        function bg(u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e, ct, gi) {
+        function bg(u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we, ct, gi) {
             var Ig = oe();
             try {
-                Ws(u, p, g, h, b, I, C, N, L, G, ne, ce, ge, _e, ct, gi);
+                Ws(u, p, g, h, b, I, C, N, L, G, ne, ce, ge, we, ct, gi);
             } catch (yi) {
                 if (se(Ig), yi !== yi + 0) throw yi;
                 le(1, 0);
@@ -3499,7 +3499,7 @@ let __tla = (async ()=>{
                 ];
             }
         }, "vs");
-    }), Ii, kr, Kt, Ei, uo, lo, po, Da, ye, Rt = q(()=>{
+    }), Ii, kr, Kt, Ei, uo, lo, po, Da, _e, Rt = q(()=>{
         Ma(), kr = !1, Kt = !1, Ei = !1, uo = o(()=>{
             if (typeof SharedArrayBuffer > "u") return !1;
             try {
@@ -3684,13 +3684,13 @@ let __tla = (async ()=>{
                     Kt = !1, Ei = !0, T($);
                 });
             })), await Promise.race(w), _) throw new Error(`WebAssembly backend initializing failed due to timeout: ${t}ms`);
-        }, "Ar"), ye = o(()=>{
+        }, "Ar"), _e = o(()=>{
             if (kr && Ii) return Ii;
             throw new Error("WebAssembly is not initialized yet.");
         }, "ge");
     }), je, qr, me, Ua = q(()=>{
         Rt(), je = o((e, t)=>{
-            let r = ye(), i = r.lengthBytesUTF8(e) + 1, a = r._malloc(i);
+            let r = _e(), i = r.lengthBytesUTF8(e) + 1, a = r._malloc(i);
             return r.stringToUTF8(e, a, i), t.push(a), a;
         }, "We"), qr = o((e, t, r, i)=>{
             if (typeof e == "object" && e !== null) {
@@ -3705,7 +3705,7 @@ let __tla = (async ()=>{
                 else throw new Error(`Can't handle extra config type: ${typeof n}`);
             });
         }, "er"), me = o((e)=>{
-            let t = ye(), r = t.stackSave();
+            let t = _e(), r = t.stackSave();
             try {
                 let i = t.PTR_SIZE, a = t.stackAlloc(2 * i);
                 t._OrtGetLastError(a, a + i);
@@ -3717,7 +3717,7 @@ let __tla = (async ()=>{
         }, "me");
     }), sp, Zg = q(()=>{
         Rt(), Ua(), sp = o((e)=>{
-            let t = ye(), r = 0, i = [], a = e || {};
+            let t = _e(), r = 0, i = [], a = e || {};
             try {
                 if (e?.logSeverityLevel === void 0) a.logSeverityLevel = 2;
                 else if (typeof e.logSeverityLevel != "number" || !Number.isInteger(e.logSeverityLevel) || e.logSeverityLevel < 0 || e.logSeverityLevel > 4) throw new Error(`log severity level is not valid: ${e.logSeverityLevel}`);
@@ -3767,7 +3767,7 @@ let __tla = (async ()=>{
             t.use_ort_model_bytes_directly || (t.use_ort_model_bytes_directly = "1"), e.executionProviders && e.executionProviders.some((r)=>(typeof r == "string" ? r : r.name) === "webgpu") && (e.enableMemPattern = !1);
         }, "Df"), Qt = o((e, t, r, i)=>{
             let a = je(t, i), n = je(r, i);
-            ye()._OrtAddSessionConfigEntry(e, a, n) !== 0 && me(`Can't set a session config entry: ${t} - ${r}.`);
+            _e()._OrtAddSessionConfigEntry(e, a, n) !== 0 && me(`Can't set a session config entry: ${t} - ${r}.`);
         }, "Ur"), mo = o(async (e, t, r)=>{
             let i = t.executionProviders;
             for (let a of i){
@@ -3796,13 +3796,13 @@ let __tla = (async ()=>{
                 }
                 let l = je(n, r), d = s.length, c = 0, m = 0;
                 if (d > 0) {
-                    c = ye()._malloc(d * ye().PTR_SIZE), r.push(c), m = ye()._malloc(d * ye().PTR_SIZE), r.push(m);
-                    for(let f = 0; f < d; f++)ye().setValue(c + f * ye().PTR_SIZE, s[f][0], "*"), ye().setValue(m + f * ye().PTR_SIZE, s[f][1], "*");
+                    c = _e()._malloc(d * _e().PTR_SIZE), r.push(c), m = _e()._malloc(d * _e().PTR_SIZE), r.push(m);
+                    for(let f = 0; f < d; f++)_e().setValue(c + f * _e().PTR_SIZE, s[f][0], "*"), _e().setValue(m + f * _e().PTR_SIZE, s[f][1], "*");
                 }
-                await ye()._OrtAppendExecutionProvider(e, l, c, m, d) !== 0 && me(`Can't append execution provider: ${n}.`);
+                await _e()._OrtAppendExecutionProvider(e, l, c, m, d) !== 0 && me(`Can't append execution provider: ${n}.`);
             }
         }, "Bf"), op = o(async (e)=>{
-            let t = ye(), r = 0, i = [], a = e || {};
+            let t = _e(), r = 0, i = [], a = e || {};
             fo(a);
             try {
                 let n = co(a.graphOptimizationLevel ?? "all"), s = ho(a.executionMode ?? "sequential"), l = typeof a.logId == "string" ? je(a.logId, i) : 0, d = a.logSeverityLevel ?? 2;
@@ -4705,7 +4705,7 @@ let __tla = (async ()=>{
                 ]), a;
             }
             uploadTensor(e, t) {
-                if (!ye().shouldTransferToMLTensor) throw new Error("Trying to upload to a MLTensor while shouldTransferToMLTensor is false");
+                if (!_e().shouldTransferToMLTensor) throw new Error("Trying to upload to a MLTensor while shouldTransferToMLTensor is false");
                 de("verbose", ()=>`[WebNN] uploadTensor {tensorId: ${e}, data: ${t.byteLength}}`), this.tensorManager.upload(e, t);
             }
             async downloadTensor(e, t) {
@@ -6923,7 +6923,7 @@ var best_index : i32 = 0;`,
                 ...t,
                 outputCount: i
             });
-            if (we.webgpu.validateInputContent && uu(r, a), t.trainingMode) throw new Error("BatchNormalization trainingMode is not supported yet.");
+            if (ye.webgpu.validateInputContent && uu(r, a), t.trainingMode) throw new Error("BatchNormalization trainingMode is not supported yet.");
             e.compute(lu(r, a));
         }, "_u");
     }), pu, cu, Gp, ay = q(()=>{
@@ -12802,7 +12802,7 @@ fn calculateOutputIndex(index: u32) -> u32 {
         }, "Fl");
     }), er, Xi, Ji, ea, ta, Gl, Hl, ra, ia, Ch, Ah, aa, Oh, Rh, na, Bh, Nh, Mh, Dh, Oy = q(()=>{
         qe(), ee(), ie(), ae(), er = o((e)=>{
-            if (we.webgpu.validateInputContent && (!e || e.length !== 1)) throw new Error("Pool ops requires 1 input.");
+            if (ye.webgpu.validateInputContent && (!e || e.length !== 1)) throw new Error("Pool ops requires 1 input.");
         }, "cn"), Xi = o((e, t, r)=>{
             let i = t.format === "NHWC", a = e.dims.slice();
             i && a.splice(1, 0, a.pop());
@@ -13372,7 +13372,7 @@ fn calculateOutputIndex(index: u32) -> u32 {
             };
         }, "ly"), qh = o((e)=>{
             let t = 0, r = 0, i = 0;
-            e.inputs[0].dataType === 6 ? (t = e.inputs[0].getInt32Array()[0], r = e.inputs[1].getInt32Array()[0], i = e.inputs[2].getInt32Array()[0]) : e.inputs[0].dataType === 1 && (t = e.inputs[0].getFloat32Array()[0], r = e.inputs[1].getFloat32Array()[0], i = e.inputs[2].getFloat32Array()[0]), we.webgpu.validateInputContent && Kl(t, r, i), e.compute(Ql(t, r, i, e.inputs[0].dataType), {
+            e.inputs[0].dataType === 6 ? (t = e.inputs[0].getInt32Array()[0], r = e.inputs[1].getInt32Array()[0], i = e.inputs[2].getInt32Array()[0]) : e.inputs[0].dataType === 1 && (t = e.inputs[0].getFloat32Array()[0], r = e.inputs[1].getFloat32Array()[0], i = e.inputs[2].getFloat32Array()[0]), ye.webgpu.validateInputContent && Kl(t, r, i), e.compute(Ql(t, r, i, e.inputs[0].dataType), {
                 inputs: []
             });
         }, "mc");
@@ -15805,11 +15805,11 @@ ${n}`, l = r.createShaderModule({
         }, "Hy");
     }), Ad, en, tn, ft, Od, da, Fr, rn, an, pa, nn, sn, on, sf = q(()=>{
         qe(), Zg(), Yg(), ee(), Rt(), Ua(), up(), Ad = o((e, t)=>{
-            ye()._OrtInit(e, t) !== 0 && me("Can't initialize onnxruntime.");
+            _e()._OrtInit(e, t) !== 0 && me("Can't initialize onnxruntime.");
         }, "Fy"), en = o(async (e)=>{
             Ad(e.wasm.numThreads, Wr(e.logLevel));
         }, "Er"), tn = o(async (e, t)=>{
-            ye().asyncInit?.();
+            _e().asyncInit?.();
             let r = e.webgpu.adapter;
             if (t === "webgpu") {
                 if (typeof navigator > "u" || !navigator.gpu) throw new Error("WebGPU is not supported in current environment");
@@ -15829,10 +15829,10 @@ ${n}`, l = r.createShaderModule({
             if (t === "webnn" && (typeof navigator > "u" || !navigator.ml)) throw new Error("WebNN is not supported in current environment");
             {
                 let i = (Hy(), lr(rf)).init;
-                t === "webgpu" && await i("webgpu", ye(), e, r), t === "webnn" && await i("webnn", ye(), e);
+                t === "webgpu" && await i("webgpu", _e(), e, r), t === "webnn" && await i("webnn", _e(), e);
             }
         }, "kr"), ft = new Map, Od = o((e)=>{
-            let t = ye(), r = t.stackSave();
+            let t = _e(), r = t.stackSave();
             try {
                 let i = t.PTR_SIZE, a = t.stackAlloc(2 * i);
                 t._OrtGetInputOutputCount(e, a, a + i) !== 0 && me("Can't get session input/output count.");
@@ -15845,7 +15845,7 @@ ${n}`, l = r.createShaderModule({
                 t.stackRestore(r);
             }
         }, "qy"), da = o((e, t)=>{
-            let r = ye(), i = r.stackSave(), a = 0;
+            let r = _e(), i = r.stackSave(), a = 0;
             try {
                 let n = r.PTR_SIZE, s = r.stackAlloc(2 * n);
                 r._OrtGetInputOutputMetadata(e, t, s, s + n) !== 0 && me("Can't get session input/output metadata.");
@@ -15870,14 +15870,14 @@ ${n}`, l = r.createShaderModule({
                 r.stackRestore(i), a !== 0 && r._OrtFree(a);
             }
         }, "Hc"), Fr = o((e)=>{
-            let t = ye(), r = t._malloc(e.byteLength);
+            let t = _e(), r = t._malloc(e.byteLength);
             if (r === 0) throw new Error(`Can't create a session. failed to allocate a buffer of size ${e.byteLength}.`);
             return t.HEAPU8.set(e, r), [
                 r,
                 e.byteLength
             ];
         }, "Jt"), rn = o(async (e, t)=>{
-            let r, i, a = ye();
+            let r, i, a = _e();
             Array.isArray(e) ? [r, i] = e : e.buffer === a.HEAPU8.buffer ? [r, i] = [
                 e.byteOffset,
                 e.byteLength
@@ -15973,7 +15973,7 @@ ${n}`, l = r.createShaderModule({
                 a._free(r), s !== 0 && a._OrtReleaseSessionOptions(s) !== 0 && me("Can't release session options."), d.forEach((f)=>a._free(f)), a.unmountExternalData?.();
             }
         }, "Pr"), an = o((e)=>{
-            let t = ye(), r = ft.get(e);
+            let t = _e(), r = ft.get(e);
             if (!r) throw new Error(`cannot release session. invalid session id: ${e}`);
             let [i, a, n, s, l] = r;
             s && (l && t._OrtClearBoundOutputs(s.handle) !== 0 && me("Can't clear bound outputs."), t._OrtReleaseBinding(s.handle) !== 0 && me("Can't release IO binding.")), t.jsepOnReleaseSession?.(e), t.webnnOnReleaseSession?.(e), t.webgpuOnReleaseSession?.(e), a.forEach((d)=>t._OrtFree(d)), n.forEach((d)=>t._OrtFree(d)), t._OrtReleaseSession(i) !== 0 && me("Can't release session."), ft.delete(e);
@@ -15982,7 +15982,7 @@ ${n}`, l = r.createShaderModule({
                 t.push(0);
                 return;
             }
-            let l = ye(), d = l.PTR_SIZE, c = e[0], m = e[1], f = e[3], y = f, _, w;
+            let l = _e(), d = l.PTR_SIZE, c = e[0], m = e[1], f = e[3], y = f, _, w;
             if (c === "string" && (f === "gpu-buffer" || f === "ml-tensor")) throw new Error("String tensor is not supported on GPU.");
             if (s && f !== "gpu-buffer") throw new Error(`External buffer must be provided for input/output index ${n} when enableGraphCapture is true.`);
             if (f === "gpu-buffer") {
@@ -16031,7 +16031,7 @@ ${n}`, l = r.createShaderModule({
                 l.stackRestore(v);
             }
         }, "Fc"), nn = o(async (e, t, r, i, a, n)=>{
-            let s = ye(), l = s.PTR_SIZE, d = ft.get(e);
+            let s = _e(), l = s.PTR_SIZE, d = ft.get(e);
             if (!d) throw new Error(`cannot run inference. invalid session id: ${e}`);
             let c = d[0], m = d[1], f = d[2], y = d[3], _ = d[4], w = d[5], v = t.length, T = i.length, x = 0, $ = [], E = [], k = [], z = [], A = [], O = s.stackSave(), S = s.stackAlloc(v * l), P = s.stackAlloc(v * l), W = s.stackAlloc(T * l), X = s.stackAlloc(T * l);
             try {
@@ -16173,7 +16173,7 @@ ${n}`, l = r.createShaderModule({
                 s.webnnOnRunEnd?.(c), s.stackRestore(O), E.forEach((F)=>s._OrtReleaseTensor(F)), k.forEach((F)=>s._OrtReleaseTensor(F)), z.forEach((F)=>s._free(F)), x !== 0 && s._OrtReleaseRunOptions(x), $.forEach((F)=>s._free(F));
             }
         }, "zr"), sn = o((e)=>{
-            let t = ye(), r = ft.get(e);
+            let t = _e(), r = ft.get(e);
             if (!r) throw new Error("invalid session id");
             let i = r[0], a = t._OrtEndProfiling(i);
             a === 0 && me("Can't get an profile file name."), t._OrtFree(a);
@@ -16186,7 +16186,7 @@ ${n}`, l = r.createShaderModule({
             return t;
         }, "Br");
     }), mt, Pe, Dt, rr, ir, Nr, ca, Mr, xt, St, Rd, of, uf, lf, df, pf, cf, hf, ff = q(()=>{
-        qe(), sf(), Rt(), Ma(), mt = o(()=>!!we.wasm.proxy && typeof document < "u", "Rt"), Dt = !1, rr = !1, ir = !1, Mr = new Map, xt = o((e, t)=>{
+        qe(), sf(), Rt(), Ma(), mt = o(()=>!!ye.wasm.proxy && typeof document < "u", "Rt"), Dt = !1, rr = !1, ir = !1, Mr = new Map, xt = o((e, t)=>{
             let r = Mr.get(e);
             r ? r.push(t) : Mr.set(e, [
                 t
@@ -16223,7 +16223,7 @@ ${n}`, l = r.createShaderModule({
                             ];
                             let a = {
                                 type: "init-wasm",
-                                in: we
+                                in: ye
                             };
                             !a.in.wasm.wasmPaths && (r || ga) && (a.in.wasm.wasmPaths = {
                                 wasm: new URL("" + new URL("ort-wasm-simd-threaded.jsep-C887KxcQ.wasm", import.meta.url).href, import.meta.url).href
@@ -16234,7 +16234,7 @@ ${n}`, l = r.createShaderModule({
                     }, t);
                 });
                 try {
-                    await Da(we.wasm), await en(we), rr = !0;
+                    await Da(ye.wasm), await en(ye), rr = !0;
                 } catch (e) {
                     throw ir = !0, e;
                 } finally{
@@ -16251,12 +16251,12 @@ ${n}`, l = r.createShaderModule({
                     type: "init-ep",
                     in: {
                         epName: e,
-                        env: we
+                        env: ye
                     }
                 };
                 Pe.postMessage(i);
             });
-            await tn(we, e);
+            await tn(ye, e);
         }, "Kc"), lf = o(async (e)=>mt() ? (St(), new Promise((t, r)=>{
                 xt("copy-from", [
                     t,
@@ -16448,12 +16448,12 @@ ${n}`, l = r.createShaderModule({
     });
     var Ca, Aa, yf, jy = q(()=>{
         qe(), ff(), Fy(), Ca = o(()=>{
-            (typeof we.wasm.initTimeout != "number" || we.wasm.initTimeout < 0) && (we.wasm.initTimeout = 0);
-            let e = we.wasm.simd;
-            if (typeof e != "boolean" && e !== void 0 && e !== "fixed" && e !== "relaxed" && (console.warn(`Property "env.wasm.simd" is set to unknown value "${e}". Reset it to \`false\` and ignore SIMD feature checking.`), we.wasm.simd = !1), typeof we.wasm.proxy != "boolean" && (we.wasm.proxy = !1), typeof we.wasm.trace != "boolean" && (we.wasm.trace = !1), typeof we.wasm.numThreads != "number" || !Number.isInteger(we.wasm.numThreads) || we.wasm.numThreads <= 0) if (typeof self < "u" && !self.crossOriginIsolated) we.wasm.numThreads = 1;
+            (typeof ye.wasm.initTimeout != "number" || ye.wasm.initTimeout < 0) && (ye.wasm.initTimeout = 0);
+            let e = ye.wasm.simd;
+            if (typeof e != "boolean" && e !== void 0 && e !== "fixed" && e !== "relaxed" && (console.warn(`Property "env.wasm.simd" is set to unknown value "${e}". Reset it to \`false\` and ignore SIMD feature checking.`), ye.wasm.simd = !1), typeof ye.wasm.proxy != "boolean" && (ye.wasm.proxy = !1), typeof ye.wasm.trace != "boolean" && (ye.wasm.trace = !1), typeof ye.wasm.numThreads != "number" || !Number.isInteger(ye.wasm.numThreads) || ye.wasm.numThreads <= 0) if (typeof self < "u" && !self.crossOriginIsolated) ye.wasm.numThreads = 1;
             else {
                 let t = typeof navigator > "u" ? Og("node:os").cpus().length : navigator.hardwareConcurrency;
-                we.wasm.numThreads = Math.min(4, Math.ceil((t || 1) / 2));
+                ye.wasm.numThreads = Math.min(4, Math.ceil((t || 1) / 2));
             }
         }, "tp"), Aa = class {
             static{
@@ -16476,11 +16476,12 @@ ${n}`, l = r.createShaderModule({
         let e = (jy(), lr(gf)).wasmBackend;
         Ut("webgpu", e, 5), Ut("webnn", e, 5), Ut("cpu", e, 10), Ut("wasm", e, 10);
     }
-    Object.defineProperty(we.versions, "web", {
+    Object.defineProperty(ye.versions, "web", {
         value: Ky,
         enumerable: !0
     });
-    we.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/";
+    ye.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/";
+    Yy = ye;
     _f = class {
         static{
             o(this, "InferenceSession");
@@ -16506,7 +16507,7 @@ ${n}`, l = r.createShaderModule({
         }
     };
     const Qy = 60;
-    Yy = function(e, t, r, i) {
+    Xy = function(e, t, r, i) {
         let a = -1, n = 0, s = !1, l = !1, d = !0, c = null;
         const m = [], f = [], y = [], _ = Math.max(e * 10, .1);
         async function w(T) {
@@ -16551,7 +16552,7 @@ ${n}`, l = r.createShaderModule({
             }
         };
     };
-    o(Yy, "renderLoop");
+    o(Xy, "renderLoop");
     function fa(e, t) {
         e.push(t), e.length > Qy && e.shift();
     }
@@ -16564,4 +16565,4 @@ ${n}`, l = r.createShaderModule({
     }
     o(ma, "average");
 })();
-export { _f as I, Yy as r, __tla };
+export { _f as I, Yy as e, Xy as r, __tla };
