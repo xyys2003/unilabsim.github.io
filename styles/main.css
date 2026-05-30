@@ -227,6 +227,8 @@ button { font: inherit; }
   overflow: hidden;
   isolation: isolate;
   min-height: 640px;
+  /* no dedicated background — inherits the site's dark page bg (+ faint
+     full-page teaser backdrop) like every other section. */
 }
 .hero__canvas {
   position: absolute;
@@ -262,28 +264,8 @@ button { font: inherit; }
   box-shadow: 0 0 20px rgba(34, 211, 238, 0.18);
 }
 .hero__hud.is-visible { opacity: 1; }
-.hero::before {
-  /* atmospheric glows */
-  content: '';
-  position: absolute; inset: -10% -5% -20% -5%;
-  z-index: -2;
-  background:
-    radial-gradient(900px 600px at 12% 95%, rgba(139, 92, 246, 0.22), transparent 60%),
-    radial-gradient(800px 520px at 88% 5%,  rgba(34, 211, 238, 0.16), transparent 60%),
-    radial-gradient(700px 500px at 50% 110%, rgba(236, 72, 153, 0.10), transparent 65%);
-  pointer-events: none;
-}
-.hero::after {
-  /* faint dot grid texture */
-  content: '';
-  position: absolute; inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 0%, transparent 75%);
-          mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 0%, transparent 75%);
-  pointer-events: none;
-}
+/* hero atmosphere (corner glows + dot grid) removed so the hero background
+   matches every other section exactly — just the site's dark page bg. */
 
 .eyebrow {
   display: inline-block;
@@ -1210,6 +1192,8 @@ iframe.iframe-slot {
 /* dial down the wide wordmark marks (AMD, Sharpa, Dexmal, Motphys) so they
    don't tower over the crest logos. */
 .authors__logos img.logo--sm { height: 20px; max-width: 115px; }
+/* WTU's crest reads small at the default height — bump it up a touch. */
+.authors__logos img.logo--lg { height: 38px; max-width: 160px; }
 .authors__text {
   margin-top: var(--space-5);
   text-align: center;
