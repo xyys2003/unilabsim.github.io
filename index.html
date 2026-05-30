@@ -188,7 +188,7 @@
       </p>
 
       <div class="arch">
-        <figure class="figure figure--paper">
+        <figure class="figure figure--paper figure--narrow">
           <img src="/assets/figures/pipeline-timeline.png" width="1990" height="940"
                alt="One-cycle pipeline timeline showing CPU collection overlapping GPU learning in wall-clock time, with parameter synchronization near rollout boundaries.">
           <figcaption>
@@ -229,13 +229,13 @@
           <div class="matrix__label">Physics backends</div>
           <div class="matrix__chips">
             <a class="chip chip--featured" href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener">MotrixSim</a>
-            <span class="chip">MuJoCo (mj_step)</span>
+            <span class="chip">MuJoCo</span>
           </div>
         </div>
         <div class="matrix__row">
           <div class="matrix__label">Platforms</div>
           <div class="matrix__chips">
-            <span class="chip chip--featured chip--with-icon">
+            <span class="chip chip--with-icon">
               <img class="chip__icon" src="/assets/platform/Apple.svg" alt="">
               Apple Silicon (MPS / MLX)
             </span>
@@ -256,7 +256,6 @@
         <div class="matrix__row">
           <div class="matrix__label">Robots</div>
           <div class="matrix__chips">
-            <span class="chip">Manipulator arms</span>
             <span class="chip">Quadrupeds (Go1 / Go2)</span>
             <span class="chip">Humanoids (G1)</span>
             <span class="chip">Dexterous hands (Allegro / Sharpa)</span>
@@ -270,7 +269,7 @@
             <span class="chip">APPO</span>
             <span class="chip">SAC</span>
             <span class="chip">TD3</span>
-            <span class="chip">FastSAC / FlashSAC</span>
+            <span class="chip">FlashSAC</span>
             <span class="chip">HORA</span>
             <span class="chip">HIM-PPO</span>
           </div>
@@ -283,8 +282,7 @@
             <span class="chip">Dancing</span>
             <span class="chip">Flipping</span>
             <span class="chip">Skating</span>
-            <span class="chip">Stair traversal</span>
-            <span class="chip">Transport / loco-manip</span>
+            <span class="chip">loco-manip</span>
             <span class="chip">Dexterous manipulation</span>
           </div>
         </div>
@@ -341,7 +339,7 @@
               </td>
             </tr>
             <tr>
-              <th scope="row">mjlab (MuJoCo-Warp)</th>
+              <th scope="row">mjlab</th>
               <td><span class="mark yes">●</span></td>
               <td><span class="mark no">○</span></td>
               <td><span class="mark partial">◐</span></td>
@@ -492,15 +490,13 @@
         <article class="task" data-task-id="go1-joystick-flat">
           <header class="task__head">
             <h4 class="task__title">Go1 — Joystick (flat)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Quadruped · Go1</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go1-joystick-flat" data-motrix-key="unilab/go1_joystick_flat_ppo" data-motrix-title="MotrixSim — Go1 joystick (flat) · PPO"><img class="slot-preview" src="/assets/previews/go1_joystick_flat_ppo.jpg" alt="MotrixSim — Go1 joystick (flat) · PPO preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — Go1 joystick (flat) · PPO"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -513,15 +509,13 @@
         <article class="task" data-task-id="go2-joystick-flat">
           <header class="task__head">
             <h4 class="task__title">Go2 — Joystick (flat)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Quadruped · Go2</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2-joystick-flat" data-motrix-key="unilab/go2_joystick_flat" data-motrix-title="MotrixSim — Go2 joystick (flat)"><img class="slot-preview" src="/assets/previews/go2_joystick_flat.jpg" alt="MotrixSim — Go2 joystick (flat) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — Go2 joystick (flat)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -534,15 +528,13 @@
         <article class="task" data-task-id="go2-handstand">
           <header class="task__head">
             <h4 class="task__title">Go2 — Handstand</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Quadruped · Go2</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2-handstand" data-motrix-key="unilab/go2_handstand" data-motrix-title="MotrixSim — Go2 handstand"><img class="slot-preview" src="/assets/previews/go2_handstand.jpg" alt="MotrixSim — Go2 handstand preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — Go2 handstand"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -554,15 +546,13 @@
         <article class="task" data-task-id="go2-joystick-rough">
           <header class="task__head">
             <h4 class="task__title">Go2 — Joystick (rough)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Quadruped · Go2</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2-joystick-rough" data-motrix-key="unilab/go2_joystick_rough" data-motrix-title="MotrixSim — Go2 joystick (rough terrain)"><img class="slot-preview" src="/assets/previews/go2_joystick_rough.jpg" alt="MotrixSim — Go2 joystick (rough terrain) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — Go2 joystick (rough terrain)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -580,15 +570,13 @@
         <article class="task" data-task-id="go2w-joystick-rough-tiles">
           <header class="task__head">
             <h4 class="task__title">Go2w — Joystick rough tiles</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Wheeled-leg · Go2w</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-go2w-rough-tiles" data-motrix-key="unilab/go2w_rough_tiles" data-motrix-title="MotrixSim — Go2W tiles (rough)"><img class="slot-preview" src="/assets/previews/go2w_rough_tiles.jpg" alt="MotrixSim — Go2W tiles (rough) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — Go2W tiles (rough)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -606,15 +594,13 @@
         <article class="task" data-task-id="g1-walk-flat-sac">
           <header class="task__head">
             <h4 class="task__title">G1 — Walk (flat) · SAC</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">SAC (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-walk-flat-sac" data-motrix-key="unilab/g1_walk_flat_sac" data-motrix-title="MotrixSim — G1 walk (flat) · SAC"><img class="slot-preview" src="/assets/previews/g1_walk_flat_sac.jpg" alt="MotrixSim — G1 walk (flat) · SAC preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 walk (flat) · SAC"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -626,15 +612,13 @@
         <article class="task" data-task-id="g1-walk-rough">
           <header class="task__head">
             <h4 class="task__title">G1 — Walk (rough)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">SAC (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-walk-rough" data-motrix-key="unilab/g1_walk_rough" data-motrix-title="MotrixSim — G1 walk (rough)"><img class="slot-preview" src="/assets/previews/g1_walk_rough.jpg" alt="MotrixSim — G1 walk (rough) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 walk (rough)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -652,15 +636,13 @@
         <article class="task" data-task-id="g1-sac-wbt-dance">
           <header class="task__head">
             <h4 class="task__title">G1 — Dance (SAC WBT)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">SAC (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-sac-wbt-dance" data-motrix-key="unilab/g1_sac_wbt_dance" data-motrix-title="MotrixSim — G1 dance (SAC WBT)"><img class="slot-preview" src="/assets/previews/g1_sac_wbt_dance.jpg" alt="MotrixSim — G1 dance (SAC WBT) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 dance (SAC WBT)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -672,15 +654,13 @@
         <article class="task" data-task-id="g1-motion-tracking-dance">
           <header class="task__head">
             <h4 class="task__title">G1 — Dance (motion tracking)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-motion-tracking-dance" data-motrix-key="unilab/g1_motion_tracking_dance" data-motrix-title="MotrixSim — G1 dance (motion tracking)"><img class="slot-preview" src="/assets/previews/g1_motion_tracking_dance.jpg" alt="MotrixSim — G1 dance (motion tracking) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 dance (motion tracking)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -692,15 +672,13 @@
         <article class="task" data-task-id="g1-motion-tracking-shuttle">
           <header class="task__head">
             <h4 class="task__title">G1 — Shuttle run (motion tracking)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-motion-tracking-shuttle" data-motrix-key="unilab/g1_motion_tracking_shuttle" data-motrix-title="MotrixSim — G1 shuttle run (motion tracking)"><img class="slot-preview" src="/assets/previews/g1_motion_tracking_shuttle.jpg" alt="MotrixSim — G1 shuttle run (motion tracking) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 shuttle run (motion tracking)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -712,16 +690,14 @@
         <article class="task" data-task-id="g1-box-tracking">
           <header class="task__head">
             <h4 class="task__title">G1 — Box tracking</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">Motion tracking</span>
             <span class="meta-chip">Object: large box</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-box-tracking" data-motrix-key="unilab/g1_box_tracking" data-motrix-title="MotrixSim — G1 box tracking"><img class="slot-preview" src="/assets/previews/g1_box_tracking.jpg" alt="MotrixSim — G1 box tracking preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 box tracking"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -733,15 +709,13 @@
         <article class="task" data-task-id="g1-flip-tracking-backflip">
           <header class="task__head">
             <h4 class="task__title">G1 — Backflip (flip tracking)</h4>
-            <span class="task__badge task__badge--inprogress">In progress</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-flip-tracking" data-motrix-key="unilab/g1_flip_tracking" data-motrix-title="MotrixSim — G1 backflip (flip tracking)"><img class="slot-preview" src="/assets/previews/g1_flip_tracking.jpg" alt="MotrixSim — G1 backflip (flip tracking) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 backflip (flip tracking)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -753,15 +727,13 @@
         <article class="task" data-task-id="g1-wall-flip-tracking">
           <header class="task__head">
             <h4 class="task__title">G1 — Wall back-flip (flip tracking)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-wall-flip-tracking" data-motrix-key="unilab/g1_wall_flip_tracking" data-motrix-title="MotrixSim — G1 wall back-flip (flip tracking)"><img class="slot-preview" src="/assets/previews/g1_wall_flip_tracking.jpg" alt="MotrixSim — G1 wall back-flip (flip tracking) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 wall back-flip (flip tracking)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -773,16 +745,14 @@
         <article class="task" data-task-id="g1-climb-tracking">
           <header class="task__head">
             <h4 class="task__title">G1 — Climb (motion tracking)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">Motion tracking</span>
             <span class="meta-chip">PPO (torch)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-g1-climb-tracking" data-motrix-key="unilab/g1_climb_tracking" data-motrix-title="MotrixSim — G1 climb (motion tracking)"><img class="slot-preview" src="/assets/previews/g1_climb_tracking.jpg" alt="MotrixSim — G1 climb (motion tracking) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — G1 climb (motion tracking)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -800,15 +770,13 @@
         <article class="task task--planned" data-task-id="allegro-inhand">
           <header class="task__head">
             <h4 class="task__title">Allegro — In-hand reorient</h4>
-            <span class="task__badge task__badge--planned">Planned</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Dexterous hand · Allegro</span>
             <span class="meta-chip">PPO / APPO</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-allegro-inhand" data-motrix-key="unilab/allegro_inhand" data-motrix-title="MotrixSim — Allegro in-hand reorientation"><img class="slot-preview" src="/assets/previews/allegro_inhand.jpg" alt="MotrixSim — Allegro in-hand reorientation preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — Allegro in-hand reorientation"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -820,15 +788,13 @@
         <article class="task task--planned" data-task-id="sharpa-inhand">
           <header class="task__head">
             <h4 class="task__title">Sharpa — In-hand reorient</h4>
-            <span class="task__badge task__badge--planned">Planned</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Dexterous hand · Sharpa</span>
             <span class="meta-chip">PPO / APPO</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-sharpa-inhand" data-motrix-key="unilab/sharpa_inhand" data-motrix-title="MotrixSim — Sharpa in-hand reorientation"><img class="slot-preview" src="/assets/previews/sharpa_inhand.jpg" alt="MotrixSim — Sharpa in-hand reorientation preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — Sharpa in-hand reorientation"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -840,15 +806,13 @@
         <article class="task task--planned" data-task-id="hora-distill">
           <header class="task__head">
             <h4 class="task__title">HORA distillation — Sharpa</h4>
-            <span class="task__badge task__badge--planned">Planned</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Dexterous hand · Sharpa</span>
             <span class="meta-chip">HORA (distill)</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="placeholder iframe-slot ratio-16x9" data-iframe-id="sim-motrix-hora-distill" data-label="MotrixSim web iframe — planned"></div>
             </figure>
           </div>
@@ -860,15 +824,13 @@
         <article class="task task--planned" data-task-id="loco-manip">
           <header class="task__head">
             <h4 class="task__title">Loco-manipulation</h4>
-            <span class="task__badge task__badge--planned">Planned</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Quadruped · Go2+airbot</span>
             <span class="meta-chip">PPO</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-loco-manip" data-motrix-key="unilab/go2_arm_manip_loco" data-motrix-title="MotrixSim — Go2 + arm manipulation/locomotion"><img class="slot-preview" src="/assets/previews/go2_arm_manip_loco.jpg" alt="MotrixSim — Go2 + arm manipulation/locomotion preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — Go2 + arm manipulation/locomotion"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -886,15 +848,13 @@
         <article class="task" data-task-id="macos-go2">
           <header class="task__head">
             <h4 class="task__title">macOS — Go2 joystick (flat)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">M3 / M5 Max · MacBookNeo</span>
             <span class="meta-chip">PPO on MotrixSim</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-go2" data-motrix-key="unilab/macos_go2_joystick_flat_ppo" data-motrix-title="MotrixSim — macOS Go2 joystick (flat)"><img class="slot-preview" src="/assets/previews/macos_go2_joystick_flat_ppo.jpg" alt="MotrixSim — macOS Go2 joystick (flat) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — macOS Go2 joystick (flat)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -906,15 +866,13 @@
         <article class="task" data-task-id="macos-g1">
           <header class="task__head">
             <h4 class="task__title">macOS — G1 walk (flat)</h4>
-            <span class="task__badge task__badge--done">Done</span>
-          </header>
-          <div class="task__meta">
+            <div class="task__meta">
             <span class="meta-chip">Apple Silicon · MPS</span>
             <span class="meta-chip">FastSAC</span>
           </div>
+          </header>
           <div class="task__sims">
             <figure class="sim">
-              <figcaption class="sim__caption">MotrixSim</figcaption>
               <div class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-macos-g1" data-motrix-key="unilab/macos_g1_walk_flat_ppo" data-motrix-title="MotrixSim — macOS G1 walk (flat)"><img class="slot-preview" src="/assets/previews/macos_g1_walk_flat_ppo.jpg" alt="MotrixSim — macOS G1 walk (flat) preview" loading="lazy" decoding="async"/><button class="slot-play" type="button" aria-label="Play MotrixSim — macOS G1 walk (flat)"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><span class="slot-spinner" aria-hidden="true"></span></div>
             </figure>
           </div>
@@ -952,7 +910,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr class="ptable__highlight">
+            <tr>
               <td>
                 <span class="platform-name">
                   <span class="platform-icon platform-icon--sm" title="Apple Silicon">
@@ -960,7 +918,6 @@
                   </span>
                   <strong>macOS · MPS / MLX</strong>
                 </span>
-                <span class="row-flag">first-class</span>
               </td>
               <td>M3 / M5 Max, MacBookNeo</td>
               <td><strong>MotrixSim</strong> / MuJoCo</td>
@@ -1027,7 +984,7 @@
       </figure>
 
       <div class="logo-row" aria-label="Platform logos">
-        <div class="logo-slot platform-logo-slot logo-slot--featured" title="Apple Silicon">
+        <div class="logo-slot platform-logo-slot" title="Apple Silicon">
           <img src="/assets/platform/Apple.svg" alt="">
         </div>
         <div class="logo-slot platform-logo-slot" title="NVIDIA CUDA">
@@ -1156,7 +1113,7 @@
       <p class="footer__heading">Related projects</p>
       <ul>
         <li><a href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener">MotrixSim</a> — physics engine</li>
-        <li><a href="https://github.com/Motphys/MotrixLab" target="_blank" rel="noopener">MotrixLab</a> — RL framework on MotrixSim (SKRL / RSLRL)</li>
+        <li><a href="https://arxiv.org/abs/2605.24922" target="_blank" rel="noopener">MuJoCoUni</a> — physics backend</li>
       </ul>
     </div>
     <div class="footer__col">
