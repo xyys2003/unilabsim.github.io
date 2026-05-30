@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
   <link rel="stylesheet" href="/styles/main.css">
 <!-- motrix-prefetch:begin -->
-<script>window.__motrixPrefetch=["./examples/static/index-CN-xpfFs.js", "./examples/static/motrixsim_web_bg-EEg63xvr.wasm", "./examples/static/ort-wasm-simd-threaded.jsep-B7eiw-bo.mjs", "./examples/static/ort-wasm-simd-threaded.jsep-C887KxcQ.wasm", "./examples/static/render-app-B_gEShd4.js", "./examples/static/run-CFw4Yu1E.js", "./examples/static/unilab_runner-Tg6L6psG.js"];</script>
+<script>window.__motrixPrefetch=["./examples/static/index-C-Uzgkf9.js", "./examples/static/motrixsim_web_bg-sPmxagIr.wasm", "./examples/static/ort-wasm-simd-threaded.jsep-B7eiw-bo.mjs", "./examples/static/ort-wasm-simd-threaded.jsep-C887KxcQ.wasm", "./examples/static/render-app-Ct7LwOPV.js", "./examples/static/run-CFw4Yu1E.js", "./examples/static/unilab_runner-BFnY0q41.js"];</script>
 <!-- motrix-prefetch:end -->
 </head>
 <body>
@@ -1168,18 +1168,17 @@
 <script src="/scripts/main.js" defer></script>
 <script src="/scripts/motrixsim_roving.js" defer></script>
 
-<!-- motrix-roving-iframe — the single live demo iframe. motrixsim_roving.js
-     reparents it into whichever card the user hits Play on, where it sits
-     position:absolute filling the slot and scrolls natively with the page (no
-     fixed-position scroll lag). src is set on Play. -->
-<iframe
-  id="motrix-roving"
-  title="MotrixSim demo"
-  allow="autoplay; fullscreen"
-  allowfullscreen
-  sandbox="allow-scripts allow-same-origin allow-pointer-lock"
-  style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; z-index: 2; background: #000; transition: opacity 200ms ease-out;"
-></iframe>
+<!-- motrix-stage — the single live demo, embedded inline (no iframe). There is
+     one Bevy/wasm context: motrixsim_roving.js loads the examples app once,
+     reparents this stage into whichever card the user hits Play on (it fills the
+     slot and scrolls natively with the page), and switches scenes in-place over
+     postMessage. The canvas keeps its WebGL context across card moves, so
+     switching is instant with no reload. -->
+<div id="motrix-stage" aria-hidden="true">
+  <canvas id="bevy" tabindex="0" aria-label="MotrixRender"></canvas>
+  <div id="perf-stats"></div>
+  <div id="error-message"></div>
+</div>
 
 </body>
 </html>

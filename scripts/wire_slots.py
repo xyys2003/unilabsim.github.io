@@ -1,10 +1,11 @@
-"""Convert per-demo motrix iframes into empty slot <div>s plus a single
-floating "roving" iframe at the end of <body>.
+"""Convert per-demo motrix iframes into empty slot <div>s plus a single inline
+demo stage (#motrix-stage) at the end of <body>.
 
-The roving controller (scripts/motrixsim_roving.js) tracks scroll position
-and snaps the iframe over whichever slot is currently the most visible,
-switching its scene via URL hash on the way. One wasm context, one GPU
-context — perf is identical to a single standalone demo.
+The controller (scripts/motrixsim_roving.js) loads the examples app ONCE in
+"host-mount" mode (no iframe), reparents #motrix-stage into whichever card the
+user hits Play on, and switches the scene in-place over postMessage. One wasm
+context, one GPU context — and moving the <canvas> between cards keeps its WebGL
+context, so switching is instant with no reload.
 
 Reversible: the slot keeps the same `data-iframe-id` it had before and an
 extra `data-motrix-key` carrying the unilab example key, so the original
@@ -21,22 +22,20 @@ IFRAME_RE = re.compile(
     r'<iframe class="iframe-slot ratio-16x9" data-iframe-id="sim-motrix-(?P<id>[^"]+)" src="\.\/examples\/#(?P<key>[^"]+)" title="(?P<title>[^"]*)"[^>]*></iframe>'
 )
 
-ROVING_MARKER = "<!-- motrix-roving-iframe -->"
+ROVING_MARKER = 'id="motrix-stage"'
 
 ROVING_HTML = """
-<!-- motrix-roving-iframe — the single live demo iframe. motrixsim_roving.js
-     reparents it into whichever card the user hits Play on, where it sits
-     position:absolute filling the slot and scrolls natively with the page (no
-     fixed-position scroll lag). src is set on Play. -->
-<iframe
-  id="motrix-roving"
-  title="MotrixSim demo"
-  allow="autoplay; fullscreen"
-  allowfullscreen
-  sandbox="allow-scripts allow-same-origin allow-pointer-lock"
-  style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; z-index: 2; background: #000; transition: opacity 200ms ease-out;"
-></iframe>
-"""
+<!-- motrix-stage — the single live demo, embedded inline (no iframe). There is
+     one Bevy/wasm context: motrixsim_roving.js loads the examples app once,
+     reparents this stage into whichever card the user hits Play on (it fills the
+     slot and scrolls natively with the page), and switches scenes in-place over
+     postMessage. The canvas keeps its WebGL context across card moves, so
+     switching is instant with no reload. -->
+<div id="motrix-stage" aria-hidden="true">
+  <canvas id="bevy" tabindex="0" aria-label="MotrixRender"></canvas>
+  <div id="perf-stats"></div>
+  <div id="error-message"></div>
+</div>"""
 
 
 def main() -> None:
