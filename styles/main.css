@@ -723,21 +723,21 @@ a.chip--featured:hover { box-shadow: 0 0 22px rgba(34, 211, 238, 0.32); }
   font-weight: 500;
 }
 
-/* task gallery — one card per row */
+/* task gallery — compact two-column demo cards */
 .task-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 .task {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: var(--space-5) var(--space-6) var(--space-5);
+  padding: var(--space-4);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   transition: border-color .2s;
 }
 .task:hover { border-color: rgba(34,211,238,0.30); }
@@ -755,7 +755,7 @@ a.chip--featured:hover { box-shadow: 0 0 22px rgba(34, 211, 238, 0.32); }
   gap: var(--space-3);
 }
 .task__title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -781,22 +781,19 @@ a.chip--featured:hover { box-shadow: 0 0 22px rgba(34, 211, 238, 0.32); }
 .meta-chip {
   display: inline-flex;
   align-items: center;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-muted);
   background: rgba(255,255,255,0.04);
   border: 1px solid var(--border);
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 6px;
   letter-spacing: -0.005em;
 }
 .meta-chip + .meta-chip { /* no extra style needed; gap handles spacing */ }
 
 .task__sims {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: var(--space-5);
-  align-items: start;
+  display: block;
 }
 .sim { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .sim__caption {
@@ -817,32 +814,8 @@ a.chip--featured:hover { box-shadow: 0 0 22px rgba(34, 211, 238, 0.32); }
   box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.06);
 }
 
-/* right-side panel for per-task introduction text */
-.task__panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  /* nudge down so the heading aligns with the iframe top, not the caption */
-  padding-top: calc(12px + var(--space-2));
-}
-.task__panel-title {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  margin: 0;
-}
-.task__panel-body {
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--text-muted);
-  margin: 0;
-}
-
-/* iframe slot — placeholder styled for iframe-shaped content;
-   replace the whole <div class="placeholder iframe-slot ..."> with
-   <iframe class="iframe-slot ratio-16x9" src="..." loading="lazy" ...></iframe>
-   and the layout/aspect-ratio is preserved. */
+/* iframe slots reserve demo layout; preview/play controls are wired by the
+   roving MotrixSim controller. */
 .iframe-slot { background: var(--bg-deep); }
 iframe.iframe-slot {
   display: block;
@@ -1247,7 +1220,6 @@ iframe.iframe-slot {
   .results-grid  { grid-template-columns: 1fr; }
   .demo-grid     { grid-template-columns: repeat(2, 1fr); }
   .demo-grid--2  { grid-template-columns: 1fr; }
-  .task__sims    { grid-template-columns: 1fr; gap: var(--space-3); }
   .logo-row      { grid-template-columns: repeat(2, 1fr); }
   .footer__inner { grid-template-columns: 1fr; }
   .matrix__row   { grid-template-columns: 1fr; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
@@ -1262,6 +1234,7 @@ iframe.iframe-slot {
   .nav__links { display: none; }
   .metric-grid { grid-template-columns: repeat(2, 1fr); padding: var(--space-4); }
   .demo-grid { grid-template-columns: 1fr 1fr; }
+  .task-grid { grid-template-columns: 1fr; }
   .task { padding: var(--space-4) var(--space-4) var(--space-4); }
   .task__title { font-size: 16px; }
   .ctable th, .ctable td, .ptable th, .ptable td { padding: 10px 12px; font-size: 13px; }
