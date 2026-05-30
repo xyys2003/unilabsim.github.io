@@ -81,6 +81,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "ss01", "cv11";
 }
+/* faint full-page teaser backdrop — fixed behind all content, kept very low
+   opacity so charts and figures stay perfectly legible. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("/assets/teaser/teaser.png") center top / cover no-repeat;
+  opacity: 0.15;
+  pointer-events: none;
+}
 ::selection { background: rgba(34,211,238,0.32); color: #fff; }
 ::-webkit-scrollbar       { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
@@ -104,7 +115,7 @@ button { font: inherit; }
 .container--narrow { max-width: var(--container-sm); }
 
 .section { padding: var(--space-9) 0; }
-.section--alt { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section--alt { background: rgba(255, 255, 255, 0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 
 .section-eyebrow {
   font-size: 12px;
@@ -322,6 +333,19 @@ button { font: inherit; }
 
 /* ---------- teaser ---------- */
 .teaser { padding-bottom: var(--space-9); }
+/* placeholder slot for the upcoming teaser video (the still moved to the bg) */
+.teaser__placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: rgba(13, 19, 48, 0.45);
+  color: var(--text-soft);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
 
 /* ---------- figures / placeholders ---------- */
 .figure { margin: 0; }
@@ -1210,7 +1234,7 @@ iframe.iframe-slot {
 .authors__note a:hover { color: var(--accent-cyan); }
 /* ---------- footer ---------- */
 .footer {
-  background: var(--bg-deep);
+  background: rgba(4, 6, 20, 0.55);
   color: var(--text-muted);
   padding: var(--space-8) 0 var(--space-5);
   margin-top: 0;
