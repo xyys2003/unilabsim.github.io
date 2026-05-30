@@ -104,59 +104,59 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/base_link_left.glb",
-      "size": 417400
+      "size": 39484
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/base_link.glb",
-      "size": 158548
+      "size": 59924
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_0.0.glb",
-      "size": 56040
+      "size": 21604
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_1.0.glb",
-      "size": 68492
+      "size": 26560
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_12.0_left.glb",
-      "size": 209172
+      "size": 27876
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_12.0_right.glb",
-      "size": 196884
+      "size": 27852
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_13.0.glb",
-      "size": 22800
+      "size": 9428
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_14.0.glb",
-      "size": 46224
+      "size": 18208
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_15.0_tip.glb",
-      "size": 70328
+      "size": 27256
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_15.0.glb",
-      "size": 42768
+      "size": 16916
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_2.0.glb",
-      "size": 51984
+      "size": 20368
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_3.0_tip.glb",
-      "size": 70328
+      "size": 27252
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_3.0.glb",
-      "size": 18572
+      "size": 7816
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_4.0.glb",
-      "size": 23180
+      "size": 9568
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball.urdf",
@@ -168,7 +168,7 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/nontextured.glb",
-      "size": 787740
+      "size": 74576
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/nontextured.ply",
@@ -176,19 +176,11 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/texture_map.png",
-      "size": 3792497
-    },
-    {
-      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured_backup.glb",
-      "size": 4252052
-    },
-    {
-      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured_vhacd_backup.glb",
-      "size": 3072
+      "size": 120889
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured_vhacd.glb",
-      "size": 4096
+      "size": 4140
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured.dae",
@@ -196,7 +188,7 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured.glb",
-      "size": 4251932
+      "size": 466336
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured.mtl",
@@ -232,7 +224,7 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/common/plane.png",
-      "size": 1617597
+      "size": 410246
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/common/terrain.hfield",
@@ -240,219 +232,219 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/box_tracking/largebox.glb",
-      "size": 657276
+      "size": 124272
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/climb_20_z_scale_1/box1.glb",
-      "size": 1716
+      "size": 1760
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/climb_20_z_scale_1/box2.glb",
-      "size": 1596
+      "size": 1640
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/head_link.glb",
-      "size": 896196
+      "size": 84732
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_ankle_pitch_link.glb",
-      "size": 69576
+      "size": 26992
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_ankle_roll_link.glb",
-      "size": 628492
+      "size": 59688
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_elbow_link.glb",
-      "size": 86456
+      "size": 33436
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_index_0_link.glb",
-      "size": 457744
+      "size": 43676
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_index_1_link.glb",
-      "size": 1461712
+      "size": 137844
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_middle_0_link.glb",
-      "size": 457744
+      "size": 43676
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
+      "size": 137844
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_palm_link.glb",
-      "size": 2055368
+      "size": 193360
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
+      "size": 4100
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
+      "size": 43676
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
+      "size": 137844
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hip_pitch_link.glb",
-      "size": 175652
+      "size": 66676
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hip_roll_link.glb",
-      "size": 185732
+      "size": 70564
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hip_yaw_link.glb",
-      "size": 285664
+      "size": 27924
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_knee_link.glb",
-      "size": 821916
+      "size": 77880
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_rubber_hand.glb",
-      "size": 2196732
+      "size": 206712
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
+      "size": 65020
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_shoulder_roll_link.glb",
-      "size": 385516
+      "size": 36868
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
+      "size": 27828
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_wrist_pitch_link.glb",
-      "size": 83332
+      "size": 31856
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_wrist_roll_link.glb",
-      "size": 342724
+      "size": 32908
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_wrist_yaw_link.glb",
-      "size": 306720
+      "size": 29516
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/logo_link.glb",
-      "size": 234472
+      "size": 28148
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/pelvis_contour_link.glb",
-      "size": 1733748
+      "size": 163324
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/pelvis.glb",
-      "size": 1019192
+      "size": 96336
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_ankle_pitch_link.glb",
-      "size": 69576
+      "size": 26996
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_ankle_roll_link.glb",
-      "size": 628876
+      "size": 59724
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_elbow_link.glb",
-      "size": 86460
+      "size": 33308
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_index_0_link.glb",
-      "size": 457744
+      "size": 43676
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_index_1_link.glb",
-      "size": 1461716
+      "size": 137844
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_middle_0_link.glb",
-      "size": 457748
+      "size": 43680
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
+      "size": 137848
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_palm_link.glb",
-      "size": 2055372
+      "size": 193364
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
+      "size": 4104
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
+      "size": 43676
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
+      "size": 137844
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hip_pitch_link.glb",
-      "size": 175272
+      "size": 66536
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hip_roll_link.glb",
-      "size": 186216
+      "size": 70744
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hip_yaw_link.glb",
-      "size": 285668
+      "size": 27896
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_knee_link.glb",
-      "size": 819424
+      "size": 77632
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_rubber_hand.glb",
-      "size": 2105728
+      "size": 198180
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
+      "size": 65024
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_shoulder_roll_link.glb",
-      "size": 387056
+      "size": 37016
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
+      "size": 27820
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_wrist_pitch_link.glb",
-      "size": 77188
+      "size": 29556
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_wrist_roll_link.glb",
-      "size": 342632
+      "size": 32908
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_wrist_yaw_link.glb",
-      "size": 328612
+      "size": 31608
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
+      "size": 231672
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
+      "size": 32252
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
+      "size": 55292
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/g1_sphere_hand.xml",
@@ -496,27 +488,27 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/textures/rocky.png",
-      "size": 1645778
+      "size": 531554
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/calf.glb",
-      "size": 1391200
+      "size": 131224
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/hip.glb",
-      "size": 1446208
+      "size": 136304
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/thigh_mirror.glb",
-      "size": 913952
+      "size": 86924
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/thigh.glb",
-      "size": 762976
+      "size": 72212
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/trunk.glb",
-      "size": 5395236
+      "size": 506304
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go1/go1.xml",
@@ -528,63 +520,63 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/arm_base_0.glb",
-      "size": 24540
+      "size": 24184
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/arm_base_1.glb",
-      "size": 162004
+      "size": 40780
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/left.glb",
-      "size": 88624
+      "size": 27640
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link1.glb",
-      "size": 121532
+      "size": 30588
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link2_0.glb",
-      "size": 199524
+      "size": 50180
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link2_1.glb",
-      "size": 184128
+      "size": 46652
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link3_0.glb",
-      "size": 189608
+      "size": 47568
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link3_1.glb",
-      "size": 63560
+      "size": 63604
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link4.glb",
-      "size": 166940
+      "size": 41900
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link5_0.glb",
-      "size": 179568
+      "size": 45108
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link5_1.glb",
-      "size": 7188
+      "size": 7232
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link6.glb",
-      "size": 262720
+      "size": 65620
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/new_base_link.glb",
-      "size": 5198176
+      "size": 485488
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/right.glb",
-      "size": 88652
+      "size": 27644
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/slider_base_link_0.glb",
-      "size": 694248
+      "size": 64796
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/go2_with_arm_mjx_full_collision.xml",
@@ -600,83 +592,83 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_0.glb",
-      "size": 402800
+      "size": 278088
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_1.glb",
-      "size": 253596
+      "size": 140972
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_2.glb",
-      "size": 93512
+      "size": 58424
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_3.glb",
-      "size": 121296
+      "size": 76924
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_4.glb",
-      "size": 2205736
+      "size": 1584988
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_0.glb",
-      "size": 267836
+      "size": 186776
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_1.glb",
-      "size": 102896
+      "size": 72760
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_mirror_0.glb",
-      "size": 267816
+      "size": 186788
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_mirror_1.glb",
-      "size": 103004
+      "size": 72796
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_mirror.glb",
-      "size": 1587124
+      "size": 148232
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf.glb",
-      "size": 2158408
+      "size": 203000
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/foot.glb",
-      "size": 370484
+      "size": 41224
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/hip_0.glb",
-      "size": 846516
+      "size": 594408
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/hip_1.glb",
-      "size": 815744
+      "size": 581252
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/thigh_0.glb",
-      "size": 833636
+      "size": 575996
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/thigh_1.glb",
-      "size": 448992
+      "size": 327368
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/thigh_mirror_0.glb",
-      "size": 832208
+      "size": 575736
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/thigh_mirror_1.glb",
-      "size": 448652
+      "size": 327444
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/wheel_convex.glb",
-      "size": 76172
+      "size": 29200
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/wheel.glb",
-      "size": 871144
+      "size": 82244
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/go2.xml",
@@ -736,163 +728,163 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_elastomer_HB1_4F.glb",
-      "size": 275716
+      "size": 27864
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_elastomer_HB1_TH.glb",
-      "size": 298564
+      "size": 28740
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_elastomer.glb",
-      "size": 132052
+      "size": 50160
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_HB1_4F.glb",
-      "size": 184776
+      "size": 69904
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_HB1_TH.glb",
-      "size": 182860
+      "size": 69140
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_visual_HB1_4F.glb",
-      "size": 383616
+      "size": 36664
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_Visual_HB1_TH.glb",
-      "size": 323584
+      "size": 31096
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/elastomer_HB1_4F.glb",
-      "size": 144664
+      "size": 54852
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/elastomer_HB1_TH.glb",
-      "size": 203708
+      "size": 27856
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/elastomer_surface.glb",
-      "size": 348884
+      "size": 33828
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/elastomer.glb",
-      "size": 261556
+      "size": 27844
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/flange_A.glb",
-      "size": 289504
+      "size": 27612
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/flange_B.glb",
-      "size": 240544
+      "size": 27540
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/MCP_VL.glb",
-      "size": 72996
+      "size": 28000
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_DP_visual.glb",
-      "size": 308216
+      "size": 29604
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_DP.glb",
-      "size": 98444
+      "size": 37552
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_hand_C_MC_visual_.glb",
-      "size": 665296
+      "size": 63356
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_hand_C_MC_visual.glb",
-      "size": 665292
+      "size": 63356
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_hand_C_MC.glb",
-      "size": 168448
+      "size": 64056
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_MCP_VL_visual.glb",
-      "size": 310920
+      "size": 29832
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_MP_visual.glb",
-      "size": 355844
+      "size": 35084
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_MP.glb",
-      "size": 36424
+      "size": 14252
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_pinky_MC_visual.glb",
-      "size": 210344
+      "size": 27960
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_pinky_MC.glb",
-      "size": 41044
+      "size": 16032
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_PP_visual.glb",
-      "size": 539536
+      "size": 54496
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_PP.glb",
-      "size": 79336
+      "size": 30380
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_CMC_VL_visual.glb",
-      "size": 306520
+      "size": 29388
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_DP_visual.glb",
-      "size": 322820
+      "size": 31036
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_DP.glb",
-      "size": 64540
+      "size": 24812
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_MC_visual.glb",
-      "size": 601564
+      "size": 61816
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_MC.glb",
-      "size": 144436
+      "size": 54804
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_MCP_VL_visual.glb",
-      "size": 290004
+      "size": 27888
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_PP_visual.glb",
-      "size": 692288
+      "size": 69940
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_PP.glb",
-      "size": 83284
+      "size": 31872
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/thumb_DP_elastomer.glb",
-      "size": 120044
+      "size": 45700
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/thumb_elastomer_surface.glb",
-      "size": 487088
+      "size": 46448
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/thumb_elastomer.glb",
-      "size": 260700
+      "size": 27856
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/wrist_A.glb",
-      "size": 496560
+      "size": 71132
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/wrist_B.glb",
-      "size": 493312
+      "size": 54396
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/wrist_collision.glb",
-      "size": 11968
+      "size": 5076
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/right_sharpa_wave.xml",
