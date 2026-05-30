@@ -154,39 +154,59 @@
       }
     });
 
-    // Warm the demo-shared wasm + JS as soon as the page loads (during idle, so
-    // it doesn't compete with first paint) — by the time the user hits Play the
-    // ~54 MB of wasm is already in the page cache instead of a cold pull. The
-    // hashed file list is injected by scripts/inject_prefetch.py
-    // (window.__motrixPrefetch).
+    // Warm the demo-shared assets as soon as the page loads (during idle, so it
+    // doesn't compete with first paint) — by the time the user hits Play the
+    // ~54 MB of wasm is already in hand. The hashed file list is injected by
+    // scripts/inject_prefetch.py (window.__motrixPrefetch).
     //
-    // We use `rel=preload` / `modulepreload`, NOT `rel=prefetch`: prefetch only
-    // populates Chromium's *next-navigation* speculative cache, which is never
-    // consulted for a same-page subresource fetch — and the demo now runs inline
-    // (no iframe navigation on Play), so a prefetched file would be re-downloaded
-    // in full. preload/modulepreload warm the *current* page's cache, which the
-    // module import (`.js`/`.mjs`) and the wasm `fetch()`/`instantiateStreaming`
-    // reuse directly. Everything is same-origin, so no crossOrigin (an
-    // anonymous, credentials-omitted preload wouldn't match the same-origin,
-    // credentials-included load and would be ignored).
+    // The two big wasm runtimes are fetched ONCE into memory and exposed as
+    // Promises (window.__motrixCoreWasm / __motrixOrtWasm). The examples app
+    // hands the core buffer to wasm-bindgen `init()` and the ort buffer to
+    // `ort.env.wasm.wasmBinary`, so the Play-time load reuses these bytes instead
+    // of fetching again. This is CACHE-INDEPENDENT — it holds one copy in memory
+    // rather than relying on the HTTP cache, so it works even with DevTools
+    // "Disable cache" on or a server that sends no cache headers (and a Play that
+    // happens mid-download just `await`s the same in-flight Promise: still one
+    // download). The smaller ES-module chunks (.js + the ort .mjs loader) can't
+    // take injected bytes, so they're `modulepreload`ed for same-page import.
     (function warmShared() {
       var targets = window.__motrixPrefetch;
       if (!targets || !targets.length) return;
+      function fetchBytes(href) {
+        return fetch(href, { credentials: "same-origin" }).then(function (r) {
+          if (!r.ok) throw new Error("warm fetch " + r.status + " " + href);
+          return r.arrayBuffer();
+        });
+      }
       function warm() {
+        var core = 0,
+          ort = 0,
+          mods = 0;
         targets.forEach(function (href) {
-          var link = document.createElement("link");
-          if (/\.wasm$/.test(href)) {
-            // Loaded via fetch()/WebAssembly.instantiateStreaming.
-            link.rel = "preload";
-            link.as = "fetch";
+          if (/motrixsim_web_bg-[^/]+\.wasm$/.test(href)) {
+            window.__motrixCoreWasm = fetchBytes(href);
+            core++;
+          } else if (/ort-wasm-[^/]+\.wasm$/.test(href)) {
+            window.__motrixOrtWasm = fetchBytes(href);
+            ort++;
           } else {
             // ES modules (entry .js chunks + the ort .mjs loader).
+            var link = document.createElement("link");
             link.rel = "modulepreload";
+            link.href = href;
+            document.head.appendChild(link);
+            mods++;
           }
-          link.href = href;
-          document.head.appendChild(link);
         });
-        console.log("[motrix] warming " + targets.length + " shared file(s)");
+        console.log(
+          "[motrix] warming wasm into memory (core=" +
+            core +
+            " ort=" +
+            ort +
+            ") + " +
+            mods +
+            " module(s)",
+        );
       }
       if ("requestIdleCallback" in window)
         requestIdleCallback(warm, { timeout: 2000 });
