@@ -333,18 +333,15 @@ button { font: inherit; }
 
 /* ---------- teaser ---------- */
 .teaser { padding-bottom: var(--space-9); }
-/* placeholder slot for the upcoming teaser video (the still moved to the bg) */
-.teaser__placeholder {
+/* teaser video (16:9, click-to-play — no autoplay) */
+.teaser__video {
   width: 100%;
   aspect-ratio: 16 / 9;
-  display: grid;
-  place-items: center;
-  border: 1px dashed var(--border-strong);
+  display: block;
+  object-fit: cover;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(13, 19, 48, 0.45);
-  color: var(--text-soft);
-  font-size: 14px;
-  letter-spacing: 0.04em;
+  background: #000;
 }
 
 /* ---------- figures / placeholders ---------- */
