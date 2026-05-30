@@ -111,8 +111,8 @@
   </default>
 
   <asset>
-    <material name="black" rgba="0.2 0.2 0.2 1"/>
-    <material name="white" rgba="0.9 0.9 0.9 1"/>
+    <material name="black" rgba="0.3 0.3 0.3 1.0" reflectance="0.5" roughness="0.5" metallic="1.0"/>
+    <material name="white" rgba="0.8 0.8 0.8 1.0" reflectance="0.5" roughness="0.5" metallic="0.0"/>
 
     <mesh file="base_link.glb"/>
     <mesh file="link_0.0.glb"/>

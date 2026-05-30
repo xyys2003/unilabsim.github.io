@@ -23,8 +23,8 @@
   </default>
 
   <asset>
-    <material name="silver" rgba="0.7 0.7 0.7 1"/>
-    <material name="black" rgba="0.2 0.2 0.2 1"/>
+    <material name="black" rgba="0.220085 0.220813 0.2209164 1.0" reflectance="0.5" roughness="0.5" metallic="1.0"/>
+    <material name="silver" rgba="0.9621279 0.9653596 0.9658199 1.0" reflectance="0.5" roughness="0.54" metallic="1.0"/>
 
     <mesh name="pelvis" file="pelvis.glb"/>
     <mesh name="pelvis_contour_link" file="pelvis_contour_link.glb"/>
@@ -64,7 +64,7 @@
   </asset>
 
   <worldbody>
-    <light pos="1 0 3.5" dir="0 0 -1" directional="true"/>
+    <!-- <light pos="1 0 3.5" dir="-0.03015 0.171 -0.9848" directional="true"/> -->
     <body name="pelvis" pos="0 0 0.793" childclass="g1">
       <inertial pos="0 0 -0.07605" quat="1 0 -0.000399148 0" mass="3.813" diaginertia="0.010549 0.0093089 0.0079184"/>
       <freejoint name="floating_base_joint"/>

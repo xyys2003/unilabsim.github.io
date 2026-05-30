@@ -100,7 +100,7 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/allegro_right.xml",
-      "size": 10433
+      "size": 10535
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/base_link_left.glb",
@@ -208,23 +208,23 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/ball.xml",
-      "size": 845
+      "size": 855
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/scene.xml",
-      "size": 2262
+      "size": 2320
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/common/flat_ground.xml",
-      "size": 401
+      "size": 423
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/common/flat_scene.xml",
-      "size": 573
+      "size": 608
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/common/materials.xml",
-      "size": 426
+      "size": 448
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/common/motphys-ground.png",
@@ -244,11 +244,11 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/climb_20_z_scale_1/box1.glb",
-      "size": 992
+      "size": 1716
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/climb_20_z_scale_1/box2.glb",
-      "size": 932
+      "size": 1596
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/head_link.glb",
@@ -456,11 +456,11 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/g1_sphere_hand.xml",
-      "size": 27756
+      "size": 27918
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/g1.xml",
-      "size": 28690
+      "size": 28852
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/hfields/hfield.png",
@@ -468,27 +468,27 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_climb_20_z_scale_1.xml",
-      "size": 9839
+      "size": 10112
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_flat_unilab_sac.xml",
-      "size": 2864
+      "size": 3033
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_flat_with_largebox.xml",
-      "size": 2859
+      "size": 3028
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_flat_with_wall.xml",
-      "size": 2223
+      "size": 2364
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_flat.xml",
-      "size": 2657
+      "size": 2826
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_rough.xml",
-      "size": 1590
+      "size": 1759
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/g1/textures/floor.png",
@@ -520,11 +520,11 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go1/go1.xml",
-      "size": 12277
+      "size": 12340
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go1/scene_flat.xml",
-      "size": 1717
+      "size": 1886
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/arm_base_0.glb",
@@ -588,15 +588,15 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/go2_with_arm_mjx_full_collision.xml",
-      "size": 33129
+      "size": 33367
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/scene_flat.xml",
-      "size": 3641
+      "size": 3787
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/scene_manip_loco_box.xml",
-      "size": 4805
+      "size": 4974
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_0.glb",
@@ -680,7 +680,7 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/go2.xml",
-      "size": 13325
+      "size": 13532
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/locomotion_task.xml",
@@ -688,27 +688,27 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/scene_flat.xml",
-      "size": 3642
+      "size": 3811
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2/scene_rough.xml",
-      "size": 1027
+      "size": 1196
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2w/go2w.xml",
-      "size": 16643
+      "size": 16846
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2w/scene_flat.xml",
-      "size": 1253
+      "size": 1422
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2w/scene_rough_tiles.xml",
-      "size": 1960
+      "size": 2129
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/go2w/scene_rough.xml",
-      "size": 1235
+      "size": 1404
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/hfields/go2_rough_terrain_hfield.png",
@@ -896,11 +896,11 @@
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/right_sharpa_wave.xml",
-      "size": 27540
+      "size": 26982
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/scene.xml",
-      "size": 2283
+      "size": 2432
     },
     {
       "path": "unilab_motrix_onnx_tasks/assets/terrains/go2w_tile_stairs_5x5.xml",

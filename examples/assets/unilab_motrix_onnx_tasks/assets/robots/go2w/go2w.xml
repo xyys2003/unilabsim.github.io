@@ -37,10 +37,10 @@
   </default>
 
   <asset>
-    <material name="metal" rgba=".9 .95 .95 1" />
-    <material name="black" rgba="0 0 0 1" />
-    <material name="white" rgba="1 1 1 1" />
-    <material name="gray" rgba="0.671705 0.692426 0.774270 1" />
+    <material name="black" rgba="0.220085 0.220813 0.2209164 1.0" reflectance="0.5" roughness="0.5" metallic="0.0"/>
+    <material name="silver" rgba="0.9621279 0.9653596 0.9658199 1.0" reflectance="0.5" roughness="0.54" metallic="1.0"/>
+    <material name="white" rgba="1 1 1 1"/>
+    <material name="gray" rgba="0.5969514 0.5983734 0.6262097 1.0" reflectance="0.5" roughness="0.4" metallic="0.0"/>
 
     <mesh file="base_0.glb" />
     <mesh file="base_1.glb" />
@@ -79,7 +79,7 @@
           mass="0.678"
           diaginertia="0.00088403 0.000596003 0.000479967" />
         <joint name="FL_hip_joint" class="abduction" />
-        <geom mesh="hip_0" material="metal" class="visual" />
+        <geom mesh="hip_0" material="silver" class="visual" />
         <geom mesh="hip_1" material="gray" class="visual" />
         <geom size="0.046 0.02" pos="0 0.08 0" quat="1 1 0 0" type="cylinder" class="collision" />
         <body name="FL_thigh" pos="0 0.0955 0">
@@ -87,7 +87,7 @@
             mass="1.152"
             diaginertia="0.00594973 0.00584149 0.000878787" />
           <joint name="FL_thigh_joint" class="front_hip" />
-          <geom mesh="thigh_0" material="metal" class="visual" />
+          <geom mesh="thigh_0" material="silver" class="visual" />
           <geom mesh="thigh_1" material="gray" class="visual" />
           <geom size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0"
             type="box" class="collision" />
@@ -119,7 +119,7 @@
           mass="0.678"
           diaginertia="0.00088403 0.000596003 0.000479967" />
         <joint name="FR_hip_joint" class="abduction" />
-        <geom mesh="hip_0" material="metal" class="visual" quat="4.63268e-05 1 0 0" />
+        <geom mesh="hip_0" material="silver" class="visual" quat="4.63268e-05 1 0 0" />
         <geom mesh="hip_1" material="gray" class="visual" quat="4.63268e-05 1 0 0" />
         <geom size="0.046 0.02" pos="0 -0.08 0" quat="0.707107 0.707107 0 0" type="cylinder"
           class="collision" />
@@ -128,7 +128,7 @@
             mass="1.152"
             diaginertia="0.00594973 0.00584149 0.000878787" />
           <joint name="FR_thigh_joint" class="front_hip" />
-          <geom mesh="thigh_mirror_0" material="metal" class="visual" />
+          <geom mesh="thigh_mirror_0" material="silver" class="visual" />
           <geom mesh="thigh_mirror_1" material="gray" class="visual" />
           <geom size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0"
             type="box" class="collision" />
@@ -160,7 +160,7 @@
           mass="0.678"
           diaginertia="0.00088403 0.000596003 0.000479967" />
         <joint name="RL_hip_joint" class="abduction" />
-        <geom mesh="hip_0" material="metal" class="visual" quat="4.63268e-05 0 1 0" />
+        <geom mesh="hip_0" material="silver" class="visual" quat="4.63268e-05 0 1 0" />
         <geom mesh="hip_1" material="gray" class="visual" quat="4.63268e-05 0 1 0" />
         <geom size="0.046 0.02" pos="0 0.08 0" quat="0.707107 0.707107 0 0" type="cylinder"
           class="collision" />
@@ -169,7 +169,7 @@
             mass="1.152"
             diaginertia="0.00594973 0.00584149 0.000878787" />
           <joint name="RL_thigh_joint" class="back_hip" />
-          <geom mesh="thigh_0" material="metal" class="visual" />
+          <geom mesh="thigh_0" material="silver" class="visual" />
           <geom mesh="thigh_1" material="gray" class="visual" />
           <geom size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0"
             type="box" class="collision" />
@@ -201,7 +201,7 @@
           mass="0.678"
           diaginertia="0.00088403 0.000596003 0.000479967" />
         <joint name="RR_hip_joint" class="abduction" />
-        <geom mesh="hip_0" material="metal" class="visual"
+        <geom mesh="hip_0" material="silver" class="visual"
           quat="2.14617e-09 4.63268e-05 4.63268e-05 -1" />
         <geom mesh="hip_1" material="gray" class="visual"
           quat="2.14617e-09 4.63268e-05 4.63268e-05 -1" />
@@ -212,7 +212,7 @@
             mass="1.152"
             diaginertia="0.00594973 0.00584149 0.000878787" />
           <joint name="RR_thigh_joint" class="back_hip" />
-          <geom mesh="thigh_mirror_0" material="metal" class="visual" />
+          <geom mesh="thigh_mirror_0" material="silver" class="visual" />
           <geom mesh="thigh_mirror_1" material="gray" class="visual" />
           <geom size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0"
             type="box" class="collision" />

@@ -7,6 +7,6 @@ for example receiving a positive reward.
   <asset>
     <texture name="motphys-ground" type="2d" file="motphys-ground.png" />
     <material name="motphys-ground" texture="motphys-ground" texuniform="true"
-      texrepeat="0.4 0.4" />
+      texrepeat="0.4 0.4" rgba="0.7 0.7 0.7 1.0"/>
   </asset>
 </mujoco>

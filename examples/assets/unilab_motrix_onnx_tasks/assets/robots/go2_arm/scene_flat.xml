@@ -4,9 +4,15 @@
   <statistic center="0 0 0.1" extent="0.8" meansize="0.04"/>
 
   <visual>
-    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <headlight diffuse="0.2 0.2 0.2" ambient="0.1 0.1 0.1" specular="0 0 0"/>
     <rgba haze="0.15 0.25 0.35 1"/>
     <global azimuth="-130" elevation="-20"/>
+    <ssgi active="true"
+    resolutionscale="1"
+    raycount="2"
+    stepcount="16"
+    thickness="0.1"
+    />
   </visual>
 
   <asset>
@@ -17,7 +23,7 @@
   </asset>
 
   <worldbody>
-    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <light pos="0 0 1.5" dir="-0.03015 0.171 -0.9848" directional="true" intensity="1276.0"/>
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
   </worldbody>
 

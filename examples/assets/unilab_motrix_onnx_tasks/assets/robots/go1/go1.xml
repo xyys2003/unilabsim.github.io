@@ -67,7 +67,7 @@
   </default>
 
   <asset>
-    <material name="dark" rgba="0.2 0.2 0.2 1"/>
+    <material name="dark" rgba="0.14 0.14 0.14 1.0" reflectance="0.5" roughness="0.5" metallic="0.0"/>
     <mesh class="go1" file="trunk.glb"/>
     <mesh class="go1" file="hip.glb"/>
     <mesh class="go1" file="thigh_mirror.glb"/>
@@ -76,7 +76,7 @@
   </asset>
 
   <worldbody>
-    <light name="spotlight" mode="targetbodycom" target="trunk" pos="0 -1 2"/>
+    <!-- <light name="spotlight" mode="targetbodycom" target="trunk" pos="0 -1 2"/> -->
     <body name="trunk" pos="0 0 0.445" childclass="go1">
       <camera name="tracking" mode="trackcom" pos="0 -1 0.8" xyaxes="1 0 0 0 1 1"/>
       <site name="head" pos="0.3 0 0" rgba="1 0 0 1" size="0.02" group="5"/>
