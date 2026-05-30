@@ -1,0 +1,13 @@
+{
+  "source": "UniLab TerrainGenerator with Go2RoughTerrainCfg overrides from Go2WJoystickRough/2026-05-25_17-18-16_motrix",
+  "seed": 42,
+  "curriculum": false,
+  "size": [8.0, 8.0],
+  "num_rows": 6,
+  "num_cols": 6,
+  "border_width": 20.0,
+  "horizontal_scale": 0.2,
+  "shape_yx": [440, 440],
+  "hfield_size": [44.0, 44.0, 1.16, 0.6],
+  "geom_pos": [0.0, 0.0, -0.6]
+}

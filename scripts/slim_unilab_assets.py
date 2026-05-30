@@ -24,15 +24,13 @@ from pathlib import Path
 
 ASSETS = Path("/home/zhaoxiang/unilabsim.github.io/examples/assets")
 
-# common/hfields are referenced via `../common` / `../hfields`; `go2` holds the
-# shared Go2 base meshes that motrix_go2_arm_manip_loco references via
-# `../go2/assets/*.obj` (it isn't self-contained like the other presets).
-KEEP_DIRS = {"common", "hfields", "go2"}
+# The unilab demos now load entirely from the single shared !1258 bundle
+# (web/.../examples/assets/unilab_motrix_onnx_tasks/), so that's the only asset
+# dir to keep — everything else under examples/assets is non-unilab and dropped.
+KEEP_DIRS = {"unilab_motrix_onnx_tasks"}
 KEEP_FILES = {"online-assets-manifest.json"}
-# Anything starting with this prefix is kept.
-KEEP_PREFIX = "motrix_"
-# …except demos removed from the site (57fc234 dropped the G1 walk flat PPO card).
-DROP_DIRS = {"motrix_g1_walk_flat_ppo"}
+KEEP_PREFIX = "unilab_motrix_onnx_tasks"
+DROP_DIRS: set[str] = set()
 
 
 def main() -> None:

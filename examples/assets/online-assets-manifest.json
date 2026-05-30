@@ -1,3236 +1,1091 @@
 {
   "directories": [
-    "common",
-    "go2",
-    "go2/assets",
-    "hfields",
-    "motrix_allegro_inhand",
-    "motrix_allegro_inhand/assets",
-    "motrix_allegro_inhand/assets/ycb",
-    "motrix_allegro_inhand/assets/ycb/056_tennis_ball",
-    "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k",
-    "motrix_g1_climb_tracking",
-    "motrix_g1_climb_tracking/assets",
-    "motrix_g1_climb_tracking/assets/climb_20_z_scale_1",
-    "motrix_g1_flip_tracking",
-    "motrix_g1_flip_tracking/assets",
-    "motrix_g1_motion_tracking_dance",
-    "motrix_g1_motion_tracking_dance/assets",
-    "motrix_g1_motion_tracking_shuttle",
-    "motrix_g1_motion_tracking_shuttle/assets",
-    "motrix_g1_sac_wbt_dance",
-    "motrix_g1_sac_wbt_dance/assets",
-    "motrix_g1_sac_wbt_transport",
-    "motrix_g1_sac_wbt_transport/assets",
-    "motrix_g1_walk_flat_sac",
-    "motrix_g1_walk_flat_sac/assets",
-    "motrix_g1_walk_rough",
-    "motrix_g1_walk_rough/assets",
-    "motrix_g1_walk_rough/hfields",
-    "motrix_g1_walk_rough/textures",
-    "motrix_g1_wall_flip_tracking",
-    "motrix_g1_wall_flip_tracking/assets",
-    "motrix_go1_joystick_flat_ppo",
-    "motrix_go1_joystick_flat_ppo/assets",
-    "motrix_go2_arm_manip_loco",
-    "motrix_go2_arm_manip_loco/assets",
-    "motrix_go2_handstand",
-    "motrix_go2_handstand/assets",
-    "motrix_go2_joystick_flat",
-    "motrix_go2_joystick_flat/assets",
-    "motrix_go2_joystick_rough",
-    "motrix_go2_joystick_rough/assets",
-    "motrix_go2_joystick_rough/hfields",
-    "motrix_go2w_rough_tiles",
-    "motrix_go2w_rough_tiles/assets",
-    "motrix_macos_g1_walk_flat_ppo",
-    "motrix_macos_g1_walk_flat_ppo/assets",
-    "motrix_macos_go2_joystick_flat_ppo",
-    "motrix_macos_go2_joystick_flat_ppo/assets",
-    "motrix_sharpa_inhand",
-    "motrix_sharpa_inhand/assets",
-    "motrix_sharpa_inhand/meshes"
+    "unilab_motrix_onnx_tasks",
+    "unilab_motrix_onnx_tasks/assets",
+    "unilab_motrix_onnx_tasks/assets/hfields",
+    "unilab_motrix_onnx_tasks/assets/motions",
+    "unilab_motrix_onnx_tasks/assets/motions/g1",
+    "unilab_motrix_onnx_tasks/assets/robots",
+    "unilab_motrix_onnx_tasks/assets/robots/allegro_hand",
+    "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets",
+    "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb",
+    "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball",
+    "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k",
+    "unilab_motrix_onnx_tasks/assets/robots/common",
+    "unilab_motrix_onnx_tasks/assets/robots/g1",
+    "unilab_motrix_onnx_tasks/assets/robots/g1/assets",
+    "unilab_motrix_onnx_tasks/assets/robots/g1/assets/box_tracking",
+    "unilab_motrix_onnx_tasks/assets/robots/g1/assets/climb_20_z_scale_1",
+    "unilab_motrix_onnx_tasks/assets/robots/g1/hfields",
+    "unilab_motrix_onnx_tasks/assets/robots/g1/textures",
+    "unilab_motrix_onnx_tasks/assets/robots/go1",
+    "unilab_motrix_onnx_tasks/assets/robots/go1/assets",
+    "unilab_motrix_onnx_tasks/assets/robots/go2",
+    "unilab_motrix_onnx_tasks/assets/robots/go2/assets",
+    "unilab_motrix_onnx_tasks/assets/robots/go2_arm",
+    "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets",
+    "unilab_motrix_onnx_tasks/assets/robots/go2w",
+    "unilab_motrix_onnx_tasks/assets/robots/hfields",
+    "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave",
+    "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes",
+    "unilab_motrix_onnx_tasks/assets/terrains",
+    "unilab_motrix_onnx_tasks/policies",
+    "unilab_motrix_onnx_tasks/policies/motrix-go2-arm-manip-loco",
+    "unilab_motrix_onnx_tasks/policies/motrix_allegro_inhand",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_box_tracking",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_climb_tracking",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_flip_tracking",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_motion_tracking_dance",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_motion_tracking_shuttle",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_dance",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_transport",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_flat_ppo",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_flat_sac",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_rough",
+    "unilab_motrix_onnx_tasks/policies/motrix_g1_wall_flip_tracking",
+    "unilab_motrix_onnx_tasks/policies/motrix_go1_joystick_flat_ppo",
+    "unilab_motrix_onnx_tasks/policies/motrix_go2_handstand",
+    "unilab_motrix_onnx_tasks/policies/motrix_go2_joystick_flat",
+    "unilab_motrix_onnx_tasks/policies/motrix_go2_joystick_rough",
+    "unilab_motrix_onnx_tasks/policies/motrix_go2w_rough_tiles",
+    "unilab_motrix_onnx_tasks/policies/motrix_macos_g1",
+    "unilab_motrix_onnx_tasks/policies/motrix_macos_g1_walk_flat_ppo",
+    "unilab_motrix_onnx_tasks/policies/motrix_macos_go2",
+    "unilab_motrix_onnx_tasks/policies/motrix_macos_go2_joystick_flat_ppo",
+    "unilab_motrix_onnx_tasks/policies/motrix_sharpa_inhand"
   ],
   "files": [
     {
-      "path": "common/flat_ground.xml",
-      "size": 401
+      "path": "unilab_motrix_onnx_tasks/assets/hfields/go2w_tile_stairs_5x5.meta.json",
+      "size": 507
     },
     {
-      "path": "common/flat_scene_with_ssgi.xml",
-      "size": 770
+      "path": "unilab_motrix_onnx_tasks/assets/hfields/go2w_tile_stairs_5x5.png",
+      "size": 3259
     },
     {
-      "path": "common/flat_scene.xml",
-      "size": 573
-    },
-    {
-      "path": "common/materials.xml",
-      "size": 426
-    },
-    {
-      "path": "common/motphys-ground.png",
-      "size": 56655
-    },
-    {
-      "path": "common/plane.png",
-      "size": 1617597
-    },
-    {
-      "path": "common/terrain.hfield",
-      "size": 908
-    },
-    {
-      "path": "go2/assets/base_0.glb",
-      "size": 402800
-    },
-    {
-      "path": "go2/assets/base_1.glb",
-      "size": 253596
-    },
-    {
-      "path": "go2/assets/base_2.glb",
-      "size": 93512
-    },
-    {
-      "path": "go2/assets/base_3.glb",
-      "size": 121296
-    },
-    {
-      "path": "go2/assets/base_4.glb",
-      "size": 2205736
-    },
-    {
-      "path": "go2/assets/calf_0.glb",
-      "size": 267836
-    },
-    {
-      "path": "go2/assets/calf_1.glb",
-      "size": 102896
-    },
-    {
-      "path": "go2/assets/calf_mirror_0.glb",
-      "size": 267816
-    },
-    {
-      "path": "go2/assets/calf_mirror_1.glb",
-      "size": 103004
-    },
-    {
-      "path": "go2/assets/foot.glb",
-      "size": 370484
-    },
-    {
-      "path": "go2/assets/hip_0.glb",
-      "size": 846516
-    },
-    {
-      "path": "go2/assets/hip_1.glb",
-      "size": 815744
-    },
-    {
-      "path": "go2/assets/thigh_0.glb",
-      "size": 833636
-    },
-    {
-      "path": "go2/assets/thigh_1.glb",
-      "size": 448992
-    },
-    {
-      "path": "go2/assets/thigh_mirror_0.glb",
-      "size": 832208
-    },
-    {
-      "path": "go2/assets/thigh_mirror_1.glb",
-      "size": 448652
-    },
-    {
-      "path": "go2/go2_mjx.xml",
-      "size": 15138
-    },
-    {
-      "path": "go2/go2_policy.onnx",
-      "size": 772647
-    },
-    {
-      "path": "go2/scene_flat.xml",
-      "size": 1160
-    },
-    {
-      "path": "hfields/go2_rough_terrain_hfield.png",
-      "size": 29911
-    },
-    {
-      "path": "hfields/go2w_rough_terrain_hfield.png",
-      "size": 32701
-    },
-    {
-      "path": "hfields/hfield.png",
-      "size": 273966
-    },
-    {
-      "path": "motrix_allegro_inhand/allegro_right.xml",
-      "size": 10433
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/base_link_left.glb",
-      "size": 417400
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/base_link.glb",
-      "size": 158548
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_0.0.glb",
-      "size": 56040
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_1.0.glb",
-      "size": 68492
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_12.0_left.glb",
-      "size": 209172
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_12.0_right.glb",
-      "size": 196884
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_13.0.glb",
-      "size": 22800
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_14.0.glb",
-      "size": 46224
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_15.0_tip.glb",
-      "size": 70328
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_15.0.glb",
-      "size": 42768
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_2.0.glb",
-      "size": 51984
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_3.0_tip.glb",
-      "size": 70328
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_3.0.glb",
-      "size": 18572
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/link_4.0.glb",
-      "size": 23180
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/kinbody.xml",
-      "size": 198
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/nontextured.glb",
-      "size": 787740
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/nontextured.ply",
-      "size": 984368
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/texture_map.png",
-      "size": 3792497
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/textured_backup.glb",
-      "size": 4252052
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/textured_vhacd_backup.glb",
-      "size": 3072
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/textured_vhacd.glb",
-      "size": 4096
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/textured.dae",
-      "size": 2821016
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/textured.glb",
-      "size": 4251932
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/textured.mtl",
-      "size": 66
-    },
-    {
-      "path": "motrix_allegro_inhand/assets/ycb/056_tennis_ball/google_16k/textured.obj.mtl",
-      "size": 224
-    },
-    {
-      "path": "motrix_allegro_inhand/ball.xml",
-      "size": 845
-    },
-    {
-      "path": "motrix_allegro_inhand/policy.onnx",
-      "size": 884497
-    },
-    {
-      "path": "motrix_allegro_inhand/scene.xml",
-      "size": 1988
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/climb_20_z_scale_1/box1.glb",
-      "size": 992
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/climb_20_z_scale_1/box2.glb",
-      "size": 932
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/head_link.glb",
-      "size": 896196
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_ankle_roll_link.glb",
-      "size": 628492
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_elbow_link.glb",
-      "size": 86456
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hand_index_1_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hand_middle_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hand_palm_link.glb",
-      "size": 2055368
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hip_pitch_link.glb",
-      "size": 175652
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hip_roll_link.glb",
-      "size": 185732
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_hip_yaw_link.glb",
-      "size": 285664
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_knee_link.glb",
-      "size": 821916
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_rubber_hand.glb",
-      "size": 2196732
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_shoulder_roll_link.glb",
-      "size": 385516
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_wrist_pitch_link.glb",
-      "size": 83332
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_wrist_roll_link.glb",
-      "size": 342724
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/left_wrist_yaw_link.glb",
-      "size": 306720
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/logo_link.glb",
-      "size": 234472
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/pelvis_contour_link.glb",
-      "size": 1733748
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/pelvis.glb",
-      "size": 1019192
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_ankle_roll_link.glb",
-      "size": 628876
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_elbow_link.glb",
-      "size": 86460
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hand_index_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hand_middle_0_link.glb",
-      "size": 457748
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hand_palm_link.glb",
-      "size": 2055372
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hip_pitch_link.glb",
-      "size": 175272
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hip_roll_link.glb",
-      "size": 186216
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_hip_yaw_link.glb",
-      "size": 285668
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_knee_link.glb",
-      "size": 819424
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_rubber_hand.glb",
-      "size": 2105728
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_shoulder_roll_link.glb",
-      "size": 387056
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_wrist_pitch_link.glb",
-      "size": 77188
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_wrist_roll_link.glb",
-      "size": 342632
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/right_wrist_yaw_link.glb",
-      "size": 328612
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
-    },
-    {
-      "path": "motrix_g1_climb_tracking/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
-    },
-    {
-      "path": "motrix_g1_climb_tracking/climb_20_z_scale_1.0.npz",
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/climb_20_z_scale_1.0.npz",
       "size": 1111878
     },
     {
-      "path": "motrix_g1_climb_tracking/g1.xml",
-      "size": 28690
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/dance1_subject2_part.npz",
+      "size": 1606070
     },
     {
-      "path": "motrix_g1_climb_tracking/policy.onnx",
-      "size": 1004290
-    },
-    {
-      "path": "motrix_g1_climb_tracking/scene_climb_20_z_scale_1.xml",
-      "size": 9839
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/head_link.glb",
-      "size": 896196
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_ankle_roll_link.glb",
-      "size": 628492
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_elbow_link.glb",
-      "size": 86456
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hand_index_1_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hand_middle_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hand_palm_link.glb",
-      "size": 2055368
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hip_pitch_link.glb",
-      "size": 175652
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hip_roll_link.glb",
-      "size": 185732
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_hip_yaw_link.glb",
-      "size": 285664
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_knee_link.glb",
-      "size": 821916
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_rubber_hand.glb",
-      "size": 2196732
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_shoulder_roll_link.glb",
-      "size": 385516
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_wrist_pitch_link.glb",
-      "size": 83332
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_wrist_roll_link.glb",
-      "size": 342724
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/left_wrist_yaw_link.glb",
-      "size": 306720
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/logo_link.glb",
-      "size": 234472
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/pelvis_contour_link.glb",
-      "size": 1733748
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/pelvis.glb",
-      "size": 1019192
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_ankle_roll_link.glb",
-      "size": 628876
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_elbow_link.glb",
-      "size": 86460
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hand_index_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hand_middle_0_link.glb",
-      "size": 457748
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hand_palm_link.glb",
-      "size": 2055372
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hip_pitch_link.glb",
-      "size": 175272
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hip_roll_link.glb",
-      "size": 186216
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_hip_yaw_link.glb",
-      "size": 285668
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_knee_link.glb",
-      "size": 819424
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_rubber_hand.glb",
-      "size": 2105728
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_shoulder_roll_link.glb",
-      "size": 387056
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_wrist_pitch_link.glb",
-      "size": 77188
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_wrist_roll_link.glb",
-      "size": 342632
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/right_wrist_yaw_link.glb",
-      "size": 328612
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
-    },
-    {
-      "path": "motrix_g1_flip_tracking/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
-    },
-    {
-      "path": "motrix_g1_flip_tracking/flip_360_001__A304.npz",
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/flip_360_001__A304.npz",
       "size": 661942
     },
     {
-      "path": "motrix_g1_flip_tracking/g1.xml",
-      "size": 28690
-    },
-    {
-      "path": "motrix_g1_flip_tracking/policy.onnx",
-      "size": 1004290
-    },
-    {
-      "path": "motrix_g1_flip_tracking/scene_flat.xml",
-      "size": 2657
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/head_link.glb",
-      "size": 896196
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_ankle_roll_link.glb",
-      "size": 628492
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_elbow_link.glb",
-      "size": 86456
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hand_index_1_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hand_middle_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hand_palm_link.glb",
-      "size": 2055368
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hip_pitch_link.glb",
-      "size": 175652
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hip_roll_link.glb",
-      "size": 185732
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_hip_yaw_link.glb",
-      "size": 285664
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_knee_link.glb",
-      "size": 821916
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_rubber_hand.glb",
-      "size": 2196732
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_shoulder_roll_link.glb",
-      "size": 385516
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_wrist_pitch_link.glb",
-      "size": 83332
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_wrist_roll_link.glb",
-      "size": 342724
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/left_wrist_yaw_link.glb",
-      "size": 306720
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/logo_link.glb",
-      "size": 234472
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/pelvis_contour_link.glb",
-      "size": 1733748
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/pelvis.glb",
-      "size": 1019192
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_ankle_roll_link.glb",
-      "size": 628876
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_elbow_link.glb",
-      "size": 86460
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hand_index_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hand_middle_0_link.glb",
-      "size": 457748
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hand_palm_link.glb",
-      "size": 2055372
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hip_pitch_link.glb",
-      "size": 175272
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hip_roll_link.glb",
-      "size": 186216
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_hip_yaw_link.glb",
-      "size": 285668
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_knee_link.glb",
-      "size": 819424
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_rubber_hand.glb",
-      "size": 2105728
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_shoulder_roll_link.glb",
-      "size": 387056
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_wrist_pitch_link.glb",
-      "size": 77188
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_wrist_roll_link.glb",
-      "size": 342632
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/right_wrist_yaw_link.glb",
-      "size": 328612
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/dance1_subject2_part.npz",
-      "size": 1606070
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/g1.xml",
-      "size": 28690
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/policy.onnx",
-      "size": 1002736
-    },
-    {
-      "path": "motrix_g1_motion_tracking_dance/scene_flat.xml",
-      "size": 2657
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/head_link.glb",
-      "size": 896196
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_ankle_roll_link.glb",
-      "size": 628492
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_elbow_link.glb",
-      "size": 86456
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hand_index_1_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hand_middle_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hand_palm_link.glb",
-      "size": 2055368
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hip_pitch_link.glb",
-      "size": 175652
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hip_roll_link.glb",
-      "size": 185732
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_hip_yaw_link.glb",
-      "size": 285664
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_knee_link.glb",
-      "size": 821916
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_rubber_hand.glb",
-      "size": 2196732
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_shoulder_roll_link.glb",
-      "size": 385516
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_wrist_pitch_link.glb",
-      "size": 83332
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_wrist_roll_link.glb",
-      "size": 342724
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/left_wrist_yaw_link.glb",
-      "size": 306720
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/logo_link.glb",
-      "size": 234472
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/pelvis_contour_link.glb",
-      "size": 1733748
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/pelvis.glb",
-      "size": 1019192
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_ankle_roll_link.glb",
-      "size": 628876
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_elbow_link.glb",
-      "size": 86460
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hand_index_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hand_middle_0_link.glb",
-      "size": 457748
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hand_palm_link.glb",
-      "size": 2055372
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hip_pitch_link.glb",
-      "size": 175272
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hip_roll_link.glb",
-      "size": 186216
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_hip_yaw_link.glb",
-      "size": 285668
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_knee_link.glb",
-      "size": 819424
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_rubber_hand.glb",
-      "size": 2105728
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_shoulder_roll_link.glb",
-      "size": 387056
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_wrist_pitch_link.glb",
-      "size": 77188
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_wrist_roll_link.glb",
-      "size": 342632
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/right_wrist_yaw_link.glb",
-      "size": 328612
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/g1.xml",
-      "size": 28690
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/policy.onnx",
-      "size": 1002736
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/run1_subject5_from_csv.npz",
-      "size": 21925106
-    },
-    {
-      "path": "motrix_g1_motion_tracking_shuttle/scene_flat.xml",
-      "size": 2657
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/head_link.glb",
-      "size": 896196
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_ankle_roll_link.glb",
-      "size": 628492
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_elbow_link.glb",
-      "size": 86456
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hand_index_1_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hand_middle_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hand_palm_link.glb",
-      "size": 2055368
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hip_pitch_link.glb",
-      "size": 175652
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hip_roll_link.glb",
-      "size": 185732
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_hip_yaw_link.glb",
-      "size": 285664
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_knee_link.glb",
-      "size": 821916
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_rubber_hand.glb",
-      "size": 2196732
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_shoulder_roll_link.glb",
-      "size": 385516
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_wrist_pitch_link.glb",
-      "size": 83332
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_wrist_roll_link.glb",
-      "size": 342724
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/left_wrist_yaw_link.glb",
-      "size": 306720
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/logo_link.glb",
-      "size": 234472
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/pelvis_contour_link.glb",
-      "size": 1733748
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/pelvis.glb",
-      "size": 1019192
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_ankle_roll_link.glb",
-      "size": 628876
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_elbow_link.glb",
-      "size": 86460
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hand_index_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hand_middle_0_link.glb",
-      "size": 457748
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hand_palm_link.glb",
-      "size": 2055372
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hip_pitch_link.glb",
-      "size": 175272
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hip_roll_link.glb",
-      "size": 186216
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_hip_yaw_link.glb",
-      "size": 285668
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_knee_link.glb",
-      "size": 819424
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_rubber_hand.glb",
-      "size": 2105728
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_shoulder_roll_link.glb",
-      "size": 387056
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_wrist_pitch_link.glb",
-      "size": 77188
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_wrist_roll_link.glb",
-      "size": 342632
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/right_wrist_yaw_link.glb",
-      "size": 328612
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/dance1_subject2_part.npz",
-      "size": 1606070
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/g1.xml",
-      "size": 28690
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/policy.onnx",
-      "size": 1013889
-    },
-    {
-      "path": "motrix_g1_sac_wbt_dance/scene_flat.xml",
-      "size": 2657
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/head_link.glb",
-      "size": 896196
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_ankle_roll_link.glb",
-      "size": 628492
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_elbow_link.glb",
-      "size": 86456
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_index_1_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_middle_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_palm_link.glb",
-      "size": 2055368
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hip_pitch_link.glb",
-      "size": 175652
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hip_roll_link.glb",
-      "size": 185732
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_hip_yaw_link.glb",
-      "size": 285664
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_knee_link.glb",
-      "size": 821916
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_rubber_hand.glb",
-      "size": 2196732
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_shoulder_roll_link.glb",
-      "size": 385516
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_wrist_pitch_link.glb",
-      "size": 83332
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_wrist_roll_link.glb",
-      "size": 342724
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/left_wrist_yaw_link.glb",
-      "size": 306720
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/logo_link.glb",
-      "size": 234472
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/pelvis_contour_link.glb",
-      "size": 1733748
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/pelvis.glb",
-      "size": 1019192
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_ankle_roll_link.glb",
-      "size": 628876
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_elbow_link.glb",
-      "size": 86460
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_index_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_middle_0_link.glb",
-      "size": 457748
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_palm_link.glb",
-      "size": 2055372
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hip_pitch_link.glb",
-      "size": 175272
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hip_roll_link.glb",
-      "size": 186216
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_hip_yaw_link.glb",
-      "size": 285668
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_knee_link.glb",
-      "size": 819424
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_rubber_hand.glb",
-      "size": 2105728
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_shoulder_roll_link.glb",
-      "size": 387056
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_wrist_pitch_link.glb",
-      "size": 77188
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_wrist_roll_link.glb",
-      "size": 342632
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/right_wrist_yaw_link.glb",
-      "size": 328612
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/g1.xml",
-      "size": 28690
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/policy.onnx",
-      "size": 1013889
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/scene_flat.xml",
-      "size": 2657
-    },
-    {
-      "path": "motrix_g1_sac_wbt_transport/sub3_largebox_003.npz",
-      "size": 601090
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/head_link.glb",
-      "size": 896196
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_ankle_roll_link.glb",
-      "size": 628492
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_elbow_link.glb",
-      "size": 86456
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hand_index_1_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hand_middle_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hand_palm_link.glb",
-      "size": 2055368
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hip_pitch_link.glb",
-      "size": 175652
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hip_roll_link.glb",
-      "size": 185732
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_hip_yaw_link.glb",
-      "size": 285664
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_knee_link.glb",
-      "size": 821916
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_rubber_hand.glb",
-      "size": 2196732
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_shoulder_roll_link.glb",
-      "size": 385516
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_wrist_pitch_link.glb",
-      "size": 83332
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_wrist_roll_link.glb",
-      "size": 342724
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/left_wrist_yaw_link.glb",
-      "size": 306720
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/logo_link.glb",
-      "size": 234472
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/pelvis_contour_link.glb",
-      "size": 1733748
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/pelvis.glb",
-      "size": 1019192
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_ankle_roll_link.glb",
-      "size": 628876
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_elbow_link.glb",
-      "size": 86460
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hand_index_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hand_middle_0_link.glb",
-      "size": 457748
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hand_palm_link.glb",
-      "size": 2055372
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hip_pitch_link.glb",
-      "size": 175272
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hip_roll_link.glb",
-      "size": 186216
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_hip_yaw_link.glb",
-      "size": 285668
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_knee_link.glb",
-      "size": 819424
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_rubber_hand.glb",
-      "size": 2105728
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_shoulder_roll_link.glb",
-      "size": 387056
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_wrist_pitch_link.glb",
-      "size": 77188
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_wrist_roll_link.glb",
-      "size": 342632
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/right_wrist_yaw_link.glb",
-      "size": 328612
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/g1.xml",
-      "size": 28690
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/policy.onnx",
-      "size": 886911
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/scene_flat_unilab_sac.xml",
-      "size": 2864
-    },
-    {
-      "path": "motrix_g1_walk_flat_sac/scene_flat.xml",
-      "size": 2657
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/head_link.glb",
-      "size": 896196
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_ankle_roll_link.glb",
-      "size": 628492
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_elbow_link.glb",
-      "size": 86456
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hand_index_1_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hand_middle_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hand_palm_link.glb",
-      "size": 2055368
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hip_pitch_link.glb",
-      "size": 175652
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hip_roll_link.glb",
-      "size": 185732
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_hip_yaw_link.glb",
-      "size": 285664
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_knee_link.glb",
-      "size": 821916
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_rubber_hand.glb",
-      "size": 2196732
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_shoulder_roll_link.glb",
-      "size": 385516
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_wrist_pitch_link.glb",
-      "size": 83332
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_wrist_roll_link.glb",
-      "size": 342724
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/left_wrist_yaw_link.glb",
-      "size": 306720
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/logo_link.glb",
-      "size": 234472
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/pelvis_contour_link.glb",
-      "size": 1733748
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/pelvis.glb",
-      "size": 1019192
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_ankle_roll_link.glb",
-      "size": 628876
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_elbow_link.glb",
-      "size": 86460
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hand_index_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hand_middle_0_link.glb",
-      "size": 457748
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hand_palm_link.glb",
-      "size": 2055372
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hip_pitch_link.glb",
-      "size": 175272
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hip_roll_link.glb",
-      "size": 186216
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_hip_yaw_link.glb",
-      "size": 285668
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_knee_link.glb",
-      "size": 819424
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_rubber_hand.glb",
-      "size": 2105728
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_shoulder_roll_link.glb",
-      "size": 387056
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_wrist_pitch_link.glb",
-      "size": 77188
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_wrist_roll_link.glb",
-      "size": 342632
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/right_wrist_yaw_link.glb",
-      "size": 328612
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
-    },
-    {
-      "path": "motrix_g1_walk_rough/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
-    },
-    {
-      "path": "motrix_g1_walk_rough/g1.xml",
-      "size": 28690
-    },
-    {
-      "path": "motrix_g1_walk_rough/policy.onnx",
-      "size": 886911
-    },
-    {
-      "path": "motrix_g1_walk_rough/scene_rough.xml",
-      "size": 1590
-    },
-    {
-      "path": "motrix_g1_walk_rough/textures/rocky.png",
-      "size": 1645778
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/head_link.glb",
-      "size": 896196
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_ankle_roll_link.glb",
-      "size": 628492
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_elbow_link.glb",
-      "size": 86456
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hand_index_1_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hand_middle_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hand_palm_link.glb",
-      "size": 2055368
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hand_thumb_1_link.glb",
-      "size": 457740
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hand_thumb_2_link.glb",
-      "size": 1461712
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hip_pitch_link.glb",
-      "size": 175652
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hip_roll_link.glb",
-      "size": 185732
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_hip_yaw_link.glb",
-      "size": 285664
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_knee_link.glb",
-      "size": 821916
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_rubber_hand.glb",
-      "size": 2196732
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_shoulder_roll_link.glb",
-      "size": 385516
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_shoulder_yaw_link.glb",
-      "size": 240460
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_wrist_pitch_link.glb",
-      "size": 83332
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_wrist_roll_link.glb",
-      "size": 342724
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/left_wrist_yaw_link.glb",
-      "size": 306720
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/logo_link.glb",
-      "size": 234472
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/pelvis_contour_link.glb",
-      "size": 1733748
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/pelvis.glb",
-      "size": 1019192
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_ankle_pitch_link.glb",
-      "size": 69576
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_ankle_roll_link.glb",
-      "size": 628876
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_elbow_link.glb",
-      "size": 86460
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hand_index_0_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hand_index_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hand_middle_0_link.glb",
-      "size": 457748
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hand_middle_1_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hand_palm_link.glb",
-      "size": 2055372
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hand_thumb_0_link.glb",
-      "size": 9296
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hand_thumb_1_link.glb",
-      "size": 457744
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hand_thumb_2_link.glb",
-      "size": 1461716
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hip_pitch_link.glb",
-      "size": 175272
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hip_roll_link.glb",
-      "size": 186216
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_hip_yaw_link.glb",
-      "size": 285668
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_knee_link.glb",
-      "size": 819424
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_rubber_hand.glb",
-      "size": 2105728
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_shoulder_pitch_link.glb",
-      "size": 170964
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_shoulder_roll_link.glb",
-      "size": 387056
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_shoulder_yaw_link.glb",
-      "size": 241232
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_wrist_pitch_link.glb",
-      "size": 77188
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_wrist_roll_link.glb",
-      "size": 342632
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/right_wrist_yaw_link.glb",
-      "size": 328612
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/torso_link_rev_1_0.glb",
-      "size": 2469004
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/waist_roll_link_rev_1_0.glb",
-      "size": 83688
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/assets/waist_yaw_link_rev_1_0.glb",
-      "size": 596432
-    },
-    {
-      "path": "motrix_g1_wall_flip_tracking/flip_from_wall_104__A304.npz",
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/flip_from_wall_104__A304.npz",
       "size": 366902
     },
     {
-      "path": "motrix_g1_wall_flip_tracking/g1.xml",
-      "size": 28690
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/gangnam_style.npz",
+      "size": 2985382
     },
     {
-      "path": "motrix_g1_wall_flip_tracking/policy.onnx",
-      "size": 1002736
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/run1_subject5_from_csv.npz",
+      "size": 21925106
     },
     {
-      "path": "motrix_g1_wall_flip_tracking/scene_flat_with_wall.xml",
-      "size": 2223
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/sprint1_subject4_from_csv.npz",
+      "size": 25179766
     },
     {
-      "path": "motrix_go1_joystick_flat_ppo/assets/calf.glb",
-      "size": 1391200
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/sub3_largebox_003_boxconverted.npz",
+      "size": 1380702
     },
     {
-      "path": "motrix_go1_joystick_flat_ppo/assets/hip.glb",
-      "size": 1446208
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/sub3_largebox_003.npz",
+      "size": 601090
     },
     {
-      "path": "motrix_go1_joystick_flat_ppo/assets/thigh_mirror.glb",
-      "size": 913952
+      "path": "unilab_motrix_onnx_tasks/assets/motions/g1/walk1_subject5_from_csv.npz",
+      "size": 24093650
     },
     {
-      "path": "motrix_go1_joystick_flat_ppo/assets/thigh.glb",
-      "size": 762976
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/allegro_right.xml",
+      "size": 10433
     },
     {
-      "path": "motrix_go1_joystick_flat_ppo/assets/trunk.glb",
-      "size": 5395236
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/base_link_left.glb",
+      "size": 417400
     },
     {
-      "path": "motrix_go1_joystick_flat_ppo/go1.xml",
-      "size": 12277
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/base_link.glb",
+      "size": 158548
     },
     {
-      "path": "motrix_go1_joystick_flat_ppo/policy.onnx",
-      "size": 767297
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_0.0.glb",
+      "size": 56040
     },
     {
-      "path": "motrix_go1_joystick_flat_ppo/scene_flat.xml",
-      "size": 1717
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_1.0.glb",
+      "size": 68492
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/arm_base_0.glb",
-      "size": 24540
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_12.0_left.glb",
+      "size": 209172
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/arm_base_1.glb",
-      "size": 162004
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_12.0_right.glb",
+      "size": 196884
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/left.glb",
-      "size": 88624
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_13.0.glb",
+      "size": 22800
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/link1.glb",
-      "size": 121532
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_14.0.glb",
+      "size": 46224
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/link2_0.glb",
-      "size": 199524
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_15.0_tip.glb",
+      "size": 70328
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/link2_1.glb",
-      "size": 184128
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_15.0.glb",
+      "size": 42768
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/link3_0.glb",
-      "size": 189608
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_2.0.glb",
+      "size": 51984
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/link3_1.glb",
-      "size": 63560
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_3.0_tip.glb",
+      "size": 70328
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/link4.glb",
-      "size": 166940
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_3.0.glb",
+      "size": 18572
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/link5_0.glb",
-      "size": 179568
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/link_4.0.glb",
+      "size": 23180
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/link5_1.glb",
-      "size": 7188
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball.urdf",
+      "size": 653
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/link6.glb",
-      "size": 262720
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/kinbody.xml",
+      "size": 198
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/new_base_link.glb",
-      "size": 5198176
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/nontextured.glb",
+      "size": 787740
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/right.glb",
-      "size": 88652
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/nontextured.ply",
+      "size": 984368
     },
     {
-      "path": "motrix_go2_arm_manip_loco/assets/slider_base_link_0.glb",
-      "size": 694248
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/texture_map.png",
+      "size": 3792497
     },
     {
-      "path": "motrix_go2_arm_manip_loco/go2_with_arm_mjx_full_collision.xml",
-      "size": 33129
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured_backup.glb",
+      "size": 4252052
     },
     {
-      "path": "motrix_go2_arm_manip_loco/policy.onnx",
-      "size": 825905
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured_vhacd_backup.glb",
+      "size": 3072
     },
     {
-      "path": "motrix_go2_arm_manip_loco/scene_manip_loco_box.xml",
-      "size": 4281
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured_vhacd.glb",
+      "size": 4096
     },
     {
-      "path": "motrix_go2_handstand/assets/base_0.glb",
-      "size": 402800
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured.dae",
+      "size": 2821016
     },
     {
-      "path": "motrix_go2_handstand/assets/base_1.glb",
-      "size": 253596
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured.glb",
+      "size": 4251932
     },
     {
-      "path": "motrix_go2_handstand/assets/base_2.glb",
-      "size": 93512
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured.mtl",
+      "size": 66
     },
     {
-      "path": "motrix_go2_handstand/assets/base_3.glb",
-      "size": 121296
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/assets/ycb/056_tennis_ball/google_16k/textured.obj.mtl",
+      "size": 224
     },
     {
-      "path": "motrix_go2_handstand/assets/base_4.glb",
-      "size": 2205736
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/ball.xml",
+      "size": 845
     },
     {
-      "path": "motrix_go2_handstand/assets/calf_0.glb",
-      "size": 267836
+      "path": "unilab_motrix_onnx_tasks/assets/robots/allegro_hand/scene.xml",
+      "size": 2215
     },
     {
-      "path": "motrix_go2_handstand/assets/calf_1.glb",
-      "size": 102896
+      "path": "unilab_motrix_onnx_tasks/assets/robots/common/flat_ground.xml",
+      "size": 401
     },
     {
-      "path": "motrix_go2_handstand/assets/calf_mirror_0.glb",
-      "size": 267816
+      "path": "unilab_motrix_onnx_tasks/assets/robots/common/flat_scene.xml",
+      "size": 573
     },
     {
-      "path": "motrix_go2_handstand/assets/calf_mirror_1.glb",
-      "size": 103004
+      "path": "unilab_motrix_onnx_tasks/assets/robots/common/materials.xml",
+      "size": 426
     },
     {
-      "path": "motrix_go2_handstand/assets/calf_mirror.glb",
-      "size": 1587124
+      "path": "unilab_motrix_onnx_tasks/assets/robots/common/motphys-ground.png",
+      "size": 56655
     },
     {
-      "path": "motrix_go2_handstand/assets/calf.glb",
-      "size": 2158408
+      "path": "unilab_motrix_onnx_tasks/assets/robots/common/plane.png",
+      "size": 1617597
     },
     {
-      "path": "motrix_go2_handstand/assets/foot.glb",
-      "size": 370484
+      "path": "unilab_motrix_onnx_tasks/assets/robots/common/terrain.hfield",
+      "size": 908
     },
     {
-      "path": "motrix_go2_handstand/assets/hip_0.glb",
-      "size": 846516
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/box_tracking/largebox.glb",
+      "size": 657276
     },
     {
-      "path": "motrix_go2_handstand/assets/hip_1.glb",
-      "size": 815744
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/climb_20_z_scale_1/box1.glb",
+      "size": 992
     },
     {
-      "path": "motrix_go2_handstand/assets/thigh_0.glb",
-      "size": 833636
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/climb_20_z_scale_1/box2.glb",
+      "size": 932
     },
     {
-      "path": "motrix_go2_handstand/assets/thigh_1.glb",
-      "size": 448992
-    },
-    {
-      "path": "motrix_go2_handstand/assets/thigh_mirror_0.glb",
-      "size": 832208
-    },
-    {
-      "path": "motrix_go2_handstand/assets/thigh_mirror_1.glb",
-      "size": 448652
-    },
-    {
-      "path": "motrix_go2_handstand/assets/wheel_convex.glb",
-      "size": 76172
-    },
-    {
-      "path": "motrix_go2_handstand/assets/wheel.glb",
-      "size": 871144
-    },
-    {
-      "path": "motrix_go2_handstand/go2.xml",
-      "size": 13325
-    },
-    {
-      "path": "motrix_go2_handstand/policy.onnx",
-      "size": 752297
-    },
-    {
-      "path": "motrix_go2_handstand/scene_flat.xml",
-      "size": 3642
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/base_0.glb",
-      "size": 402800
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/base_1.glb",
-      "size": 253596
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/base_2.glb",
-      "size": 93512
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/base_3.glb",
-      "size": 121296
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/base_4.glb",
-      "size": 2205736
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/calf_0.glb",
-      "size": 267836
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/calf_1.glb",
-      "size": 102896
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/calf_mirror_0.glb",
-      "size": 267816
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/calf_mirror_1.glb",
-      "size": 103004
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/calf_mirror.glb",
-      "size": 1587124
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/calf.glb",
-      "size": 2158408
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/foot.glb",
-      "size": 370484
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/hip_0.glb",
-      "size": 846516
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/hip_1.glb",
-      "size": 815744
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/thigh_0.glb",
-      "size": 833636
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/thigh_1.glb",
-      "size": 448992
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/thigh_mirror_0.glb",
-      "size": 832208
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/thigh_mirror_1.glb",
-      "size": 448652
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/wheel_convex.glb",
-      "size": 76172
-    },
-    {
-      "path": "motrix_go2_joystick_flat/assets/wheel.glb",
-      "size": 871144
-    },
-    {
-      "path": "motrix_go2_joystick_flat/go2.xml",
-      "size": 13325
-    },
-    {
-      "path": "motrix_go2_joystick_flat/policy.onnx",
-      "size": 766633
-    },
-    {
-      "path": "motrix_go2_joystick_flat/scene_flat.xml",
-      "size": 3642
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/base_0.glb",
-      "size": 402800
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/base_1.glb",
-      "size": 253596
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/base_2.glb",
-      "size": 93512
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/base_3.glb",
-      "size": 121296
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/base_4.glb",
-      "size": 2205736
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/calf_0.glb",
-      "size": 267836
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/calf_1.glb",
-      "size": 102896
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/calf_mirror_0.glb",
-      "size": 267816
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/calf_mirror_1.glb",
-      "size": 103004
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/calf_mirror.glb",
-      "size": 1587124
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/calf.glb",
-      "size": 2158408
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/foot.glb",
-      "size": 370484
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/hip_0.glb",
-      "size": 846516
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/hip_1.glb",
-      "size": 815744
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/thigh_0.glb",
-      "size": 833636
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/thigh_1.glb",
-      "size": 448992
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/thigh_mirror_0.glb",
-      "size": 832208
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/thigh_mirror_1.glb",
-      "size": 448652
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/wheel_convex.glb",
-      "size": 76172
-    },
-    {
-      "path": "motrix_go2_joystick_rough/assets/wheel.glb",
-      "size": 871144
-    },
-    {
-      "path": "motrix_go2_joystick_rough/go2.xml",
-      "size": 13325
-    },
-    {
-      "path": "motrix_go2_joystick_rough/hfields/go2_rough_terrain_hfield.png",
-      "size": 29911
-    },
-    {
-      "path": "motrix_go2_joystick_rough/locomotion_task.xml",
-      "size": 2578
-    },
-    {
-      "path": "motrix_go2_joystick_rough/policy.onnx",
-      "size": 758441
-    },
-    {
-      "path": "motrix_go2_joystick_rough/scene_rough.xml",
-      "size": 1027
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/base_0.glb",
-      "size": 402800
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/base_1.glb",
-      "size": 253596
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/base_2.glb",
-      "size": 93512
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/base_3.glb",
-      "size": 121296
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/base_4.glb",
-      "size": 2205736
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/calf_0.glb",
-      "size": 267836
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/calf_1.glb",
-      "size": 102896
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/calf_mirror_0.glb",
-      "size": 267816
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/calf_mirror_1.glb",
-      "size": 103004
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/calf_mirror.glb",
-      "size": 1587124
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/calf.glb",
-      "size": 2158408
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/foot.glb",
-      "size": 370484
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/hip_0.glb",
-      "size": 846516
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/hip_1.glb",
-      "size": 815744
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/thigh_0.glb",
-      "size": 833636
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/thigh_1.glb",
-      "size": 448992
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/thigh_mirror_0.glb",
-      "size": 832208
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/thigh_mirror_1.glb",
-      "size": 448652
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/wheel_convex.glb",
-      "size": 76172
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/assets/wheel.glb",
-      "size": 871144
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/go2w.xml",
-      "size": 16636
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/policy.onnx",
-      "size": 776889
-    },
-    {
-      "path": "motrix_go2w_rough_tiles/scene_rough.xml",
-      "size": 1235
-    },
-    {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/head_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/head_link.glb",
       "size": 896196
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_ankle_pitch_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_ankle_pitch_link.glb",
       "size": 69576
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_ankle_roll_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_ankle_roll_link.glb",
       "size": 628492
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_elbow_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_elbow_link.glb",
       "size": 86456
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_index_0_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_index_0_link.glb",
       "size": 457744
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_index_1_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_index_1_link.glb",
       "size": 1461712
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_middle_0_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_middle_0_link.glb",
       "size": 457744
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_middle_1_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_middle_1_link.glb",
       "size": 1461716
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_palm_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_palm_link.glb",
       "size": 2055368
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_thumb_0_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_thumb_0_link.glb",
       "size": 9296
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_thumb_1_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_thumb_1_link.glb",
       "size": 457740
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hand_thumb_2_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hand_thumb_2_link.glb",
       "size": 1461712
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hip_pitch_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hip_pitch_link.glb",
       "size": 175652
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hip_roll_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hip_roll_link.glb",
       "size": 185732
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_hip_yaw_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_hip_yaw_link.glb",
       "size": 285664
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_knee_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_knee_link.glb",
       "size": 821916
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_rubber_hand.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_rubber_hand.glb",
       "size": 2196732
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_shoulder_pitch_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_shoulder_pitch_link.glb",
       "size": 170964
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_shoulder_roll_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_shoulder_roll_link.glb",
       "size": 385516
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_shoulder_yaw_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_shoulder_yaw_link.glb",
       "size": 240460
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_wrist_pitch_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_wrist_pitch_link.glb",
       "size": 83332
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_wrist_roll_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_wrist_roll_link.glb",
       "size": 342724
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/left_wrist_yaw_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/left_wrist_yaw_link.glb",
       "size": 306720
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/logo_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/logo_link.glb",
       "size": 234472
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/pelvis_contour_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/pelvis_contour_link.glb",
       "size": 1733748
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/pelvis.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/pelvis.glb",
       "size": 1019192
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_ankle_pitch_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_ankle_pitch_link.glb",
       "size": 69576
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_ankle_roll_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_ankle_roll_link.glb",
       "size": 628876
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_elbow_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_elbow_link.glb",
       "size": 86460
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_index_0_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_index_0_link.glb",
       "size": 457744
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_index_1_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_index_1_link.glb",
       "size": 1461716
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_middle_0_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_middle_0_link.glb",
       "size": 457748
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_middle_1_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_middle_1_link.glb",
       "size": 1461716
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_palm_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_palm_link.glb",
       "size": 2055372
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_thumb_0_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_thumb_0_link.glb",
       "size": 9296
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_thumb_1_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_thumb_1_link.glb",
       "size": 457744
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hand_thumb_2_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hand_thumb_2_link.glb",
       "size": 1461716
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hip_pitch_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hip_pitch_link.glb",
       "size": 175272
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hip_roll_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hip_roll_link.glb",
       "size": 186216
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_hip_yaw_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_hip_yaw_link.glb",
       "size": 285668
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_knee_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_knee_link.glb",
       "size": 819424
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_rubber_hand.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_rubber_hand.glb",
       "size": 2105728
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_shoulder_pitch_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_shoulder_pitch_link.glb",
       "size": 170964
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_shoulder_roll_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_shoulder_roll_link.glb",
       "size": 387056
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_shoulder_yaw_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_shoulder_yaw_link.glb",
       "size": 241232
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_wrist_pitch_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_wrist_pitch_link.glb",
       "size": 77188
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_wrist_roll_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_wrist_roll_link.glb",
       "size": 342632
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/right_wrist_yaw_link.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/right_wrist_yaw_link.glb",
       "size": 328612
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/torso_link_rev_1_0.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/torso_link_rev_1_0.glb",
       "size": 2469004
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/waist_roll_link_rev_1_0.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/waist_roll_link_rev_1_0.glb",
       "size": 83688
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/assets/waist_yaw_link_rev_1_0.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/assets/waist_yaw_link_rev_1_0.glb",
       "size": 596432
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/g1.xml",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/g1_sphere_hand.xml",
+      "size": 27756
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/g1.xml",
       "size": 28690
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/policy.onnx",
-      "size": 876814
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/hfields/hfield.png",
+      "size": 169681
     },
     {
-      "path": "motrix_macos_g1_walk_flat_ppo/scene_flat.xml",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_climb_20_z_scale_1.xml",
+      "size": 9839
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_flat_unilab_sac.xml",
+      "size": 2864
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_flat_with_largebox.xml",
+      "size": 2859
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_flat_with_wall.xml",
+      "size": 2223
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_flat.xml",
       "size": 2657
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_0.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/scene_rough.xml",
+      "size": 1590
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/textures/floor.png",
+      "size": 82371
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/g1/textures/rocky.png",
+      "size": 1645778
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/calf.glb",
+      "size": 1391200
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/hip.glb",
+      "size": 1446208
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/thigh_mirror.glb",
+      "size": 913952
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/thigh.glb",
+      "size": 762976
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go1/assets/trunk.glb",
+      "size": 5395236
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go1/go1.xml",
+      "size": 12277
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go1/scene_flat.xml",
+      "size": 1717
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/arm_base_0.glb",
+      "size": 24540
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/arm_base_1.glb",
+      "size": 162004
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/left.glb",
+      "size": 88624
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link1.glb",
+      "size": 121532
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link2_0.glb",
+      "size": 199524
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link2_1.glb",
+      "size": 184128
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link3_0.glb",
+      "size": 189608
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link3_1.glb",
+      "size": 63560
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link4.glb",
+      "size": 166940
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link5_0.glb",
+      "size": 179568
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link5_1.glb",
+      "size": 7188
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/link6.glb",
+      "size": 262720
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/new_base_link.glb",
+      "size": 5198176
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/right.glb",
+      "size": 88652
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/assets/slider_base_link_0.glb",
+      "size": 694248
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/go2_with_arm_mjx_full_collision.xml",
+      "size": 33129
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/scene_flat.xml",
+      "size": 3641
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2_arm/scene_manip_loco_box.xml",
+      "size": 4281
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_0.glb",
       "size": 402800
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_1.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_1.glb",
       "size": 253596
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_2.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_2.glb",
       "size": 93512
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_3.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_3.glb",
       "size": 121296
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/base_4.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/base_4.glb",
       "size": 2205736
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_0.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_0.glb",
       "size": 267836
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_1.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_1.glb",
       "size": 102896
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_mirror_0.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_mirror_0.glb",
       "size": 267816
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_mirror_1.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_mirror_1.glb",
       "size": 103004
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf_mirror.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf_mirror.glb",
       "size": 1587124
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/calf.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/calf.glb",
       "size": 2158408
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/foot.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/foot.glb",
       "size": 370484
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/hip_0.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/hip_0.glb",
       "size": 846516
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/hip_1.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/hip_1.glb",
       "size": 815744
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/thigh_0.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/thigh_0.glb",
       "size": 833636
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/thigh_1.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/thigh_1.glb",
       "size": 448992
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/thigh_mirror_0.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/thigh_mirror_0.glb",
       "size": 832208
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/thigh_mirror_1.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/thigh_mirror_1.glb",
       "size": 448652
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/wheel_convex.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/wheel_convex.glb",
       "size": 76172
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/assets/wheel.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/assets/wheel.glb",
       "size": 871144
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/go2.xml",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/go2.xml",
       "size": 13325
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/policy.onnx",
-      "size": 767297
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/locomotion_task.xml",
+      "size": 2578
     },
     {
-      "path": "motrix_macos_go2_joystick_flat_ppo/scene_flat.xml",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/scene_flat.xml",
       "size": 3642
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/DP_elastomer_HB1_4F.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2/scene_rough.xml",
+      "size": 1027
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2w/go2w.xml",
+      "size": 16643
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2w/scene_flat.xml",
+      "size": 1253
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2w/scene_rough_tiles.xml",
+      "size": 1960
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/go2w/scene_rough.xml",
+      "size": 1235
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/hfields/go2_rough_terrain_hfield.png",
+      "size": 29911
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/hfields/go2w_rough_terrain_hfield.meta.json",
+      "size": 370
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/hfields/go2w_rough_terrain_hfield.png",
+      "size": 32701
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/hfields/go2w_tile_stairs_5x5.meta.json",
+      "size": 507
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/hfields/go2w_tile_stairs_5x5.png",
+      "size": 3259
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/hfields/hfield.png",
+      "size": 273966
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_elastomer_HB1_4F.glb",
       "size": 275716
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/DP_elastomer_HB1_TH.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_elastomer_HB1_TH.glb",
       "size": 298564
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/DP_elastomer.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_elastomer.glb",
       "size": 132052
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/DP_HB1_4F.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_HB1_4F.glb",
       "size": 184776
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/DP_HB1_TH.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_HB1_TH.glb",
       "size": 182860
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/DP_visual_HB1_4F.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_visual_HB1_4F.glb",
       "size": 383616
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/DP_Visual_HB1_TH.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/DP_Visual_HB1_TH.glb",
       "size": 323584
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/elastomer_HB1_4F.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/elastomer_HB1_4F.glb",
       "size": 144664
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/elastomer_HB1_TH.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/elastomer_HB1_TH.glb",
       "size": 203708
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/elastomer_surface.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/elastomer_surface.glb",
       "size": 348884
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/elastomer.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/elastomer.glb",
       "size": 261556
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/flange_A.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/flange_A.glb",
       "size": 289504
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/flange_B.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/flange_B.glb",
       "size": 240544
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/MCP_VL.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/MCP_VL.glb",
       "size": 72996
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_DP_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_DP_visual.glb",
       "size": 308216
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_DP.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_DP.glb",
       "size": 98444
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_hand_C_MC_visual_.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_hand_C_MC_visual_.glb",
       "size": 665296
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_hand_C_MC_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_hand_C_MC_visual.glb",
       "size": 665292
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_hand_C_MC.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_hand_C_MC.glb",
       "size": 168448
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_MCP_VL_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_MCP_VL_visual.glb",
       "size": 310920
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_MP_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_MP_visual.glb",
       "size": 355844
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_MP.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_MP.glb",
       "size": 36424
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_pinky_MC_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_pinky_MC_visual.glb",
       "size": 210344
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_pinky_MC.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_pinky_MC.glb",
       "size": 41044
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_PP_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_PP_visual.glb",
       "size": 539536
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_PP.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_PP.glb",
       "size": 79336
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_thumb_CMC_VL_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_CMC_VL_visual.glb",
       "size": 306520
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_thumb_DP_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_DP_visual.glb",
       "size": 322820
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_thumb_DP.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_DP.glb",
       "size": 64540
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_thumb_MC_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_MC_visual.glb",
       "size": 601564
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_thumb_MC.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_MC.glb",
       "size": 144436
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_thumb_MCP_VL_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_MCP_VL_visual.glb",
       "size": 290004
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_thumb_PP_visual.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_PP_visual.glb",
       "size": 692288
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/right_thumb_PP.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/right_thumb_PP.glb",
       "size": 83284
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/thumb_DP_elastomer.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/thumb_DP_elastomer.glb",
       "size": 120044
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/thumb_elastomer_surface.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/thumb_elastomer_surface.glb",
       "size": 487088
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/thumb_elastomer.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/thumb_elastomer.glb",
       "size": 260700
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/wrist_A.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/wrist_A.glb",
       "size": 496560
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/wrist_B.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/wrist_B.glb",
       "size": 493312
     },
     {
-      "path": "motrix_sharpa_inhand/meshes/wrist_collision.glb",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/meshes/wrist_collision.glb",
       "size": 11968
     },
     {
-      "path": "motrix_sharpa_inhand/policy.onnx",
-      "size": 992453
-    },
-    {
-      "path": "motrix_sharpa_inhand/right_sharpa_wave.xml",
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/right_sharpa_wave.xml",
       "size": 27540
     },
     {
-      "path": "motrix_sharpa_inhand/scene.xml",
-      "size": 1995
+      "path": "unilab_motrix_onnx_tasks/assets/robots/sharpa_wave/scene.xml",
+      "size": 2235
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/assets/terrains/go2w_tile_stairs_5x5.xml",
+      "size": 164675
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_allegro_inhand/policy.onnx",
+      "size": 884497
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_allegro_inhand/README.md",
+      "size": 834
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_box_tracking/policy.onnx",
+      "size": 991954
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_box_tracking/README.md",
+      "size": 434
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_climb_tracking/policy.onnx",
+      "size": 1004290
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_climb_tracking/README.md",
+      "size": 206
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_flip_tracking/policy.onnx",
+      "size": 1004290
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_flip_tracking/README.md",
+      "size": 322
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_motion_tracking_dance/policy.onnx",
+      "size": 1002736
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_motion_tracking_dance/README.md",
+      "size": 330
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_motion_tracking_shuttle/policy.onnx",
+      "size": 1002736
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_motion_tracking_shuttle/README.md",
+      "size": 332
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_dance/policy.onnx",
+      "size": 1013889
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_dance/README.md",
+      "size": 322
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_transport/policy.onnx",
+      "size": 1013889
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_sac_wbt_transport/README.md",
+      "size": 326
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_flat_ppo/policy.onnx",
+      "size": 876814
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_flat_ppo/README.md",
+      "size": 523
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_flat_sac/policy.onnx",
+      "size": 886911
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_flat_sac/README.md",
+      "size": 322
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_rough/policy.onnx",
+      "size": 886911
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_walk_rough/README.md",
+      "size": 319
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_wall_flip_tracking/policy.onnx",
+      "size": 1002736
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_g1_wall_flip_tracking/README.md",
+      "size": 327
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go1_joystick_flat_ppo/policy.onnx",
+      "size": 767297
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go1_joystick_flat_ppo/README.md",
+      "size": 769
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go2_handstand/policy.onnx",
+      "size": 752297
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go2_handstand/README.md",
+      "size": 319
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go2_joystick_flat/policy.onnx",
+      "size": 766633
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go2_joystick_flat/README.md",
+      "size": 323
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go2_joystick_rough/policy.onnx",
+      "size": 758441
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go2_joystick_rough/README.md",
+      "size": 1010
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go2w_rough_tiles/policy.onnx",
+      "size": 776889
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_go2w_rough_tiles/README.md",
+      "size": 550
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_macos_g1_walk_flat_ppo/policy.onnx",
+      "size": 876814
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_macos_g1_walk_flat_ppo/README.md",
+      "size": 391
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_macos_g1/README.md",
+      "size": 314
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_macos_go2_joystick_flat_ppo/policy.onnx",
+      "size": 767297
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_macos_go2_joystick_flat_ppo/README.md",
+      "size": 366
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_macos_go2/README.md",
+      "size": 315
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_sharpa_inhand/policy.onnx",
+      "size": 992453
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix_sharpa_inhand/README.md",
+      "size": 628
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix-go2-arm-manip-loco/policy.onnx",
+      "size": 825905
+    },
+    {
+      "path": "unilab_motrix_onnx_tasks/policies/motrix-go2-arm-manip-loco/README.md",
+      "size": 929
     }
   ],
   "example_entries": {},
