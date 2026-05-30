@@ -1186,14 +1186,17 @@ iframe.iframe-slot {
    dark/colored marks are inverted to white so they read on the dark strip. */
 .authors__logos img.logo--invert { filter: brightness(0) invert(1); }
 /* Galbot is an unusually wide, short wordmark — keep its width in check. */
-.authors__logos img.logo--galbot { max-width: 120px; }
+.authors__logos img.logo--drobot { max-width: 110px; }
+.authors__logos img.logo--galbot { max-width: 110px; }
 /* full-width zero-height flex item -> forces a new row in the logo strip */
 .authors__logos .logo-break { flex-basis: 100%; height: 0; margin: 0; }
 /* dial down the wide wordmark marks (AMD, Sharpa, Dexmal, Motphys) so they
    don't tower over the crest logos. */
 .authors__logos img.logo--sm { height: 20px; max-width: 115px; }
-/* WTU's crest reads small at the default height — bump it up a touch. */
-.authors__logos img.logo--lg { height: 38px; max-width: 160px; }
+.authors__logos img.logo--row3 {
+  height: calc(26px * 0.8);
+  max-width: calc(138px * 0.8);
+}
 .authors__text {
   margin-top: var(--space-5);
   text-align: center;
