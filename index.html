@@ -449,16 +449,6 @@
             dominant bottleneck for these workloads.
           </figcaption>
         </figure>
-
-        <figure class="figure figure--paper">
-          <img src="/assets/figures/training-cycle-ablation.png" width="1851" height="653"
-               alt="Training-cycle placement ablation: UniLab finishes collector work before the learner update ends, while a GPU-simulation backend lengthens the cycle through accelerator contention.">
-          <figcaption>
-            <strong>Why it's faster.</strong> Placement ablation over one learner cycle — UniLab finishes
-            collector work before the learner update ends, whereas routing the same runtime through a
-            GPU-simulation backend lengthens the cycle because collection and learning contend for one accelerator.
-          </figcaption>
-        </figure>
       </div>
     </div>
   </section>
@@ -1025,6 +1015,16 @@
           See the paper appendix for full per-platform setup, seeds, and wall-clock numbers.
         </p>
       </div>
+
+      <figure class="figure figure--paper" style="margin-top: var(--space-6)">
+        <img src="/assets/figures/platform-reward.png" width="1985" height="494"
+             alt="Cross-platform training curves and final performance on representative devices including Apple M5 Max, AMD, and Intel.">
+        <figcaption>
+          <strong>Trainable across vendors, not just benchmarked.</strong> Training curves and final
+          performance on representative devices — including <strong>Apple Silicon (M5 Max)</strong>, AMD, and
+          Intel — showing practical trainability outside a single CUDA-centric setup.
+        </figcaption>
+      </figure>
 
       <div class="logo-row" aria-label="Platform logos">
         <div class="logo-slot platform-logo-slot logo-slot--featured" title="Apple Silicon">
