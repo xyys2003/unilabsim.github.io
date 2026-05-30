@@ -15,7 +15,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.72 Georgia,serif
 .controls button{border:none;background:transparent;padding:6px 16px;border-radius:6px;cursor:pointer;font:500 14px/1 system-ui,sans-serif;color:var(--muted);transition:all 0.2s}
 .controls button.active{background:var(--ink);color:var(--paper)}
 .controls button:hover:not(.active){color:var(--ink)}
-.paper-switch-btn{margin-right:auto;border:1px solid var(--line);border-radius:6px;padding:6px 14px;font:600 13px/1 system-ui,sans-serif;color:var(--ink);text-decoration:none;transition:all 0.2s}
+.paper-switch-btn{border:1px solid var(--line);border-radius:6px;padding:6px 14px;font:600 13px/1 system-ui,sans-serif;color:var(--ink);text-decoration:none;transition:all 0.2s}
+.paper-switch-btn:first-child{margin-right:auto}
 .paper-switch-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);text-decoration:none}
 .lang-group{display:flex;gap:2px;background:var(--bg);border-radius:7px;padding:2px}
 .controls button.active{background:var(--ink);color:var(--paper)}
@@ -54,6 +55,8 @@ summary{cursor:pointer;padding:12px 16px;font:700 1em system-ui,sans-serif;color
 
 <div class="controls">
   <a href="index.html" class="paper-switch-btn">UniLab Paper</a>
+  <a href="https://github.com/unilabsim/mujoco_uni" target="_blank" class="paper-switch-btn">GitHub</a>
+  <a href="https://github.com/unilabsim/mujoco_uni_bench" target="_blank" class="paper-switch-btn">Benchmarks</a>
   <div class="lang-group">
     <button id="lang-en" class="active">English</button>
     <button id="lang-zh">中文</button>
@@ -66,10 +69,6 @@ summary{cursor:pointer;padding:12px 16px;font:700 1em system-ui,sans-serif;color
 
 <h1>MuJoCoUni<span class="sub">Persistent Batched Runtime Primitives for MuJoCo</span></h1>
 <p class="authors">Yufei Jia*, Junzhe Wu &mdash; Tsinghua University</p>
-<div class="links">
-  <a href="https://github.com/unilabsim/mujoco_uni" target="_blank">GitHub</a>
-  <a href="https://github.com/unilabsim/mujoco_uni_bench" target="_blank">Benchmarks</a>
-</div>
 
 <div class="abstract">
   <div class="abstract-title">Abstract</div>
@@ -251,10 +250,6 @@ summary{cursor:pointer;padding:12px 16px;font:700 1em system-ui,sans-serif;color
 
 <h1>MuJoCoUni<span class="sub">面向在线机器人学习和批量物理评估的 MuJoCo 下游发行版</span></h1>
 <p class="authors">Yufei Jia*, Junzhe Wu &mdash; Tsinghua University</p>
-<div class="links">
-  <a href="https://github.com/unilabsim/mujoco_uni" target="_blank">GitHub</a>
-  <a href="https://github.com/unilabsim/mujoco_uni_bench" target="_blank">Benchmarks</a>
-</div>
 
 <div class="abstract">
   <div class="abstract-title">摘要</div>

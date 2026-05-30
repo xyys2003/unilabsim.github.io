@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper2GAL Guide - UniLab</title>
+<style>
+:root{--bg:#f8fafc;--paper:#fff;--ink:#1a1a2e;--muted:#555;--line:#e2e8f0;--accent:#e91e63}
+:root[data-theme="dark"]{--bg:#0f172a;--paper:#1e293b;--ink:#e2e8f0;--muted:#94a3b8;--line:#334155;--accent:#f472b6}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.page{max-width:720px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:28px;margin:0 0 8px;text-align:center}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 32px;font-size:15px}
+.lang-pane[hidden]{display:none!important}
+.controls{display:flex;justify-content:center;gap:6px;margin:0 0 24px}
+.controls button{border:1px solid var(--line);border-radius:6px;padding:6px 16px;background:transparent;color:var(--muted);cursor:pointer;font:500 14px/1 system-ui,sans-serif}
+.controls button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.step{margin:32px 0;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.step-header{font-size:14px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px}
+.step p{margin:8px 0;font-size:15px}
+.step img{width:100%;border-radius:8px;border:1px solid var(--line);margin:12px 0}
+.uuid-section{margin:32px 0;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.uuid-section h3{margin:0 0 12px;font-size:16px}
+.uuid-row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.uuid-tag{background:var(--accent);color:#fff;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:700}
+.uuid-code{font-family:"SF Mono",Consolas,monospace;font-size:14px;background:var(--bg);padding:6px 12px;border-radius:6px;border:1px solid var(--line);flex:1;user-select:all}
+.uuid-copy{border:1px solid var(--line);background:transparent;color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px}
+.uuid-copy:hover{border-color:var(--accent);color:var(--accent)}
+.back{display:inline-block;margin-bottom:16px;color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+  <a href="index.html" class="back">&larr; Back to UniLab Paper</a>
+
+  <div class="controls">
+    <button id="lang-en" class="active">English</button>
+    <button id="lang-zh">中文</button>
+  </div>
+
+  <!-- English -->
+  <div id="pane-en" class="lang-pane">
+    <h1>Paper2GAL Quick Guide</h1>
+    <p class="subtitle">Play our paper as an interactive visual novel on paper2gal.com (Experimental)</p>
+
+
+    <div class="step">
+      <div class="step-header">Step 1 — Click "Start"</div>
+      <p>Open <a href="https://paper2gal.com" target="_blank">paper2gal.com</a>, then click <strong>Start</strong> in the left menu.</p>
+      <img src="assets/figures/p2g_step1.png" alt="Click Start">
+    </div>
+    <div class="step">
+      <div class="step-header">Step 2 — Enter UUID and Play</div>
+      <p>In the <strong>"OR PLAY BY SAVE UUID"</strong> section, paste the UUID below into the input box, then click the <strong>play button ▶</strong> on the right.</p>
+      <img src="assets/figures/p2g_step2.png" alt="Enter UUID and click play">
+    </div>
+    <div class="uuid-section">
+      <h3>UUID (English version)</h3>
+      <div class="uuid-row">
+        <code class="uuid-code">39fcf892-0a90-4279-a1ea-927a6414596a</code>
+        <button class="uuid-copy" onclick="var t=document.createElement('textarea');t.value='39fcf892-0a90-4279-a1ea-927a6414596a';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',3000)">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chinese -->
+  <div id="pane-zh" class="lang-pane" hidden>
+    <h1>Paper2GAL 使用指南</h1>
+    <p class="subtitle">将论文变成互动视觉小说，在 paper2gal.com 上体验 (Experimental)</p>
+    <div class="step">
+      <div class="step-header">第一步 — 点击 "Start"</div>
+      <p>打开 <a href="https://paper2gal.com" target="_blank">paper2gal.com</a>，点击左侧菜单中的 <strong>Start</strong>。</p>
+      <img src="assets/figures/p2g_step1.png" alt="点击 Start">
+    </div>
+    <div class="step">
+      <div class="step-header">第二步 — 输入 UUID 并播放</div>
+      <p>在 <strong>"OR PLAY BY SAVE UUID"</strong> 区域，将下方的 UUID 粘贴到输入框中，然后点击右侧的 <strong>播放按钮 ▶</strong>。</p>
+      <img src="assets/figures/p2g_step2.png" alt="输入 UUID 并点击播放">
+    </div>
+    <div class="uuid-section">
+      <h3>UUID（中文版）</h3>
+      <div class="uuid-row">
+        <code class="uuid-code">537e0fa9-d60a-4aff-bf15-c8a51a0f6cd0</code>
+        <button class="uuid-copy" onclick="var t=document.createElement('textarea');t.value='537e0fa9-d60a-4aff-bf15-c8a51a0f6cd0';document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);this.textContent='已复制';setTimeout(()=>this.textContent='复制',3000)">复制</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var en=document.getElementById('pane-en'),zh=document.getElementById('pane-zh');
+  var btnEn=document.getElementById('lang-en'),btnZh=document.getElementById('lang-zh');
+  function setLang(l){
+    en.hidden=(l!=='en');zh.hidden=(l!=='zh');
+    btnEn.classList.toggle('active',l==='en');
+    btnZh.classList.toggle('active',l==='zh');
+  }
+  btnEn.onclick=function(){setLang('en')};
+  btnZh.onclick=function(){setLang('zh')};
+  // Auto-detect from URL hash
+  if(location.hash==='#zh')setLang('zh');
+})();
+</script>
+</body>
+</html>

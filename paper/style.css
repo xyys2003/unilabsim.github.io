@@ -101,6 +101,36 @@ body {
   border-radius: 10px;
 }
 
+.top-links {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.top-links a {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  transition: all 0.2s;
+}
+
+.top-links a:hover {
+  background: var(--ink);
+  color: var(--active-ink) !important;
+  border-color: var(--ink);
+}
+
+.top-links .p2g-status {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .lang-switch {
   display: flex;
   gap: 2px;
