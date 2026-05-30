@@ -13,3 +13,4 @@ Thumbs.db
 .idea/
 .probe/
 scripts/node_modules
+scripts/__pycache__/
