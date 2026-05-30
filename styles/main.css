@@ -590,6 +590,10 @@ a.chip--featured:hover { box-shadow: 0 0 22px rgba(34, 211, 238, 0.32); }
   text-transform: uppercase;
   color: var(--text-soft);
 }
+.ctable th:not(:first-child),
+.ctable td:not(:first-child) {
+  text-align: center;
+}
 .ctable tbody tr:last-child td,
 .ctable tbody tr:last-child th,
 .ptable tbody tr:last-child td { border-bottom: none; }
