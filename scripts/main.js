@@ -4,7 +4,7 @@
   const projectLinks = {
     paper: 'https://arxiv.org/abs/2605.30313',
     github: 'https://github.com/unilabsim/UniLab',
-    docs: 'https://github.com/unilabsim/UniLab-doc',
+    docs: 'https://unilabsim.github.io/UniLab-doc/',
   };
 
   // ---------- project links ----------
