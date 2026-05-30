@@ -88,38 +88,38 @@
     <material name="Paint_Metallic_White" specular="0.5" shininess="0.5" rgba="0.928523183 0.928523183 0.928523123 1.0"/>
     <material name="Gree_Light_Base" specular="0.5" shininess="0.5" rgba="0.6 1 1 1"/>
     <material name="default_material" rgba="0.7 0.7 0.7 1" />
-    <mesh name="arm_base_0" file="assets/arm_base_0.obj"/>
-    <mesh name="arm_base_1" file="assets/arm_base_1.obj"/>
-    <mesh name="link1" file="assets/link1.obj"/>
-    <mesh name="link2_0" file="assets/link2_0.obj"/>
-    <mesh name="link2_1" file="assets/link2_1.obj"/>
-    <mesh name="link3_0" file="assets/link3_0.obj"/>
-    <mesh name="link3_1" file="assets/link3_1.obj"/>
-    <mesh name="link4" file="assets/link4.obj"/>
-    <mesh name="link5_0" file="assets/link5_0.obj"/>
-    <mesh name="link5_1" file="assets/link5_1.obj"/>
-    <mesh name="link6" file="assets/link6.obj"/>
-    <mesh name="left" file="assets/left.obj"/>
-    <mesh name="right" file="assets/right.obj"/>
-    <mesh file="assets/slider_base_link_0.STL" />
-    <mesh name="base_link_base_link" file="assets/new_base_link.STL" />
+    <mesh name="arm_base_0" file="assets/arm_base_0.glb"/>
+    <mesh name="arm_base_1" file="assets/arm_base_1.glb"/>
+    <mesh name="link1" file="assets/link1.glb"/>
+    <mesh name="link2_0" file="assets/link2_0.glb"/>
+    <mesh name="link2_1" file="assets/link2_1.glb"/>
+    <mesh name="link3_0" file="assets/link3_0.glb"/>
+    <mesh name="link3_1" file="assets/link3_1.glb"/>
+    <mesh name="link4" file="assets/link4.glb"/>
+    <mesh name="link5_0" file="assets/link5_0.glb"/>
+    <mesh name="link5_1" file="assets/link5_1.glb"/>
+    <mesh name="link6" file="assets/link6.glb"/>
+    <mesh name="left" file="assets/left.glb"/>
+    <mesh name="right" file="assets/right.glb"/>
+    <mesh file="assets/slider_base_link_0.glb" />
+    <mesh name="base_link_base_link" file="assets/new_base_link.glb" />
 
-    <mesh name="base_0" file="../go2/assets/base_0.obj"/>
-    <mesh name="base_1" file="../go2/assets/base_1.obj"/>
-    <mesh name="base_2" file="../go2/assets/base_2.obj"/>
-    <mesh name="base_3" file="../go2/assets/base_3.obj"/>
-    <mesh name="base_4" file="../go2/assets/base_4.obj"/>
-    <mesh name="hip_0" file="../go2/assets/hip_0.obj"/>
-    <mesh name="hip_1" file="../go2/assets/hip_1.obj"/>
-    <mesh name="thigh_0" file="../go2/assets/thigh_0.obj"/>
-    <mesh name="thigh_1" file="../go2/assets/thigh_1.obj"/>
-    <mesh name="thigh_mirror_0" file="../go2/assets/thigh_mirror_0.obj"/>
-    <mesh name="thigh_mirror_1" file="../go2/assets/thigh_mirror_1.obj"/>
-    <mesh name="calf_0" file="../go2/assets/calf_0.obj"/>
-    <mesh name="calf_1" file="../go2/assets/calf_1.obj"/>
-    <mesh name="calf_mirror_0" file="../go2/assets/calf_mirror_0.obj"/>
-    <mesh name="calf_mirror_1" file="../go2/assets/calf_mirror_1.obj"/>
-    <mesh name="foot" file="../go2/assets/foot.obj"/>
+    <mesh name="base_0" file="../go2/assets/base_0.glb"/>
+    <mesh name="base_1" file="../go2/assets/base_1.glb"/>
+    <mesh name="base_2" file="../go2/assets/base_2.glb"/>
+    <mesh name="base_3" file="../go2/assets/base_3.glb"/>
+    <mesh name="base_4" file="../go2/assets/base_4.glb"/>
+    <mesh name="hip_0" file="../go2/assets/hip_0.glb"/>
+    <mesh name="hip_1" file="../go2/assets/hip_1.glb"/>
+    <mesh name="thigh_0" file="../go2/assets/thigh_0.glb"/>
+    <mesh name="thigh_1" file="../go2/assets/thigh_1.glb"/>
+    <mesh name="thigh_mirror_0" file="../go2/assets/thigh_mirror_0.glb"/>
+    <mesh name="thigh_mirror_1" file="../go2/assets/thigh_mirror_1.glb"/>
+    <mesh name="calf_0" file="../go2/assets/calf_0.glb"/>
+    <mesh name="calf_1" file="../go2/assets/calf_1.glb"/>
+    <mesh name="calf_mirror_0" file="../go2/assets/calf_mirror_0.glb"/>
+    <mesh name="calf_mirror_1" file="../go2/assets/calf_mirror_1.glb"/>
+    <mesh name="foot" file="../go2/assets/foot.glb"/>
   </asset>
 
   <worldbody>

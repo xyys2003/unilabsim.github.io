@@ -4,7 +4,7 @@
     <material name="tennis_mat" texture="tennis_tex"/>
 
     <!-- meshdir is defined in allegro_right.xml -->
-    <mesh name="tennis_ball" file="ycb/056_tennis_ball/google_16k/textured.obj" scale="1.1935 1.1935 1.1935"/>
+    <mesh name="tennis_ball" file="ycb/056_tennis_ball/google_16k/textured.glb" scale="1.1935 1.1935 1.1935"/>
   </asset>
 
   <worldbody>

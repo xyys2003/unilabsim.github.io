@@ -19,12 +19,12 @@
     <material name="climb_box2_material" rgba="0.7 0.3 0.9 1"/>
     <mesh
       name="climb_box1_mesh"
-      file="climb_20_z_scale_1/box1.obj"
+      file="climb_20_z_scale_1/box1.glb"
       scale="0.7415730337078652 0.7415730337078652 0.7415730337078652"
     />
     <mesh
       name="climb_box2_mesh"
-      file="climb_20_z_scale_1/box2.obj"
+      file="climb_20_z_scale_1/box2.glb"
       scale="0.7415730337078652 0.7415730337078652 0.7415730337078652"
     />
   </asset>

@@ -96,6 +96,30 @@
             }
         });
 
+        // Warm the demo-shared wasm + JS into the HTTP cache as soon as the page
+        // loads (during idle, so it doesn't compete with first paint) — by the
+        // time the user scrolls down and hits Play, the ~54 MB of wasm is already
+        // cached instead of a cold pull. The hashed file list is injected by
+        // scripts/inject_prefetch.py (window.__motrixPrefetch); same-origin cache
+        // is reused by the iframe.
+        (function prefetchShared() {
+            var targets = window.__motrixPrefetch;
+            if (!targets || !targets.length) return;
+            function warm() {
+                targets.forEach(function (href) {
+                    var link = document.createElement("link");
+                    link.rel = "prefetch";
+                    link.href = href;
+                    if (/\.wasm$/.test(href)) link.as = "fetch";
+                    link.crossOrigin = "anonymous";
+                    document.head.appendChild(link);
+                });
+                console.log("[motrix] prefetching " + targets.length + " shared file(s)");
+            }
+            if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 2000 });
+            else setTimeout(warm, 500);
+        })();
+
         // "scene ready" pings — reveal the live demo only when it's drawing.
         window.addEventListener("message", function (event) {
             var data = event.data;

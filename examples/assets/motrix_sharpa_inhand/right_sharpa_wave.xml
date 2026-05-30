@@ -1,28 +1,28 @@
 <mujoco model="right_sharpa_wave">
   <compiler angle="radian" meshdir="meshes/" />
   <asset>
-    <mesh name="right_hand_C_MC_visual" file="right_hand_C_MC_visual_.STL" />
-    <mesh name="right_hand_C_MC" file="right_hand_C_MC.STL" />
-    <mesh name="right_thumb_CMC_VL_visual" file="right_thumb_CMC_VL_visual.STL" />
-    <mesh name="right_thumb_MC_visual" file="right_thumb_MC_visual.STL" />
-    <mesh name="right_thumb_MC" file="right_thumb_MC.STL" />
-    <mesh name="right_thumb_MCP_VL_visual" file="right_thumb_MCP_VL_visual.STL" />
-    <mesh name="right_thumb_PP_visual" file="right_thumb_PP_visual.STL" />
-    <mesh name="right_thumb_PP" file="right_thumb_PP.STL" />
-    <mesh name="right_thumb_DP_visual" file="DP_Visual_HB1_TH.STL" />
-    <mesh name="right_thumb_DP" file="DP_HB1_TH.STL" />
-    <mesh name="thumb_elastomer" file="elastomer_HB1_TH.STL" />
-    <mesh name="right_MCP_VL_visual" file="right_MCP_VL_visual.STL" />
-    <mesh name="MCP_VL" file="MCP_VL.STL" />
-    <mesh name="right_PP_visual" file="right_PP_visual.STL" />
-    <mesh name="right_PP" file="right_PP.STL" />
-    <mesh name="right_MP_visual" file="right_MP_visual.STL" />
-    <mesh name="right_MP" file="right_MP.STL" />
-    <mesh name="right_DP_visual" file="DP_visual_HB1_4F.STL" />
-    <mesh name="right_DP" file="DP_HB1_4F.STL" />
-    <mesh name="elastomer" file="elastomer_HB1_4F.STL" />
-    <mesh name="right_pinky_MC_visual" file="right_pinky_MC_visual.STL" />
-    <mesh name="right_pinky_MC" file="right_pinky_MC.STL" />
+    <mesh name="right_hand_C_MC_visual" file="right_hand_C_MC_visual_.glb" />
+    <mesh name="right_hand_C_MC" file="right_hand_C_MC.glb" />
+    <mesh name="right_thumb_CMC_VL_visual" file="right_thumb_CMC_VL_visual.glb" />
+    <mesh name="right_thumb_MC_visual" file="right_thumb_MC_visual.glb" />
+    <mesh name="right_thumb_MC" file="right_thumb_MC.glb" />
+    <mesh name="right_thumb_MCP_VL_visual" file="right_thumb_MCP_VL_visual.glb" />
+    <mesh name="right_thumb_PP_visual" file="right_thumb_PP_visual.glb" />
+    <mesh name="right_thumb_PP" file="right_thumb_PP.glb" />
+    <mesh name="right_thumb_DP_visual" file="DP_Visual_HB1_TH.glb" />
+    <mesh name="right_thumb_DP" file="DP_HB1_TH.glb" />
+    <mesh name="thumb_elastomer" file="elastomer_HB1_TH.glb" />
+    <mesh name="right_MCP_VL_visual" file="right_MCP_VL_visual.glb" />
+    <mesh name="MCP_VL" file="MCP_VL.glb" />
+    <mesh name="right_PP_visual" file="right_PP_visual.glb" />
+    <mesh name="right_PP" file="right_PP.glb" />
+    <mesh name="right_MP_visual" file="right_MP_visual.glb" />
+    <mesh name="right_MP" file="right_MP.glb" />
+    <mesh name="right_DP_visual" file="DP_visual_HB1_4F.glb" />
+    <mesh name="right_DP" file="DP_HB1_4F.glb" />
+    <mesh name="elastomer" file="elastomer_HB1_4F.glb" />
+    <mesh name="right_pinky_MC_visual" file="right_pinky_MC_visual.glb" />
+    <mesh name="right_pinky_MC" file="right_pinky_MC.glb" />
   </asset>
 
   <default>
