@@ -92,11 +92,7 @@
   <section class="teaser">
     <div class="container">
       <figure class="figure">
-        <div class="placeholder ratio-21x9" data-asset-id="teaser-1.1" data-label="Teaser — CPU simulation / GPU learning / runtime vs. GPU-centric pipeline"></div>
-        <figcaption>
-          <strong>Figure 1.</strong> UniLab's heterogeneous pipeline: CPU workers stream transitions through a shared-memory
-          runtime to a GPU learner that pushes weights back, overlapping simulation with optimization on commodity hardware.
-        </figcaption>
+        <img src="/assets/teaser/teaser.png" width="2560" height="1000" alt="UniLab teaser">
       </figure>
     </div>
   </section>
@@ -139,51 +135,45 @@
       <p class="section-eyebrow">Contributions</p>
       <h2 class="section-title">What UniLab brings to embodied RL</h2>
 
-      <div class="cards">
-        <article class="card">
-          <p class="card__num">01</p>
-          <h3 class="card__title">CPU sim, GPU learn — no waiting</h3>
-          <p class="card__body">
+      <div class="points">
+        <div class="point">
+          <p class="point__num">01</p>
+          <h3 class="point__title">CPU sim, GPU learn — no waiting</h3>
+          <p class="point__body">
             Independent CPU rollout workers stream transitions through a lock-free shared-memory buffer to a GPU learner.
             Asynchronous weight sync removes the simulator–learner stall that dominates tightly-coupled pipelines.
           </p>
-          <div class="placeholder ratio-4x3 card__media" data-asset-id="highlight-overlap" data-label="Overlap visualization — TBD"></div>
-        </article>
+        </div>
 
-        <article class="card">
-          <p class="card__num">02</p>
-          <h3 class="card__title">macOS as a first-class target</h3>
-          <p class="card__body">
+        <div class="point">
+          <p class="point__num">02</p>
+          <h3 class="point__title">macOS as a first-class target</h3>
+          <p class="point__body">
             Train end-to-end on <strong>Apple Silicon (MPS / MLX)</strong> — no Linux box required —
             with the same stack also running on NVIDIA (CUDA), AMD (ROCm), and Intel (Arc / XPU).
             Match your hardware, not the framework's assumptions.
           </p>
-          <div class="platform-showcase card__media ratio-4x3" aria-label="Apple Silicon, NVIDIA CUDA, AMD ROCm, and Intel XPU">
-            <span class="platform-showcase__tile" title="Apple Silicon">
-              <img src="/assets/platform/Apple.svg" alt="">
-            </span>
-            <span class="platform-showcase__tile" title="NVIDIA CUDA">
-              <img src="/assets/platform/Nvidia.svg" alt="">
-            </span>
-            <span class="platform-showcase__tile" title="AMD ROCm">
-              <img src="/assets/platform/AMD_ROCm.png" alt="">
-            </span>
-            <span class="platform-showcase__tile" title="Intel XPU">
-              <img src="/assets/platform/Intel_Arc.svg" alt="">
-            </span>
-          </div>
-        </article>
+        </div>
 
-        <article class="card">
-          <p class="card__num">03</p>
-          <h3 class="card__title">Broad algorithm coverage</h3>
-          <p class="card__body">
+        <div class="point">
+          <p class="point__num">03</p>
+          <h3 class="point__title">Broad algorithm coverage</h3>
+          <p class="point__body">
             On-policy (PPO, APPO, HIM-PPO), off-policy (SAC, TD3, FastSAC, FlashSAC), and distillation (HORA) all
             ride the same heterogeneous runtime — including async PPO adapted for decoupled execution.
           </p>
-          <div class="placeholder ratio-4x3 card__media" data-asset-id="highlight-algos" data-label="Algorithm coverage chart — TBD"></div>
-        </article>
+        </div>
       </div>
+
+      <figure class="figure figure--paper" style="margin-top: var(--space-7)">
+        <img src="/assets/figures/system-architecture.png" width="1893" height="660"
+             alt="UniLab system architecture: a unified RL workflow assembly feeds CPU-side batched physics backends (MuJoCoUni / MotrixSim); a heterogeneous simulation-and-learning core (CPU workers, host IPC, GPU device learner) coordinates data, scheduling, and parameter sync; and the trained policies drive real-robot applications.">
+        <figcaption>
+          <strong>UniLab system architecture.</strong> One pipeline answers all three: CPU workers feed a host
+          shared-memory buffer that a GPU learner consumes (decoupled CPU-sim / GPU-learn), the same runtime hosts
+          PPO · APPO · FastSAC · FlashSAC, and the whole stack runs across CUDA, Apple, AMD, and Intel.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -198,19 +188,13 @@
       </p>
 
       <div class="arch">
-        <figure class="figure">
-          <div class="placeholder ratio-16x9" data-asset-id="arch-3.1" data-label="System layout — CPU workers · shared buffer / runtime · GPU learner · weight sync"></div>
+        <figure class="figure figure--paper">
+          <img src="/assets/figures/pipeline-timeline.png" width="1990" height="940"
+               alt="One-cycle pipeline timeline showing CPU collection overlapping GPU learning in wall-clock time, with parameter synchronization near rollout boundaries.">
           <figcaption>
-            <strong>Figure 2a.</strong> System layout. CPU workers run the simulator and feed a shared replay/rollout
-            buffer; the GPU learner consumes batches and publishes weights back through an asynchronous sync channel.
-          </figcaption>
-        </figure>
-
-        <figure class="figure">
-          <div class="placeholder ratio-16x9" data-asset-id="arch-3.2" data-label="Execution timeline — tightly coupled baseline vs UniLab"></div>
-          <figcaption>
-            <strong>Figure 2b.</strong> Execution timeline compared with a tightly-coupled GPU-centric baseline.
-            UniLab overlaps simulator and learner work, eliminating the long idle bands on both sides.
+            <strong>Collection–update timing and overlap.</strong> CPU collection and GPU
+            learning overlap in wall-clock time, with parameter synchronization near rollout boundaries —
+            so the learner is not stalled behind rollout generation.
           </figcaption>
         </figure>
       </div>
@@ -219,8 +203,8 @@
         <div class="note">
           <h4>Algorithm runtimes</h4>
           <p>
-            PPO and APPO use trajectory-oriented runners; FastSAC and FastTD3 use double-buffered replay with multi-GPU
-            learners. Each algorithm declares its sync requirement and buffer usage; the runtime schedules accordingly.
+            PPO and APPO use trajectory-oriented runners. Each algorithm declares its sync requirement and
+            buffer usage; the runtime schedules accordingly.
           </p>
         </div>
         <div class="note">
@@ -445,25 +429,58 @@
       <p class="section-eyebrow">Results</p>
       <h2 class="section-title">End-to-end efficiency, on matched hardware</h2>
 
-      <div class="results-grid">
-        <figure class="figure">
-          <div class="placeholder ratio-4x3" data-asset-id="result-locomotion" data-label="Locomotion — wall-clock learning curve (Go1 / Go2 joystick)"></div>
-          <figcaption><strong>Locomotion.</strong> Wall-clock learning curves on Go2 joystick (PPO / APPO / FlashSAC).</figcaption>
+      <div class="results-evidence">
+        <figure class="figure figure--paper figure--headline">
+          <img src="/assets/figures/training-efficiency.png" width="1975" height="378"
+               alt="End-to-end training efficiency on representative robot control tasks, comparing UniLab against GPU-centric baselines on matched hardware.">
+          <figcaption>
+            <strong>End-to-end training efficiency.</strong> The headline result on representative robot-control
+            tasks — <strong>3–10× wall-clock speedup</strong> on the same single-GPU / single-CPU workstation
+            (3.3× on G1 Flip, 8.4× on G1 Walk Flat, 11.0× on G1 Motion Tracking).
+          </figcaption>
         </figure>
-        <figure class="figure">
-          <div class="placeholder ratio-4x3" data-asset-id="result-humanoid" data-label="Humanoid — wall-clock learning curve (G1 walk-flat)"></div>
-          <figcaption><strong>Humanoid.</strong> G1 walk-flat (FastSAC / FlashSAC) and motion / flip tracking.</figcaption>
+
+        <figure class="figure figure--paper">
+          <img src="/assets/figures/cpu-throughput.png" width="2000" height="545"
+               alt="CPU simulation throughput across representative robot-control scenes for MuJoCoUni and MotrixSim backends.">
+          <figcaption>
+            <strong>Can CPU simulation keep up?</strong> Batched CPU rigid-body simulation (MuJoCoUni / MotrixSim)
+            sustains the simulator-side throughput the heterogeneous split needs — CPU physics is not the
+            dominant bottleneck for these workloads.
+          </figcaption>
         </figure>
-        <figure class="figure">
-          <div class="placeholder ratio-4x3" data-asset-id="result-manipulation" data-label="Manipulation — wall-clock learning curve (Allegro / Sharpa in-hand)"></div>
-          <figcaption><strong>Manipulation.</strong> Allegro / Sharpa in-hand re-orientation with HORA distillation.</figcaption>
+
+        <figure class="figure figure--paper">
+          <img src="/assets/figures/training-cycle-ablation.png" width="1851" height="653"
+               alt="Training-cycle placement ablation: UniLab finishes collector work before the learner update ends, while a GPU-simulation backend lengthens the cycle through accelerator contention.">
+          <figcaption>
+            <strong>Why it's faster.</strong> Placement ablation over one learner cycle — UniLab finishes
+            collector work before the learner update ends, whereas routing the same runtime through a
+            GPU-simulation backend lengthens the cycle because collection and learning contend for one accelerator.
+          </figcaption>
         </figure>
       </div>
+    </div>
+  </section>
 
-      <p class="section-note">
-        Reported speedups (3–10×) are wall-clock time-to-threshold on matched hardware against a strong GPU-centric
-        PPO baseline. Each entry in the paper's main table maps back to a clickable wandb run or benchmark output.
+  <!-- ============================== SIM → REAL ============================== -->
+  <section class="section" id="to-real">
+    <div class="container">
+      <p class="section-eyebrow">From sim to real</p>
+      <h2 class="section-title">Policies that leave the simulator</h2>
+      <p class="section-lede">
+        The same heterogeneous training stack produces policies that transfer to hardware. Below is an
+        overview of UniLab's to-real experiments across six real-robot tasks — and right after it, you can
+        drive the trained policies yourself in the browser.
       </p>
+      <figure class="figure figure--paper" style="margin-top: var(--space-6)">
+        <img src="/assets/figures/deployment.png" width="2000" height="853"
+             alt="Overview of UniLab to-real experiments across six real-robot tasks.">
+        <figcaption>
+          <strong>To-real overview.</strong> Six real-robot tasks trained in UniLab and deployed to hardware,
+          complementing the end-to-end simulation results with deployment-side coverage.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -490,7 +507,6 @@
           <div class="task__meta">
             <span class="meta-chip">Quadruped · Go1</span>
             <span class="meta-chip">PPO (torch)</span>
-            <span class="meta-chip">Motrix ~7 min</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -512,7 +528,6 @@
           <div class="task__meta">
             <span class="meta-chip">Quadruped · Go2</span>
             <span class="meta-chip">PPO (torch)</span>
-            <span class="meta-chip">Motrix 60 s · MuJoCo 87 s</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -534,7 +549,6 @@
           <div class="task__meta">
             <span class="meta-chip">Quadruped · Go2</span>
             <span class="meta-chip">PPO (torch)</span>
-            <span class="meta-chip">~40 min · 1024 envs</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -555,7 +569,6 @@
           <div class="task__meta">
             <span class="meta-chip">Quadruped · Go2</span>
             <span class="meta-chip">PPO (torch)</span>
-            <span class="meta-chip">Motrix +8 % wall-clock</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -582,7 +595,6 @@
           <div class="task__meta">
             <span class="meta-chip">Wheeled-leg · Go2w</span>
             <span class="meta-chip">PPO (torch)</span>
-            <span class="meta-chip">Motrix 6 h · MuJoCo 5 h</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -609,7 +621,6 @@
           <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">SAC (torch)</span>
-            <span class="meta-chip">Motrix 2 h</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -630,7 +641,6 @@
           <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">SAC (torch)</span>
-            <span class="meta-chip">Motrix 1 h 40 min</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -657,7 +667,6 @@
           <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">SAC (torch)</span>
-            <span class="meta-chip">Motrix ~40 min</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -678,7 +687,6 @@
           <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">PPO (torch)</span>
-            <span class="meta-chip">Motrix ~4 h</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -699,7 +707,6 @@
           <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">PPO (torch)</span>
-            <span class="meta-chip">Motrix ~4 h</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -741,7 +748,6 @@
           <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">PPO (torch)</span>
-            <span class="meta-chip">re-tuning on Motrix</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -762,7 +768,6 @@
           <div class="task__meta">
             <span class="meta-chip">Humanoid · G1</span>
             <span class="meta-chip">PPO (torch)</span>
-            <span class="meta-chip">Motrix ~7 h</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -810,7 +815,6 @@
           <div class="task__meta">
             <span class="meta-chip">Dexterous hand · Allegro</span>
             <span class="meta-chip">PPO / APPO</span>
-            <span class="meta-chip">paper §4.4</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -831,7 +835,6 @@
           <div class="task__meta">
             <span class="meta-chip">Dexterous hand · Sharpa</span>
             <span class="meta-chip">PPO / APPO</span>
-            <span class="meta-chip">paper §4.4</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -852,7 +855,6 @@
           <div class="task__meta">
             <span class="meta-chip">Dexterous hand · Sharpa</span>
             <span class="meta-chip">HORA (distill)</span>
-            <span class="meta-chip">appendix A.6</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -871,9 +873,8 @@
             <span class="task__badge task__badge--planned">Planned</span>
           </header>
           <div class="task__meta">
-            <span class="meta-chip">Composite</span>
-            <span class="meta-chip">TBD</span>
-            <span class="meta-chip">future</span>
+            <span class="meta-chip">Quadruped · Go2+airbot</span>
+            <span class="meta-chip">PPO</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -900,7 +901,6 @@
           <div class="task__meta">
             <span class="meta-chip">M3 / M5 Max · MacBookNeo</span>
             <span class="meta-chip">PPO on MotrixSim</span>
-            <span class="meta-chip">paper §4.6.3</span>
           </div>
           <div class="task__sims">
             <figure class="sim">
@@ -921,7 +921,6 @@
           <div class="task__meta">
             <span class="meta-chip">Apple Silicon · MPS</span>
             <span class="meta-chip">FastSAC</span>
-            <span class="meta-chip">paper §4.6</span>
           </div>
           <div class="task__sims">
             <figure class="sim">

@@ -325,12 +325,30 @@ button { font: inherit; }
 
 /* ---------- figures / placeholders ---------- */
 .figure { margin: 0; }
+.figure img { width: 100%; height: auto; border-radius: var(--radius); }
+/* paper data charts are transparent dark-mode PNGs (lightness-inverted, hue
+   preserved) so they float directly on the dark page. */
+.figure--paper img { background: transparent; }
+/* complex diagrams with photos/colored panels (system architecture) keep their
+   natural colors on a clean light card. */
+.figure--light img {
+  background: #fff;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+}
+/* stacked full-width paper evidence figures (Results) */
+.results-evidence {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  margin-top: var(--space-7);
+}
+.figure--headline img { filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.22)); }
 .figure figcaption {
   margin-top: var(--space-4);
   font-size: 14px;
   color: var(--text-muted);
   line-height: 1.55;
-  max-width: 72ch;
 }
 .figure figcaption strong { color: var(--text); }
 
@@ -474,10 +492,26 @@ button { font: inherit; }
 .card__body  { font-size: 15px; color: var(--text-muted); }
 .card__media { margin-top: auto; }
 
+/* highlight points — plain text, three across, no card chrome */
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-7);
+}
+.point__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-cyan);
+  letter-spacing: 0.18em;
+  margin-bottom: var(--space-2);
+}
+.point__title { font-size: 18px; font-weight: 700; margin-bottom: var(--space-3); }
+.point__body  { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
 /* ---------- architecture ---------- */
 .arch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--space-7);
   margin-top: var(--space-6);
 }
@@ -1242,6 +1276,7 @@ iframe.iframe-slot {
 }
 @media (max-width: 960px) {
   .cards         { grid-template-columns: 1fr; }
+  .points        { grid-template-columns: 1fr; gap: var(--space-5); }
   .arch          { grid-template-columns: 1fr; gap: var(--space-6); }
   .arch__notes   { grid-template-columns: 1fr; }
   .results-grid  { grid-template-columns: 1fr; }
