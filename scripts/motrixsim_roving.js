@@ -36,6 +36,13 @@
     var loadedKey = null; // last key the app reported ready for
     var moduleLoaded = false; // examples app module injected yet?
     var switchTimer = null; // retries the switch post until the app is live
+    var warmReceived = 0; // bytes streamed across the two wasm warm fetches
+    var WARM_TOTAL = 56000000; // ~core(31MB)+ort(25MB) decompressed — progress estimate
+    var progressEl = null; // single moving loading bar <div class=slot-progress><i/></div>
+    var progressFill = null;
+    var progressShown = 0; // last displayed fraction (monotonic)
+    var progressRaf = null;
+    var stageFraction = 0; // post-download progress, from motrixsim:progress posts
 
     function setState(slot, state) {
       if (slot) slot.setAttribute("data-state", state);
@@ -56,6 +63,46 @@
       if (ready) stage.classList.add("is-ready");
       else stage.classList.remove("is-ready");
       setState(current, ready ? "playing" : "loading");
+    }
+
+    // A thin loading bar pinned to the bottom of the active card. It tracks the
+    // shared wasm warm download (0–50%), then the examples app reports the
+    // instantiate / scene / policy / renderer steps via motrixsim:progress; it
+    // snaps to 100% on motrixsim:ready. One element, moved into the loading card.
+    function showProgress(slot) {
+      if (progressEl === null) {
+        progressEl = document.createElement("div");
+        progressEl.className = "slot-progress";
+        progressFill = document.createElement("i");
+        progressEl.appendChild(progressFill);
+      }
+      if (progressRaf !== null) {
+        cancelAnimationFrame(progressRaf);
+        progressRaf = null;
+      }
+      progressShown = 0;
+      stageFraction = 0;
+      progressFill.style.width = "0%";
+      slot.appendChild(progressEl);
+      progressRaf = requestAnimationFrame(tickProgress);
+    }
+    function tickProgress() {
+      if (current === null || loadedKey === currentKey) {
+        progressRaf = null;
+        return; // stopped or this scene is ready
+      }
+      var dl = warmReceived / WARM_TOTAL;
+      if (dl > 1) dl = 1;
+      var target = Math.max(dl * 0.5, stageFraction);
+      // Crawl a little past the latest concrete value so the discrete steps
+      // never look frozen between posts (capped just under 100% until ready).
+      var next = Math.min(progressShown + 0.0016, Math.min(0.97, target + 0.05));
+      progressShown = Math.max(progressShown, target, next);
+      progressFill.style.width = (progressShown * 100).toFixed(1) + "%";
+      progressRaf = requestAnimationFrame(tickProgress);
+    }
+    function completeProgress() {
+      if (progressFill) progressFill.style.width = "100%";
     }
 
     // The hashed examples entry chunk, recorded by scripts/inject_prefetch.py
@@ -119,6 +166,7 @@
       currentKey = key;
       loadedKey = null;
       setState(slot, "loading");
+      showProgress(slot);
       stage.classList.remove("is-ready"); // hide until the new scene draws
 
       // Move the live canvas into this card (DOM move preserves the WebGL
@@ -175,7 +223,35 @@
       function fetchBytes(href) {
         return fetch(href, { credentials: "same-origin" }).then(function (r) {
           if (!r.ok) throw new Error("warm fetch " + r.status + " " + href);
-          return r.arrayBuffer();
+          // Stream so the loading bar can track received bytes. The reader hands
+          // back DECOMPRESSED bytes (so the count is comparable to WARM_TOTAL on
+          // both the plain LAN server and brotli-compressed Pages).
+          if (!r.body || typeof r.body.getReader !== "function") {
+            return r.arrayBuffer();
+          }
+          var reader = r.body.getReader();
+          var chunks = [];
+          var len = 0;
+          return new Promise(function (resolve, reject) {
+            (function pump() {
+              reader.read().then(function (res) {
+                if (res.done) {
+                  var out = new Uint8Array(len);
+                  var off = 0;
+                  for (var i = 0; i < chunks.length; i++) {
+                    out.set(chunks[i], off);
+                    off += chunks[i].length;
+                  }
+                  resolve(out.buffer);
+                  return;
+                }
+                chunks.push(res.value);
+                len += res.value.length;
+                warmReceived += res.value.length;
+                pump();
+              }, reject);
+            })();
+          });
         });
       }
       function warm() {
@@ -216,13 +292,16 @@
     // "scene ready" pings — reveal the live demo only when it's drawing.
     window.addEventListener("message", function (event) {
       var data = event.data;
-      if (
-        data === null ||
-        typeof data !== "object" ||
-        data.type !== "motrixsim:ready"
-      ) {
+      if (data === null || typeof data !== "object") return;
+      // Per-step loading progress from the examples app (instantiate, scene,
+      // policy, renderer). Advances the bar past the download (0–50%) portion.
+      if (data.type === "motrixsim:progress") {
+        if (typeof data.fraction === "number" && data.fraction > stageFraction) {
+          stageFraction = data.fraction;
+        }
         return;
       }
+      if (data.type !== "motrixsim:ready") return;
       loadedKey = data.example || null;
       console.log("[motrix] ready -> " + loadedKey);
       if (loadedKey === currentKey) {
@@ -230,6 +309,7 @@
           clearInterval(switchTimer);
           switchTimer = null;
         }
+        completeProgress();
         reveal(true);
       }
     });

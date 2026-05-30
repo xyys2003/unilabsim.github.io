@@ -890,6 +890,29 @@ iframe.iframe-slot {
 .iframe-slot[data-state="playing"] .slot-play { display: none; }
 .iframe-slot[data-state="loading"] .slot-spinner { display: block; }
 
+/* loading progress bar (motrixsim_roving.js) — a thin bar pinned to the slot
+   bottom, below the live stage (z 2) so it's hidden once the demo draws over it.
+   Tracks the wasm download, then the instantiate / scene / policy / render steps. */
+.slot-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  z-index: 1;
+  background: rgba(8, 12, 20, 0.55);
+  overflow: hidden;
+  pointer-events: none;
+}
+.slot-progress > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.65);
+  transition: width 0.18s ease-out;
+}
+
 /* ---------- inline live demo stage (replaces the roving iframe) ---------- */
 /* A single #motrix-stage hosts the one Bevy canvas + the examples app's perf /
    error overlays. motrixsim_roving.js loads the examples app once, reparents
