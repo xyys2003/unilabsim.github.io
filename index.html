@@ -100,7 +100,7 @@
     <div class="container">
       <video class="teaser__video" controls preload="metadata" playsinline
              poster="/assets/teaser/teaser.png" aria-label="UniLab teaser video">
-        <source src="/assets/video/unilab.mp4" type="video/mp4">
+        <source src="/assets/video/intro.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
     </div>
@@ -238,7 +238,7 @@
           <div class="matrix__label">Physics backends</div>
           <div class="matrix__chips">
             <a class="chip chip--featured" href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener">MotrixSim</a>
-            <span class="chip">MuJoCo</span>
+            <a class="chip chip--featured" href="https://arxiv.org/abs/2605.24922" target="_blank" rel="noopener">MuJoCoUni</a>
           </div>
         </div>
         <div class="matrix__row">
@@ -471,8 +471,11 @@
         drive the trained policies yourself in the browser.
       </p>
       <figure class="figure figure--paper" style="margin-top: var(--space-6)">
-        <img src="/assets/figures/deployment.png" width="2000" height="853"
-             alt="Overview of UniLab to-real experiments across six real-robot tasks.">
+        <video class="teaser__video" controls preload="metadata" playsinline
+               aria-label="UniLab to-real experiments across six real-robot tasks">
+          <source src="/assets/video/to_real.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
         <figcaption>
           <strong>To-real overview.</strong> Six real-robot tasks trained in UniLab and deployed to hardware,
           complementing the end-to-end simulation results with deployment-side coverage.
@@ -1065,10 +1068,10 @@
       <p class="footer__heading">Acknowledgments</p>
       <div class="logo-row footer__logos">
         <div class="platform-logo-slot">
-          <img src="/assets/logos/partners/logo/AMD.svg" alt="AMD">
+          <img src="/assets/platform/Apple.svg" alt="Apple">
         </div>
         <div class="platform-logo-slot">
-          <img src="/assets/platform/Apple.svg" alt="Apple">
+          <img src="/assets/logos/partners/logo/AMD.svg" alt="AMD">
         </div>
       </div>
     </div>
