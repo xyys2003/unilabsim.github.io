@@ -10,9 +10,8 @@
   // ---------- project links ----------
   document.querySelectorAll('a[data-link]').forEach((a) => {
     const href = projectLinks[a.dataset.link];
-    if (!href) return;
-    a.href = href;
-    a.target = '_blank';
+    if (href) a.href = href;     // override href only when we have a mapped URL
+    a.target = '_blank';         // all project links (incl. arxiv / paper) open in a new tab
     a.rel = 'noopener';
   });
 

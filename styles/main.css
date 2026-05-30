@@ -1205,6 +1205,8 @@ iframe.iframe-slot {
 .authors__logos img.logo--invert { filter: brightness(0) invert(1); }
 /* Galbot is an unusually wide, short wordmark — keep its width in check. */
 .authors__logos img.logo--galbot { max-width: 120px; }
+/* full-width zero-height flex item -> forces a new row in the logo strip */
+.authors__logos .logo-break { flex-basis: 100%; height: 0; margin: 0; }
 /* dial down the wide wordmark marks (AMD, Sharpa, Dexmal, Motphys) so they
    don't tower over the crest logos. */
 .authors__logos img.logo--sm { height: 20px; max-width: 115px; }
