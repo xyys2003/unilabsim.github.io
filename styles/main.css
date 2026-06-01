@@ -1310,3 +1310,38 @@ iframe.iframe-slot {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- language switch (EN / 中文) ---------- */
+[data-lang="en"] .i18n-zh { display: none !important; }
+[data-lang="zh"] .i18n-en { display: none !important; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.03);
+}
+.lang-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.lang-switch button:hover { color: var(--text); }
+.lang-switch button.active { background: var(--accent-cyan); color: #06091a; }
+
+/* Chinese descriptions read better without the 70ch cap (CJK is compact),
+   and text-wrap:balance avoids an ugly single-character last line. */
+.section-lede, .figure figcaption { text-wrap: balance; }
+[data-lang="zh"] .section-lede { max-width: none; }

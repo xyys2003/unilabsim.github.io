@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
+  <script>(function(){try{var s=localStorage.getItem("unilab_lang_v1");var l=(s==="en"||s==="zh")?s:((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");var d=document.documentElement;d.setAttribute("data-lang",l);if(l==="zh")d.setAttribute("lang","zh-CN");}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniLab — A Heterogeneous Training Framework for Embodied Reinforcement Learning</title>
   <meta name="description" content="UniLab decouples CPU simulation, GPU learning, and runtime buffering to deliver 3–10× end-to-end speedups for embodied RL across NVIDIA, AMD, Intel, and Apple Silicon.">
@@ -32,16 +33,20 @@
       <span class="nav__name">UniLab</span>
     </a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#highlights">Highlights</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#support">Support</a>
-      <a href="#comparison">Comparison</a>
-      <a href="#demos">Demos</a>
+      <a href="#highlights"><span class="i18n-en">Highlights</span><span class="i18n-zh">亮点</span></a>
+      <a href="#architecture"><span class="i18n-en">Architecture</span><span class="i18n-zh">架构</span></a>
+      <a href="#support"><span class="i18n-en">Support</span><span class="i18n-zh">支持</span></a>
+      <a href="#comparison"><span class="i18n-en">Comparison</span><span class="i18n-zh">对比</span></a>
+      <a href="#demos"><span class="i18n-en">Demos</span><span class="i18n-zh">演示</span></a>
       <a href="#bibtex">BibTeX</a>
-      <a href="#authors">Authors</a>
+      <a href="#authors"><span class="i18n-en">Authors</span><span class="i18n-zh">作者</span></a>
     </nav>
     <div class="nav__cta">
-      <a class="btn btn--ghost" href="paper/" data-link="paper-html">Paper</a>
+      <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <button id="lang-en" type="button" class="active">EN</button>
+        <button id="lang-zh" type="button">中文</button>
+      </div>
+      <a class="btn btn--ghost" href="paper/" data-link="paper-html"><span class="i18n-en">Paper</span><span class="i18n-zh">论文</span></a>
       <a class="btn btn--ghost" href="https://arxiv.org/abs/2605.30313" data-link="arxiv">Arxiv</a>
       <a class="btn btn--solid" href="https://github.com/unilabsim/UniLab" data-link="github">GitHub</a>
     </div>
@@ -55,17 +60,17 @@
     <canvas id="heroCanvas" class="hero__canvas" aria-hidden="true"></canvas>
     <div id="heroHud" class="hero__hud" aria-hidden="true">idle</div>
     <div class="container">
-      <p class="eyebrow">Embodied Reinforcement Learning</p>
+      <p class="eyebrow"><span class="i18n-en">Embodied Reinforcement Learning</span><span class="i18n-zh">具身强化学习</span></p>
       <h1 class="hero__title">
         UniLab
-        <span class="hero__title-sub">A Heterogeneous Architecture for Robot RL<br>Beyond GPU-Dominant Paradigms</span>
+        <span class="hero__title-sub"><span class="i18n-en">A Heterogeneous Architecture for Robot RL<br>Beyond GPU-Dominant Paradigms</span><span class="i18n-zh">面向机器人强化学习的异构架构<br>超越 GPU 主导范式</span></span>
       </h1>
-      <p class="hero__lede">
+      <p class="hero__lede"><span class="i18n-en">
         UniLab decouples <strong>CPU simulation</strong>, <strong>GPU learning</strong>, and a <strong>shared-memory runtime</strong>
         so that simulators and learners stop waiting on each other. The result is an end-to-end pipeline that runs unchanged on
         <strong>Apple Silicon (MPS / MLX)</strong> — a first-class target where prior training stacks force a Linux/CUDA detour —
         plus NVIDIA, AMD, and Intel, and reaches policy targets <strong>3–10× faster</strong> than tightly-coupled GPU-centric baselines.
-      </p>
+      </span><span class="i18n-zh">UniLab 将 <strong>CPU 仿真</strong>、<strong>GPU 学习</strong> 与<strong>共享内存运行时</strong>解耦,让仿真器与学习器不再相互等待。最终得到一条端到端流水线,可在 <strong>Apple Silicon(MPS / MLX)</strong> 上原样运行——以往的训练栈在此被迫绕道 Linux/CUDA——并支持 NVIDIA、AMD 与 Intel,以 <strong>3–10× 的速度</strong>达到策略目标,优于紧耦合的 GPU 中心化基线。</span></p>
       <div class="hero__ctas">
         <a class="btn btn--solid btn--lg" href="https://arxiv.org/abs/2605.30313" data-link="arxiv">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -100,7 +105,7 @@
     <div class="container">
       <video class="teaser__video" controls preload="metadata" playsinline
              poster="/assets/teaser/teaser.png" aria-label="UniLab teaser video">
-        <source src="/assets/video/intro.mp4" type="video/mp4">
+        <source src="/assets/video/intro_zh.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
     </div>
@@ -112,27 +117,27 @@
       <div class="metric-grid">
         <div class="metric">
           <div class="metric__value">3–10×</div>
-          <div class="metric__label">End-to-end speedup</div>
+          <div class="metric__label"><span class="i18n-en">End-to-end speedup</span><span class="i18n-zh">端到端加速</span></div>
         </div>
         <div class="metric">
           <div class="metric__value">2</div>
-          <div class="metric__label">Physics backends<br><span><strong>MotrixSim</strong> · MuJoCo</span></div>
+          <div class="metric__label"><span class="i18n-en">Physics backends</span><span class="i18n-zh">物理后端</span><br><span><strong>MotrixSim</strong> · MuJoCo</span></div>
         </div>
         <div class="metric">
           <div class="metric__value">4</div>
-          <div class="metric__label">Platforms<br><span><strong>macOS</strong> · CUDA · ROCm · Intel Arc</span></div>
+          <div class="metric__label"><span class="i18n-en">Platforms</span><span class="i18n-zh">平台</span><br><span><strong>macOS</strong> · CUDA · ROCm · Intel Arc</span></div>
         </div>
         <div class="metric">
           <div class="metric__value">5</div>
-          <div class="metric__label">Robot categories<br><span>arms · quadrupeds · humanoids · hands · wheeled-leg</span></div>
+          <div class="metric__label"><span class="i18n-en">Robot categories</span><span class="i18n-zh">机器人类别</span><br><span><span class="i18n-en">arms · quadrupeds · humanoids · hands · wheeled-leg</span><span class="i18n-zh">机械臂 · 四足 · 人形 · 灵巧手 · 轮足</span></span></div>
         </div>
         <div class="metric">
           <div class="metric__value">7</div>
-          <div class="metric__label">Algorithms<br><span>PPO · APPO · SAC · TD3 · FastSAC · HORA · HIM-PPO</span></div>
+          <div class="metric__label"><span class="i18n-en">Algorithms</span><span class="i18n-zh">算法</span><br><span>PPO · APPO · SAC · TD3 · FlashSAC · HORA · HIM-PPO</span></div>
         </div>
         <div class="metric">
-          <div class="metric__value">8</div>
-          <div class="metric__label">Task families<br><span>walk · parkour · dance · flip · skate · stairs · transport · dex-manip<br><em>14 tasks shipped</em></span></div>
+          <div class="metric__value">7</div>
+          <div class="metric__label"><span class="i18n-en">Task families</span><span class="i18n-zh">任务族</span><br><span><span class="i18n-en">walk · parkour · dance · flip · skate · loco-manip · dex-manip</span><span class="i18n-zh">行走 · 跑酷 · 舞蹈 · 翻转 · 滑行 · 移动操作 · 灵巧操作</span><br><em><span class="i18n-en">14 tasks shipped</span><span class="i18n-zh">已上线 14 个任务</span></em></span></div>
         </div>
       </div>
     </div>
@@ -141,47 +146,47 @@
   <!-- ============================== HIGHLIGHTS ============================== -->
   <section class="section" id="highlights">
     <div class="container">
-      <p class="section-eyebrow">Contributions</p>
-      <h2 class="section-title">What UniLab brings to embodied RL</h2>
+      <p class="section-eyebrow"><span class="i18n-en">Contributions</span><span class="i18n-zh">贡献</span></p>
+      <h2 class="section-title"><span class="i18n-en">What UniLab brings to embodied RL</span><span class="i18n-zh">UniLab 为具身强化学习带来什么</span></h2>
 
       <div class="points">
         <div class="point">
           <p class="point__num">01</p>
-          <h3 class="point__title">CPU sim, GPU learn — no waiting</h3>
-          <p class="point__body">
+          <h3 class="point__title"><span class="i18n-en">CPU sim, GPU learn — no waiting</span><span class="i18n-zh">CPU 仿真、GPU 学习——互不等待</span></h3>
+          <p class="point__body"><span class="i18n-en">
             Independent CPU rollout workers stream transitions through a lock-free shared-memory buffer to a GPU learner.
             Asynchronous weight sync removes the simulator–learner stall that dominates tightly-coupled pipelines.
-          </p>
+          </span><span class="i18n-zh">独立的 CPU rollout 工作进程通过无锁共享内存缓冲区,将 transition 流式传给 GPU 学习器。异步权重同步消除了紧耦合流水线中主导性的仿真器–学习器阻塞。</span></p>
         </div>
 
         <div class="point">
           <p class="point__num">02</p>
-          <h3 class="point__title">macOS as a first-class target</h3>
-          <p class="point__body">
+          <h3 class="point__title"><span class="i18n-en">macOS as a first-class target</span><span class="i18n-zh">macOS 作为一等公民平台</span></h3>
+          <p class="point__body"><span class="i18n-en">
             Train end-to-end on <strong>Apple Silicon (MPS / MLX)</strong> — no Linux box required —
             with the same stack also running on NVIDIA (CUDA), AMD (ROCm), and Intel (Arc / XPU).
             Match your hardware, not the framework's assumptions.
-          </p>
+          </span><span class="i18n-zh">在 <strong>Apple Silicon(MPS / MLX)</strong> 上端到端训练——无需 Linux 机器——同一套栈同样运行在 NVIDIA(CUDA)、AMD(ROCm)与 Intel(Arc / XPU)上。匹配你的硬件,而不是框架的假设。</span></p>
         </div>
 
         <div class="point">
           <p class="point__num">03</p>
-          <h3 class="point__title">Broad algorithm coverage</h3>
-          <p class="point__body">
-            On-policy (PPO, APPO, HIM-PPO), off-policy (SAC, TD3, FastSAC, FlashSAC), and distillation (HORA) all
+          <h3 class="point__title"><span class="i18n-en">Broad algorithm coverage</span><span class="i18n-zh">广泛的算法覆盖</span></h3>
+          <p class="point__body"><span class="i18n-en">
+            On-policy (PPO, APPO, HIM-PPO), off-policy (SAC, TD3, FlashSAC), and distillation (HORA) all
             ride the same heterogeneous runtime — including async PPO adapted for decoupled execution.
-          </p>
+          </span><span class="i18n-zh">On-policy(PPO、APPO、HIM-PPO)、off-policy(SAC、TD3、FlashSAC)与蒸馏(HORA)都运行在同一套异构运行时上——包括为解耦执行改造的异步 PPO。</span></p>
         </div>
       </div>
 
       <figure class="figure figure--paper" style="margin-top: var(--space-7)">
         <img src="/assets/figures/system-architecture.png" width="1893" height="660"
              alt="UniLab system architecture: a unified RL workflow assembly feeds CPU-side batched physics backends (MuJoCoUni / MotrixSim); a heterogeneous simulation-and-learning core (CPU workers, host IPC, GPU device learner) coordinates data, scheduling, and parameter sync; and the trained policies drive real-robot applications.">
-        <figcaption>
+        <figcaption><span class="i18n-en">
           <strong>UniLab system architecture.</strong> One pipeline answers all three: CPU workers feed a host
           shared-memory buffer that a GPU learner consumes (decoupled CPU-sim / GPU-learn), the same runtime hosts
           PPO · APPO · FastSAC · FlashSAC, and the whole stack runs across CUDA, Apple, AMD, and Intel.
-        </figcaption>
+        </span><span class="i18n-zh"><strong>UniLab 系统架构。</strong> 一条流水线同时回答三件事:CPU 工作进程将数据送入主机端共享内存缓冲区,由 GPU 学习器消费(CPU 仿真 / GPU 学习解耦);同一运行时承载 PPO · APPO · FastSAC · FlashSAC;整套栈可在 CUDA、Apple、AMD 与 Intel 上运行。</span></figcaption>
       </figure>
     </div>
   </section>
@@ -189,39 +194,39 @@
   <!-- ============================== ARCHITECTURE ============================== -->
   <section class="section section--alt" id="architecture">
     <div class="container">
-      <p class="section-eyebrow">Architecture</p>
-      <h2 class="section-title">How the pipeline stays busy</h2>
-      <p class="section-lede">
+      <p class="section-eyebrow"><span class="i18n-en">Architecture</span><span class="i18n-zh">架构</span></p>
+      <h2 class="section-title"><span class="i18n-en">How the pipeline stays busy</span><span class="i18n-zh">流水线如何保持满负荷</span></h2>
+      <p class="section-lede"><span class="i18n-en">
         UniLab is built around two ideas: <strong>spatial decoupling</strong> of simulation and learning across heterogeneous
         devices, and <strong>temporal overlap</strong> of trajectory collection, gradient steps, and weight sync.
-      </p>
+      </span><span class="i18n-zh">UniLab 围绕两个理念构建:在异构设备间对仿真与学习进行<strong>空间解耦</strong>,以及对轨迹采集、梯度更新与权重同步进行<strong>时间重叠</strong>。</span></p>
 
       <div class="arch">
         <figure class="figure figure--paper figure--narrow">
           <img src="/assets/figures/pipeline-timeline.png" width="1990" height="940"
                alt="One-cycle pipeline timeline showing CPU collection overlapping GPU learning in wall-clock time, with parameter synchronization near rollout boundaries.">
-          <figcaption>
+          <figcaption><span class="i18n-en">
             <strong>Collection–update timing and overlap.</strong> CPU collection and GPU
             learning overlap in wall-clock time, with parameter synchronization near rollout boundaries —
             so the learner is not stalled behind rollout generation.
-          </figcaption>
+          </span><span class="i18n-zh"><strong>采集与更新的时序与重叠。</strong> CPU 采集与 GPU 学习在 wall-clock 时间上重叠,参数同步发生在 rollout 边界附近——因此学习器不会被 rollout 生成阻塞。</span></figcaption>
         </figure>
       </div>
 
       <div class="arch__notes">
         <div class="note">
-          <h4>Algorithm runtimes</h4>
-          <p>
+          <h4><span class="i18n-en">Algorithm runtimes</span><span class="i18n-zh">算法运行时</span></h4>
+          <p><span class="i18n-en">
             PPO and APPO use trajectory-oriented runners. Each algorithm declares its sync requirement and
             buffer usage; the runtime schedules accordingly.
-          </p>
+          </span><span class="i18n-zh">PPO 与 APPO 使用面向轨迹的 runner。每个算法声明自己的同步需求与缓冲区用法,运行时据此调度。</span></p>
         </div>
         <div class="note">
-          <h4>Shared-memory IPC</h4>
-          <p>
+          <h4><span class="i18n-en">Shared-memory IPC</span><span class="i18n-zh">共享内存 IPC</span></h4>
+          <p><span class="i18n-en">
             A single shared buffer holds rollouts and replay slices; weight sync is a lock-free publication channel.
             No serialization, no per-step round-trip — workers and learner only meet through memory.
-          </p>
+          </span><span class="i18n-zh">单个共享缓冲区保存 rollout 与 replay 切片;权重同步是一条无锁发布通道。无序列化、无逐步往返——工作进程与学习器只通过内存相遇。</span></p>
         </div>
       </div>
     </div>
@@ -230,8 +235,8 @@
   <!-- ============================== SUPPORT MATRIX ============================== -->
   <section class="section" id="support">
     <div class="container">
-      <p class="section-eyebrow">Coverage</p>
-      <h2 class="section-title">Backends, platforms, robots, algorithms, tasks</h2>
+      <p class="section-eyebrow"><span class="i18n-en">Coverage</span><span class="i18n-zh">覆盖</span></p>
+      <h2 class="section-title"><span class="i18n-en">Backends, platforms, robots, algorithms, tasks</span><span class="i18n-zh">后端、平台、机器人、算法、任务</span></h2>
 
       <div class="matrix">
         <div class="matrix__row">
@@ -302,12 +307,12 @@
   <!-- ============================== COMPARISON ============================== -->
   <section class="section section--alt" id="comparison">
     <div class="container">
-      <p class="section-eyebrow">Comparison</p>
-      <h2 class="section-title">UniLab vs. GPU-centric stacks</h2>
-      <p class="section-lede">
+      <p class="section-eyebrow"><span class="i18n-en">Comparison</span><span class="i18n-zh">对比</span></p>
+      <h2 class="section-title"><span class="i18n-en">UniLab vs. GPU-centric stacks</span><span class="i18n-zh">UniLab 对比 GPU 中心化方案</span></h2>
+      <p class="section-lede"><span class="i18n-en">
         UniLab is not another GPU-resident simulator. It is a heterogeneous runtime that lets the simulator and the
         learner each run on the hardware they are best at.
-      </p>
+      </span><span class="i18n-zh">UniLab 并非又一个 GPU 驻留仿真器,而是一套异构运行时——让仿真器与学习器各自运行在最擅长的硬件上。</span></p>
 
       <div class="table-wrap">
         <table class="ctable">
@@ -433,28 +438,28 @@
   <!-- ============================== RESULTS ============================== -->
   <section class="section" id="results">
     <div class="container">
-      <p class="section-eyebrow">Results</p>
-      <h2 class="section-title">End-to-end efficiency, on matched hardware</h2>
+      <p class="section-eyebrow"><span class="i18n-en">Results</span><span class="i18n-zh">结果</span></p>
+      <h2 class="section-title"><span class="i18n-en">End-to-end efficiency, on matched hardware</span><span class="i18n-zh">相同硬件下的端到端效率</span></h2>
 
       <div class="results-evidence">
         <figure class="figure figure--paper figure--headline">
           <img src="/assets/figures/training-efficiency.png" width="1975" height="378"
                alt="End-to-end training efficiency on representative robot control tasks, comparing UniLab against GPU-centric baselines on matched hardware.">
-          <figcaption>
+          <figcaption><span class="i18n-en">
             <strong>End-to-end training efficiency.</strong> The headline result on representative robot-control
             tasks — <strong>3–10× wall-clock speedup</strong> on the same single-GPU / single-CPU workstation
             (3.3× on G1 Flip, 8.4× on G1 Walk Flat, 11.0× on G1 Motion Tracking).
-          </figcaption>
+          </span><span class="i18n-zh"><strong>端到端训练效率。</strong> 在代表性机器人控制任务上的核心结果——在相同的单 GPU / 单 CPU 工作站上实现 <strong>3–10× 的 wall-clock 加速</strong>(G1 Flip 3.3×、G1 Walk Flat 8.4×、G1 Motion Tracking 11.0×)。</span></figcaption>
         </figure>
 
         <figure class="figure figure--paper">
           <img src="/assets/figures/cpu-throughput.png" width="2000" height="545"
                alt="CPU simulation throughput across representative robot-control scenes for MuJoCoUni and MotrixSim backends.">
-          <figcaption>
+          <figcaption><span class="i18n-en">
             <strong>Can CPU simulation keep up?</strong> Batched CPU rigid-body simulation (MuJoCoUni / MotrixSim)
             sustains the simulator-side throughput the heterogeneous split needs — CPU physics is not the
             dominant bottleneck for these workloads.
-          </figcaption>
+          </span><span class="i18n-zh"><strong>CPU 仿真跟得上吗?</strong> 批量化的 CPU 刚体仿真(MuJoCoUni / MotrixSim)足以支撑异构拆分所需的仿真端吞吐——对这些工作负载而言,CPU 物理并非主要瓶颈。</span></figcaption>
         </figure>
       </div>
     </div>
@@ -463,23 +468,23 @@
   <!-- ============================== SIM → REAL ============================== -->
   <section class="section" id="to-real">
     <div class="container">
-      <p class="section-eyebrow">From sim to real</p>
-      <h2 class="section-title">Policies that leave the simulator</h2>
-      <p class="section-lede">
-        The same heterogeneous training stack produces policies that transfer to hardware. Below is an
-        overview of UniLab's to-real experiments across six real-robot tasks — and right after it, you can
-        drive the trained policies yourself in the browser.
-      </p>
+      <p class="section-eyebrow"><span class="i18n-en">From sim to real</span><span class="i18n-zh">从仿真到真机</span></p>
+      <h2 class="section-title"><span class="i18n-en">Policies that leave the simulator</span><span class="i18n-zh">走出仿真器的策略</span></h2>
+      <p class="section-lede"><span class="i18n-en">
+        The same heterogeneous training stack produces policies that transfer to hardware. Below, a short
+        video walks through UniLab's to-real experiments across six real-robot tasks — and right after it,
+        you can drive the trained policies yourself in the browser.
+      </span><span class="i18n-zh">同一套异构训练栈产出的策略可迁移到真实硬件。下面这段短视频展示了 UniLab 在六个真实机器人任务上的真机实验——紧接其后,你可以在浏览器中亲自驱动训练好的策略。</span></p>
       <figure class="figure figure--paper" style="margin-top: var(--space-6)">
         <video class="teaser__video" controls preload="metadata" playsinline
                aria-label="UniLab to-real experiments across six real-robot tasks">
           <source src="/assets/video/to_real.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
-        <figcaption>
-          <strong>To-real overview.</strong> Six real-robot tasks trained in UniLab and deployed to hardware,
-          complementing the end-to-end simulation results with deployment-side coverage.
-        </figcaption>
+        <figcaption><span class="i18n-en">
+          <strong>Sim-to-real demonstrations.</strong> Six real-robot tasks trained in UniLab and deployed to
+          hardware — a deployment-side video complementing the end-to-end simulation results.
+        </span><span class="i18n-zh"><strong>仿真到真机演示。</strong> 在 UniLab 中训练并部署到硬件的六个真实机器人任务——一段真机侧视频,作为端到端仿真结果的补充。</span></figcaption>
       </figure>
     </div>
   </section>
@@ -487,13 +492,13 @@
   <!-- ============================== DEMOS / TASK GALLERY ============================== -->
   <section class="section section--alt" id="demos">
     <div class="container">
-      <p class="section-eyebrow">Task Gallery</p>
-      <h2 class="section-title">Try the policies in your browser</h2>
-      <p class="section-lede">
+      <p class="section-eyebrow"><span class="i18n-en">Task Gallery</span><span class="i18n-zh">任务画廊</span></p>
+      <h2 class="section-title"><span class="i18n-en">Try the policies in your browser</span><span class="i18n-zh">在浏览器中试用这些策略</span></h2>
+      <p class="section-lede"><span class="i18n-en">
         Each card opens a
         <a class="inline-link" href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener"><strong>MotrixSim</strong></a>
         demo for a UniLab-trained policy, with compact notes on training time and behavior.
-      </p>
+      </span><span class="i18n-zh">每张卡片都会打开一个 <a class="inline-link" href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener"><strong>MotrixSim</strong></a> 演示,展示 UniLab 训练的策略,并附有训练时间与行为的简要说明。</span></p>
 
       <!-- ---------- Quadruped ---------- -->
       <h3 class="subhead">Locomotion — Quadruped</h3>
@@ -789,14 +794,14 @@
   <!-- ============================== CROSS-PLATFORM ============================== -->
   <section class="section" id="platforms">
     <div class="container">
-      <p class="section-eyebrow">Cross-Platform</p>
-      <h2 class="section-title">One pipeline, four vendors — including macOS</h2>
-      <p class="section-lede">
+      <p class="section-eyebrow"><span class="i18n-en">Cross-Platform</span><span class="i18n-zh">跨平台</span></p>
+      <h2 class="section-title"><span class="i18n-en">One pipeline, four vendors — including macOS</span><span class="i18n-zh">一套流水线,四家厂商 —— 含 macOS</span></h2>
+      <p class="section-lede"><span class="i18n-en">
         Almost every robot-RL stack today ships Linux/CUDA-first; Apple Silicon is
         an after-thought, if it works at all. UniLab is the opposite: <strong>macOS is
         a first-class target</strong>, running the same code on MPS and MLX as it
         does on CUDA, ROCm, and Intel XPU.
-      </p>
+      </span><span class="i18n-zh">如今几乎所有机器人 RL 栈都以 Linux/CUDA 为先;Apple Silicon 即便能用也只是事后补充。UniLab 恰恰相反:<strong>macOS 是一等公民</strong>,在 MPS 与 MLX 上运行的代码,与在 CUDA、ROCm、Intel XPU 上完全相同。</span></p>
 
       <div class="table-wrap">
         <table class="ptable">
@@ -876,11 +881,11 @@
       <figure class="figure figure--paper" style="margin-top: var(--space-6)">
         <img src="/assets/figures/platform-reward.png" width="1985" height="494"
              alt="Cross-platform training curves and final performance on representative devices including Apple M5 Max, AMD, and Intel.">
-        <figcaption>
+        <figcaption><span class="i18n-en">
           <strong>Trainable across vendors, not just benchmarked.</strong> Training curves and final
           performance on representative devices — including <strong>Apple Silicon (M5 Max)</strong>, AMD, and
           Intel — showing practical trainability outside a single CUDA-centric setup.
-        </figcaption>
+        </span><span class="i18n-zh"><strong>不只是跑分,而是可跨厂商训练。</strong> 代表性设备上的训练曲线与最终性能——包括 <strong>Apple Silicon(M5 Max)</strong>、AMD 与 Intel——展示了在单一 CUDA 中心化配置之外的实际可训练性。</span></figcaption>
       </figure>
 
       <div class="logo-row" aria-label="Platform logos">
@@ -903,7 +908,7 @@
   <!-- ============================== BIBTEX ============================== -->
   <section class="section section--alt" id="bibtex">
     <div class="container">
-      <p class="section-eyebrow">Cite</p>
+      <p class="section-eyebrow"><span class="i18n-en">Cite</span><span class="i18n-zh">引用</span></p>
       <h2 class="section-title">BibTeX</h2>
       <div class="bibtex-grid">
         <section class="bibtex" aria-labelledby="bibtex-unilab">
@@ -961,8 +966,8 @@
   <!-- ============================== AUTHORS ============================== -->
   <section class="section" id="authors">
     <div class="container container--narrow">
-      <p class="section-eyebrow">Acknowledgments</p>
-      <h2 class="section-title">Joint Contributors</h2>
+      <p class="section-eyebrow"><span class="i18n-en">Acknowledgments</span><span class="i18n-zh">致谢</span></p>
+      <h2 class="section-title"><span class="i18n-en">Joint Contributors</span><span class="i18n-zh">联合贡献单位</span></h2>
       <div class="authors__text" aria-label="UniLab authors">
         <p>
           Yufei Jia<sup class="author-dagger">*</sup>, Zhanxiang Cao<sup class="author-dagger">*</sup>, Mingrui Yu<sup class="author-dagger">*</sup>, Heng Zhang<sup class="author-dagger">*</sup>, Shenyu Chen<sup class="author-dagger">*</sup>, Dixuan Jiang<sup class="author-dagger">*</sup>,<br>
@@ -1016,26 +1021,26 @@
   <div class="container footer__inner">
     <div class="footer__col">
       <p class="footer__brand">UniLab</p>
-      <p class="footer__tag">Heterogeneous training for embodied RL.</p>
+      <p class="footer__tag"><span class="i18n-en">Heterogeneous training for embodied RL.</span><span class="i18n-zh">面向具身强化学习的异构训练。</span></p>
     </div>
     <div class="footer__col">
-      <p class="footer__heading">Project</p>
+      <p class="footer__heading"><span class="i18n-en">Project</span><span class="i18n-zh">项目</span></p>
       <ul>
         <li><a href="https://arxiv.org/abs/2605.30313" data-link="arxiv">Arxiv</a></li>
         <li><a href="https://github.com/unilabsim/UniLab" data-link="github">GitHub</a></li>
-        <li><a href="https://github.com/unilabsim/UniLab-doc" data-link="docs">Documentation</a></li>
-        <li><a href="paper/" data-link="paper-html">Paper</a></li>
+        <li><a href="https://github.com/unilabsim/UniLab-doc" data-link="docs"><span class="i18n-en">Documentation</span><span class="i18n-zh">文档</span></a></li>
+        <li><a href="paper/" data-link="paper-html"><span class="i18n-en">Paper</span><span class="i18n-zh">论文</span></a></li>
       </ul>
     </div>
     <div class="footer__col">
-      <p class="footer__heading">Related projects</p>
+      <p class="footer__heading"><span class="i18n-en">Related projects</span><span class="i18n-zh">相关项目</span></p>
       <ul>
-        <li><a href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener">MotrixSim</a> — physics engine</li>
-        <li><a href="https://arxiv.org/abs/2605.24922" target="_blank" rel="noopener">MuJoCoUni</a> — physics backend</li>
+        <li><a href="https://github.com/Motphys/motrixsim-docs" target="_blank" rel="noopener">MotrixSim</a> <span class="i18n-en">— physics engine</span><span class="i18n-zh">—— 物理引擎</span></li>
+        <li><a href="https://arxiv.org/abs/2605.24922" target="_blank" rel="noopener">MuJoCoUni</a> <span class="i18n-en">— physics backend</span><span class="i18n-zh">—— 物理后端</span></li>
       </ul>
     </div>
     <div class="footer__col">
-      <p class="footer__heading">Acknowledgments</p>
+      <p class="footer__heading"><span class="i18n-en">Acknowledgments</span><span class="i18n-zh">致谢</span></p>
       <div class="logo-row footer__logos">
         <div class="platform-logo-slot">
           <img src="/assets/platform/Apple.svg" alt="Apple">
@@ -1047,8 +1052,8 @@
     </div>
   </div>
   <div class="footer__bottom container">
-    <span>© 2026 UniLab Contributors.</span>
-    <span>Built as a static page, hosted on a CDN.</span>
+    <span><span class="i18n-en">© 2026 UniLab Contributors.</span><span class="i18n-zh">© 2026 UniLab 贡献者。</span></span>
+    <span><span class="i18n-en">Built as a static page, hosted on a CDN.</span><span class="i18n-zh">静态页面,部署于 CDN。</span></span>
   </div>
 </footer>
 
@@ -1062,6 +1067,14 @@
 <script src="/scripts/hero.js" defer></script>
 <script src="/scripts/main.js" defer></script>
 <script src="/scripts/motrixsim_roving.js" defer></script>
+<script>
+(function(){
+  var KEY="unilab_lang_v1";
+  function pick(){try{var s=localStorage.getItem(KEY);if(s==="en"||s==="zh")return s;}catch(e){}return (navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en";}
+  function apply(l){var h=document.documentElement;h.setAttribute("data-lang",l);h.setAttribute("lang",l==="zh"?"zh-CN":"en");try{localStorage.setItem(KEY,l);}catch(e){}var en=document.getElementById("lang-en"),zh=document.getElementById("lang-zh");if(en)en.classList.toggle("active",l==="en");if(zh)zh.classList.toggle("active",l==="zh");}
+  document.addEventListener("DOMContentLoaded",function(){var en=document.getElementById("lang-en"),zh=document.getElementById("lang-zh");if(en)en.addEventListener("click",function(){apply("en");});if(zh)zh.addEventListener("click",function(){apply("zh");});apply(pick());});
+})();
+</script>
 
 <!-- motrix-stage — the single live demo, embedded inline (no iframe). There is
      one Bevy/wasm context: motrixsim_roving.js loads the examples app once,
