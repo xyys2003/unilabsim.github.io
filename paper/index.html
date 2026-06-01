@@ -213,7 +213,7 @@
     <p>In common robot-RL training settings, CPU physics does not necessarily provide lower throughput than GPU-based simulation; its relative advantage is more pronounced in workloads with complex contact and dexterous manipulation. Batched CPU simulation provides the simulator-side capacity required by the heterogeneous execution model.</p>
     <figure>
       <img src="assets/figures/Physics_step_over_backend.png" alt="CPU simulation throughput" loading="lazy">
-      <figcaption><strong>Figure 3:</strong> CPU simulation throughput across representative robot control scenes. The figure establishes the simulator-side capacity that underlies the end-to-end training results.</figcaption>
+      <figcaption><strong>Figure 4:</strong> CPU simulation throughput across representative robot control scenes. The figure establishes the simulator-side capacity that underlies the end-to-end training results.</figcaption>
     </figure>
 
     <div class="table-wrap">
@@ -248,17 +248,17 @@
     <p>Given sufficient CPU-side throughput for strictly synchronized PPO, the next question is whether heterogeneous organization translates into end-to-end gains as data dependencies become looser. Once the runtime decouples the learner from the collector, these more loosely coupled settings obtain $3\text{--}10\times$ improvements in end-to-end training efficiency across multiple robot control tasks.</p>
     <figure>
       <img src="assets/figures/training_efficiency.png" alt="End-to-end training efficiency" loading="lazy">
-      <figcaption><strong>Figure 4:</strong> End-to-end training efficiency on representative robot control tasks. Representative speedups: $3.3\times$ on G1 Flip, $8.4\times$ on G1 Walk Flat, and $11.0\times$ on G1 Motion Tracking.</figcaption>
+      <figcaption><strong>Figure 5:</strong> End-to-end training efficiency on representative robot control tasks. Representative speedups: $3.3\times$ on G1 Flip, $8.4\times$ on G1 Walk Flat, and $11.0\times$ on G1 Motion Tracking.</figcaption>
     </figure>
 
     <figure>
       <img src="assets/figures/training_cycle_ablation.png" alt="Training-cycle placement ablation" loading="lazy">
-      <figcaption><strong>Figure 5:</strong> Training-cycle placement ablation. Holosoma is the FastSAC codebase used here, and MjWarp is its MuJoCo Warp backend. The figure compares where simulation collection and learning are placed during one learner cycle.</figcaption>
+      <figcaption><strong>Figure 6:</strong> Training-cycle placement ablation. Holosoma is the FastSAC codebase used here, and MjWarp is its MuJoCo Warp backend. The figure compares where simulation collection and learning are placed during one learner cycle.</figcaption>
     </figure>
 
     <figure>
       <img src="assets/figures/deployment.png" alt="To-real experiment overview" loading="lazy">
-      <figcaption><strong>Figure 6:</strong> To-real experiment overview across six real-robot tasks.</figcaption>
+      <figcaption><strong>Figure 7:</strong> To-real experiment overview across six real-robot tasks.</figcaption>
     </figure>
 
     <h3 id="en-section-4-4"><a class="section-link" href="#en-section-4-4">#</a>4.4 Dexterous In-Hand Rotation as a Systems Stress Test</h3>
@@ -268,7 +268,7 @@
     <p>Finally, we report Apple macOS, AMD ROCm, and Intel XPU results to show practical trainability outside a single CUDA-centric setup, without claiming absolute throughput parity with the main Linux/CUDA workstation. Cross-platform execution is a practical consequence of the UniLab interface design.</p>
     <figure>
       <img src="assets/figures/platform_reward.png" alt="Cross-platform training" loading="lazy">
-      <figcaption><strong>Figure 7:</strong> Cross-platform training overview on representative devices. The figure shows training curves and final performance on different platforms.</figcaption>
+      <figcaption><strong>Figure 8:</strong> Cross-platform training overview on representative devices. The figure shows training curves and final performance on different platforms.</figcaption>
     </figure>
 
     <div class="table-wrap">
@@ -624,7 +624,7 @@
     <p>在常见机器人 RL 训练设置下，CPU 物理并不必然低于 GPU 仿真吞吐；在复杂接触和灵巧手操作等负载中，CPU 批量仿真的相对优势更为明显。批量 CPU simulation 能够提供异构执行所需的 simulator-side capacity。</p>
     <figure>
       <img src="assets/figures/Physics_step_over_backend.png" alt="CPU 仿真吞吐" loading="lazy">
-      <figcaption><strong>图 3：</strong>代表性机器人控制场景中的 CPU 仿真吞吐。</figcaption>
+      <figcaption><strong>图 4：</strong>代表性机器人控制场景中的 CPU 仿真吞吐。</figcaption>
     </figure>
 
     <div class="table-wrap">
@@ -659,17 +659,17 @@
     <p>在 CPU 侧吞吐足以支撑严格同步 PPO 后，关键问题转向异构组织能否在更松耦合的数据依赖中转化为端到端收益。通过运行时解耦 learner 和 collector 后，这些较松耦合设置在多个机器人控制任务上取得了 $3\text{--}10\times$ 的端到端训练效率提升。</p>
     <figure>
       <img src="assets/figures/training_efficiency.png" alt="端到端训练效率" loading="lazy">
-      <figcaption><strong>图 4：</strong>代表性机器人控制任务上的端到端训练效率。代表性加速比：G1 Flip 为 $3.3\times$，G1 Walk Flat 为 $8.4\times$，G1 Motion Tracking 为 $11.0\times$。</figcaption>
+      <figcaption><strong>图 5：</strong>代表性机器人控制任务上的端到端训练效率。代表性加速比：G1 Flip 为 $3.3\times$，G1 Walk Flat 为 $8.4\times$，G1 Motion Tracking 为 $11.0\times$。</figcaption>
     </figure>
 
     <figure>
       <img src="assets/figures/training_cycle_ablation.png" alt="训练周期放置消融" loading="lazy">
-      <figcaption><strong>图 5：</strong>训练周期放置消融。Holosoma 是本文所用 FastSAC 代码库，MjWarp 是其 MuJoCo Warp 后端。该图比较一个 learner cycle 内 simulation collection 和 learning 的执行位置。</figcaption>
+      <figcaption><strong>图 6：</strong>训练周期放置消融。Holosoma 是本文所用 FastSAC 代码库，MjWarp 是其 MuJoCo Warp 后端。该图比较一个 learner cycle 内 simulation collection 和 learning 的执行位置。</figcaption>
     </figure>
 
     <figure>
       <img src="assets/figures/deployment.png" alt="真机实验概览" loading="lazy">
-      <figcaption><strong>图 6：</strong>六个机器人真机任务概览。</figcaption>
+      <figcaption><strong>图 7：</strong>六个机器人真机任务概览。</figcaption>
     </figure>
 
     <h3 id="zh-section-4-4"><a class="section-link" href="#zh-section-4-4">#</a>4.4 灵巧手内旋转作为系统压力测试</h3>
@@ -679,7 +679,7 @@
     <p>最后，我们报告 Apple macOS、AMD ROCm 和 Intel XPU 结果，以证明该异构组织方式在单一 CUDA-centric 设置之外仍具备实用可训练性。跨平台执行是 UniLab 接口设计带来的实际结果。</p>
     <figure>
       <img src="assets/figures/platform_reward.png" alt="跨平台训练" loading="lazy">
-      <figcaption><strong>图 7：</strong>代表性设备上的跨平台训练概览。</figcaption>
+      <figcaption><strong>图 8：</strong>代表性设备上的跨平台训练概览。</figcaption>
     </figure>
 
     <div class="table-wrap">
