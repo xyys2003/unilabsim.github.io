@@ -192,6 +192,10 @@
     <h3 id="en-section-3-2"><a class="section-link" href="#en-section-3-2">#</a>3.2 Execution Architecture</h3>
     <p>The system organization consists of: <strong>CPU workers</strong> that generate trajectories or transitions, a <strong>GPU learner</strong> that performs policy and value updates, and a <strong>unified runtime</strong> that coordinates data movement, buffering, scheduling, and parameter synchronization.</p>
     <p><strong>Collection&ndash;update timing and overlap.</strong> UniLab supports both synchronized and loosely coupled collection&ndash;update timing. Standard PPO uses a synchronized rollout/update cycle. APPO follows an asynchronous on-policy formulation: the collector writes fixed-horizon rollouts into a shared ring buffer while continuing on the CPU; the learner drains available rollouts and performs V-trace correction and PPO-style updates on the GPU. CPU collection and GPU learning therefore overlap in wall-clock time. FastSAC and FlashSAC use replay-based timing: collectors insert transition batches into a shared replay buffer, while the learner performs multiple updates from device batches.</p>
+    <figure>
+      <img src="assets/figures/One-Cycle_Pipeline_Timeline.png" alt="Collection-update timing and overlap" loading="lazy">
+      <figcaption><strong>Figure 3:</strong> Collection&ndash;update timing and overlap.</figcaption>
+    </figure>
     <p><strong>Runtime abstraction.</strong> The unified runtime lets synchronized and loosely coupled execution share one system stack, connecting robot assets, task configurations, simulation backends, and learning algorithms through explicit interfaces.</p>
 
     <h3 id="en-section-3-3"><a class="section-link" href="#en-section-3-3">#</a>3.3 CPU Physics Backends and Task Interface</h3>
@@ -599,6 +603,10 @@
     <h3 id="zh-section-3-2"><a class="section-link" href="#zh-section-3-2">#</a>3.2 执行架构</h3>
     <p>系统组织由三部分组成：<strong>CPU workers</strong> 生成 trajectories 或 transitions，<strong>GPU learner</strong> 执行策略与价值更新，<strong>统一运行时</strong>协调数据移动、缓冲、调度与参数同步。</p>
     <p><strong>采集-更新时序与重叠。</strong>UniLab 在同一架构下支持同步和松耦合的采样-更新时序。标准 PPO 采用同步 rollout/update 循环；APPO 实现遵循异步 on-policy 形式，collector 将固定时长 rollout 写入共享 ring buffer，同时继续推进下一个 rollout；learner 消费可用 rollout 并在 GPU 上执行 V-trace correction 和 PPO-style 更新。FastSAC 和 FlashSAC 使用 replay-based 时序：collector 将 transition batch 写入共享 replay buffer，learner 从 device batch 执行多次更新。</p>
+    <figure>
+      <img src="assets/figures/One-Cycle_Pipeline_Timeline.png" alt="采集-更新时序与重叠" loading="lazy">
+      <figcaption><strong>图 3：</strong>采集-更新时序与重叠。</figcaption>
+    </figure>
     <p><strong>运行时抽象。</strong>统一运行时使同步和松耦合执行共享同一系统栈，并通过显式接口连接机器人资产、任务配置、仿真后端和学习算法。</p>
 
     <h3 id="zh-section-3-3"><a class="section-link" href="#zh-section-3-3">#</a>3.3 CPU物理后端与任务接口</h3>
